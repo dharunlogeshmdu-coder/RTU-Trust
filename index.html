@@ -1139,29 +1139,30 @@
                   </svg>
                 </div>
                 <div>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-sky-400" id="lobby-hospital-title">Reaching the Unreached (RTU) • Health &amp; Physiotherapy Centre</span>
+                  <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-[#A3E635]" id="lobby-hospital-title">Reaching the Unreached (RTU) • Health &amp; Physiotherapy Centre</span>
                     <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#A3E635]/20 text-[#A3E635]">
                       <span class="w-1.5 h-1.5 rounded-full bg-[#A3E635] animate-ping"></span> LIVE QUEUE
                     </span>
                   </div>
                   <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Token Number, Room &amp; Doctor Calling Board</h2>
-                  <p id="lobby-hospital-sub" class="text-[11px] text-slate-400 mt-0.5">G. Kallupatti (Post), Genguvarpatti, Periyakulam Taluk, Theni Dist. – 625203 • Tel: 04546-236230 • Reg: 42/1978</p>
                 </div>
               </div>
 
               <div class="flex flex-wrap items-center gap-2">
-                <button onclick="printTotalDetailedReport({ mode: 'date', date: getTodayISO() })" class="px-3.5 py-2.5 rounded-xl bg-[#093E78] hover:bg-[#155BA8] border border-sky-400/35 text-white text-xs font-bold flex items-center gap-1.5 transition-all">
-                  <svg class="w-4 h-4 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                  Print Lobby Queue Report
-                </button>
-                <button onclick="repeatLastLobbyAnnouncement()" class="px-3.5 py-2.5 rounded-xl bg-[#093E78]/55 hover:bg-[#093E78]/85 border border-sky-400/35 text-sky-300 text-xs font-bold flex items-center gap-1.5 transition-all">
+                <button onclick="repeatLastLobbyAnnouncement()" class="px-3.5 py-2.5 rounded-xl bg-[#093E78]/65 hover:bg-[#093E78] border border-sky-400/35 text-sky-300 text-xs font-bold flex items-center gap-2 transition-all">
                   <svg class="w-4 h-4 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
                   Re-Announce Voice
                 </button>
-                <button onclick="callNextWaitingToken()" class="px-4 py-2.5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-xs font-extrabold shadow-lg flex items-center gap-1.5 transition-all">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>
+                <button onclick="callNextWaitingToken()" class="px-4 py-2.5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-xs font-extrabold shadow-lg flex items-center gap-2 transition-all">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>
                   Call Next Waiting Token
+                </button>
+                <button onclick="printTotalDetailedReport({ mode: 'date', date: getTodayISO() })" class="px-3.5 py-2.5 rounded-xl bg-[#093E78] hover:bg-[#155BA8] border border-sky-400/35 text-white text-xs font-bold">
+                  Print Lobby Queue Report
+                </button>
+                <button onclick="printActiveLobbyPatientReport()" class="px-3.5 py-2.5 rounded-xl bg-[#A3E635]/20 hover:bg-[#A3E635]/30 border border-[#A3E635]/40 text-[#A3E635] text-xs font-bold">
+                  Print Calling Patient
                 </button>
                 <button onclick="toggleLobbyFullscreen()" id="lobby-fullscreen-btn" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/15 text-xs font-bold transition-all">
                   Fullscreen TV Mode
@@ -1173,17 +1174,12 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
               <!-- Active Calling Card (7 cols) -->
               <div class="lg:col-span-7 portal-card rounded-3xl p-6 sm:p-8 border-2 border-[#A3E635]/50 glow-blue relative overflow-hidden flex flex-col justify-between">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="flex items-center justify-between gap-2 mb-4">
                   <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-widest bg-[#A3E635] text-[#0B0B0C] calling-pulse">
                     <span class="w-2 h-2 rounded-full bg-[#0B0B0C]"></span>
                     NOW CALLING TO CONSULTATION ROOM
                   </span>
-                  <div class="flex items-center gap-2">
-                    <button onclick="printActiveLobbyPatientReport()" class="px-3 py-1 rounded-lg bg-[#093E78] hover:bg-[#155BA8] text-white text-[11px] font-bold border border-sky-400/35">
-                      Print Calling Patient
-                    </button>
-                    <span id="lobby-called-time" class="text-xs font-mono text-slate-400">--:--</span>
-                  </div>
+                  <span id="lobby-called-time" class="text-xs font-mono text-slate-400">--:--</span>
                 </div>
 
                 <div id="lobby-now-calling-content" class="my-auto py-3">
@@ -1191,7 +1187,7 @@
                 </div>
 
                 <!-- Voice Prompt Banner -->
-                <div id="lobby-voice-banner" class="mt-4 p-3.5 rounded-2xl glass-subpanel flex items-center gap-3 text-xs sm:text-sm text-slate-700 dark:text-sky-100">
+                <div id="lobby-voice-banner" class="mt-4 p-3.5 rounded-2xl glass-subpanel flex items-center gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                   <svg class="w-5 h-5 text-[#A3E635] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
                   <span id="lobby-voice-text">Waiting to call next patient token...</span>
                 </div>
@@ -1202,10 +1198,10 @@
                 <div>
                   <div class="flex items-center justify-between mb-4">
                     <div>
-                      <span class="text-[11px] font-bold uppercase tracking-widest text-[#A3E635]">Live Room Allocation</span>
+                      <span class="text-[11px] font-bold uppercase tracking-widest text-sky-400">Live Room Allocation</span>
                       <h3 class="text-lg font-bold text-slate-900 dark:text-white">Physiotherapy Rooms &amp; Doctors</h3>
                     </div>
-                    <button onclick="switchTab('staff')" class="text-xs font-bold text-sky-400 hover:underline">+ Add Dr</button>
+                    <button onclick="switchTab('staff')" class="text-xs font-bold text-[#A3E635] hover:underline">+ Add Dr</button>
                   </div>
 
                   <div id="lobby-rooms-grid" class="space-y-3">
@@ -1213,9 +1209,9 @@
                   </div>
                 </div>
 
-                <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-white/10 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-[#093E78]/50 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                   <span>Please keep your RTU OP Card &amp; Token ready</span>
-                  <span class="font-mono font-bold text-[#A3E635]">RTU • REG 42/1978</span>
+                  <span class="font-mono font-bold text-[#A3E635]">RTU OP • G. KALLUPATTI</span>
                 </div>
               </div>
             </div>
@@ -1241,15 +1237,15 @@
           <div class="portal-card rounded-2xl p-6 sm:p-8 border-[#093E78]">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 mb-6 border-b border-slate-200/70 dark:border-[#093E78]/50">
               <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-[#A3E635]">New OP &amp; Returning Re-OP Desk</span>
-                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">Physiotherapy OP Registration &amp; Re-OP Entry</h2>
+                <span class="text-xs font-bold uppercase tracking-widest text-[#A3E635]">New OP &amp; Returning Re-OP Desk • G. Kallupatti</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">RTU Physiotherapy OP Registration &amp; Re-OP Entry</h2>
                 <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Type a patient's name or phone below — if already registered, choose them to record a <strong>Re-OP</strong> under their existing RTU OP ID, or fill details for a new OP.</p>
               </div>
-              <div class="flex items-center gap-2 shrink-0">
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
                 <button type="button" onclick="printTotalDetailedReport({ mode: 'date', date: getTodayISO() })" class="px-3.5 py-2.5 rounded-xl bg-[#093E78] hover:bg-[#155BA8] border border-sky-400/35 text-white text-xs font-bold">
                   Print Today's OP Report
                 </button>
-                <div class="px-4 py-2 rounded-2xl bg-[#093E78]/40 border border-[#A3E635]/35 text-right">
+                <div class="px-4 py-2 rounded-2xl bg-[#093E78]/55 border border-[#A3E635]/40 text-right">
                   <span class="block text-[10px] font-bold uppercase tracking-wider text-[#A3E635]">Next New OP No.</span>
                   <span id="preview-next-op" class="text-base font-mono font-extrabold text-slate-900 dark:text-white">RTU-OP-1007</span>
                 </div>
@@ -1259,7 +1255,7 @@
             <form id="new-patient-form" onsubmit="handleNewPatientSubmit(event)" class="space-y-5">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div class="sm:col-span-2">
-                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Patient Full Name * (Type letters to check existing OP members for Re-OP)</label>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Patient Full Name * (Type letters to check existing RTU OP members for Re-OP)</label>
                   <input
                     type="text"
                     id="reg-name"
@@ -1301,18 +1297,35 @@
                 </div>
 
                 <div>
-                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Condition / Physiotherapy Wing *</label>
-                  <select id="reg-condition" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-sm">
-                    <option value="Lumbar Spondylosis / Low Back Pain">Lumbar Spondylosis / Low Back Pain</option>
-                    <option value="Cervical Spondylosis / Neck Pain">Cervical Spondylosis / Neck Pain</option>
-                    <option value="Osteoarthritis Knee Rehab">Osteoarthritis Knee Rehab</option>
-                    <option value="Frozen Shoulder / Periarthritis">Frozen Shoulder / Periarthritis</option>
-                    <option value="Post-Stroke Neuro Rehabilitation">Post-Stroke Neuro Rehabilitation</option>
-                    <option value="Post-Fracture / Ortho Mobilization">Post-Fracture / Ortho Mobilization</option>
-                    <option value="Bell's Palsy / Facial Electrotherapy">Bell's Palsy / Facial Electrotherapy</option>
-                    <option value="Pediatric Cerebral Palsy Physio">Pediatric Cerebral Palsy Physio</option>
-                    <option value="General Electrotherapy & IFT">General Electrotherapy &amp; IFT</option>
-                  </select>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Injury / Problem Name &amp; Physiotherapy Wing *</label>
+                  <input
+                    type="text"
+                    id="reg-condition"
+                    list="injury-problem-presets"
+                    required
+                    placeholder="Select or type Injury / Problem (e.g., Bone Breaking / Fracture, Pulse / Nerve Weakness)..."
+                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-sm font-medium"
+                  />
+                  <datalist id="injury-problem-presets">
+                    <option value="Fracture / Bone Breaking Rehab"></option>
+                    <option value="Pulse / Nerve Deficit & Electrotherapy"></option>
+                    <option value="Lumbar Spondylosis / Low Back Pain"></option>
+                    <option value="Cervical Spondylosis / Neck Pain"></option>
+                    <option value="Osteoarthritis Knee Rehab"></option>
+                    <option value="Frozen Shoulder / Periarthritis"></option>
+                    <option value="Ligament Tear / Ankle & Knee Sprain"></option>
+                    <option value="Joint Dislocation & Post-Cast Stiffness"></option>
+                    <option value="Post-Stroke Neuro Rehabilitation"></option>
+                    <option value="Post-Fracture / Ortho Mobilization"></option>
+                    <option value="Bell's Palsy / Facial Electrotherapy"></option>
+                    <option value="General Electrotherapy & IFT"></option>
+                  </datalist>
+                  <div class="flex flex-wrap gap-1 mt-1.5">
+                    <button type="button" onclick="setRegInjuryPreset('Fracture / Bone Breaking Rehab')" class="px-2 py-0.5 rounded bg-[#093E78]/45 hover:bg-[#093E78] text-sky-300 text-[10px] font-semibold">+ Fracture / Breaking</button>
+                    <button type="button" onclick="setRegInjuryPreset('Pulse / Nerve Deficit & Electrotherapy')" class="px-2 py-0.5 rounded bg-[#093E78]/45 hover:bg-[#093E78] text-sky-300 text-[10px] font-semibold">+ Pulse / Nerve Issue</button>
+                    <button type="button" onclick="setRegInjuryPreset('Ligament Tear / Ankle & Knee Sprain')" class="px-2 py-0.5 rounded bg-[#093E78]/45 hover:bg-[#093E78] text-sky-300 text-[10px] font-semibold">+ Ligament / Sprain</button>
+                    <button type="button" onclick="setRegInjuryPreset('Lumbar Spondylosis / Low Back Pain')" class="px-2 py-0.5 rounded bg-[#093E78]/45 hover:bg-[#093E78] text-sky-300 text-[10px] font-semibold">+ Back Pain</button>
+                  </div>
                 </div>
 
                 <div>
@@ -1830,27 +1843,27 @@
               </div>
               <div class="sm:col-span-2">
                 <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Campus Postal Address &amp; Landmark</label>
-                <input type="text" id="set-hospital-address" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Telephone Numbers</label>
-                <input type="text" id="set-hospital-phone" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 text-sm font-mono" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Official Emails &amp; Website</label>
-                <input type="text" id="set-hospital-email" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Society &amp; FCRA Registration</label>
-                <input type="text" id="set-hospital-reg" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 text-sm font-mono" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Leadership (Founder &amp; President)</label>
-                <input type="text" id="set-hospital-leadership" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 text-sm" />
-              </div>
+            <div class="flex justify-end gap-2">
+              <button onclick="saveHospitalSettings()" class="px-5 py-2.5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-xs font-extrabold shadow-lg glow-lime">
+                Save RTU Hospital Header
+              </button>
+            </div>
+          </div>
+
+          <div class="portal-card rounded-2xl p-6 space-y-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">Offline Data Backup &amp; Restore (JSON)</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">All patient OP cards, doctor rosters, tokens, daily clinical notes, and attendance dates are saved automatically in this browser.</p>
             </div>
 
-            <div class="flex justify-end">
+            <div class="flex flex-wrap gap-3">
+              <button onclick="downloadJSONBackup()" class="px-4 py-2.5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-xs font-extrabold">
+                Download Full Backup (.JSON)
+              </button>
+              <label class="px-4 py-2.5 rounded-xl bg-[#093E78] hover:bg-[#155BA8] border border-sky-400/35 text-white text-xs font-bold cursor-pointer">
+                Restore Backup (.JSON)
+                <input type="file" accept=".json" onchange="restoreJSONBackup(event)" class="hidden" />
+              </label>
               <button onclick="confirmResetDemoData()" class="px-4 py-2.5 rounded-xl bg-sky-500/15 text-sky-300 border border-sky-400/30 hover:bg-sky-500/25 text-xs font-bold">
                 Reset to Sample RTU Campus Data
               </button>
@@ -2201,6 +2214,37 @@
           />
         </div>
 
+        <!-- Prior Leave / Absence Reason (1+ Day Leave — தமிழ் & English) -->
+        <div class="p-3.5 rounded-2xl glass-subpanel space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="text-xs font-bold uppercase tracking-wider text-rose-400">
+              Leave / Absence Reason (1+ Day Leave — தமிழ் &amp; English)
+            </label>
+            <span id="sc-leave-gap-badge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-400 font-bold">
+              Optional / If Absent Prior
+            </span>
+          </div>
+          <select
+            id="sc-leave-reason-select"
+            class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0B0B0C] border border-slate-200 dark:border-[#093E78] focus:border-[#A3E635] outline-none text-xs font-semibold"
+          >
+            <option value="">-- No Leave / Regular Attendance --</option>
+            <option value="Fever / General Illness | காய்ச்சல் / உடல்நலக் குறைவு">Fever / General Illness — காய்ச்சல் / உடல்நலக் குறைவு</option>
+            <option value="Out of Station / Family Function | வெளியூர் பயணம் / குடும்ப நிகழ்வு">Out of Station / Family Function — வெளியூர் பயணம் / குடும்ப நிகழ்வு</option>
+            <option value="Transport / Travel Difficulty | போக்குவரத்து / பயண சிரமம்">Transport / Travel Difficulty — போக்குவரத்து / பயண சிரமம்</option>
+            <option value="Severe Pain / Rest Advised | அதிக வலி / ஓய்வு தேவைப்பட்டது">Severe Pain / Rest Advised — அதிக வலி / ஓய்வு தேவைப்பட்டது</option>
+            <option value="Hospital Review / Ortho Consultation | மருத்துவமனை பரிசோதனை / எலும்பு மருத்துவர் ஆலோசனை">Hospital Review / Ortho Consultation — மருத்துவமனை பரிசோதனை</option>
+            <option value="Work / Personal Commitment | வேலை / தனிப்பட்ட காரணம்">Work / Personal Commitment — வேலை / தனிப்பட்ட காரணம்</option>
+            <option value="Other Reason | பிற காரணம்">Other Reason — பிற காரணம்</option>
+          </select>
+          <input
+            type="text"
+            id="sc-leave-reason-note"
+            placeholder="Leave remarks in Tamil or English (விடுப்பு காரணம் / குறிப்பு)..."
+            class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-[#0B0B0C] border border-slate-200 dark:border-[#093E78] focus:border-[#A3E635] outline-none text-xs"
+          />
+        </div>
+
         <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2">
           <button type="button" onclick="closeSessionClinicalModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-[#093E78]/70 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-[#093E78]/30">
             Cancel
@@ -2323,76 +2367,141 @@
     </div>
   </div>
 
-  <!-- ==================== WHATSAPP TOKEN IMAGE & MESSAGE SHARE MODAL ==================== -->
+  <!-- ==================== WHATSAPP DIGITAL TOKEN IMAGE SENDER MODAL ==================== -->
   <div id="whatsapp-token-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-4 overflow-y-auto">
-    <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-[#0B0B0C]/95 backdrop-blur-2xl border-2 border-emerald-500/50 p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
+    <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-[#0B0B0C]/95 backdrop-blur-2xl border border-[#A3E635]/45 p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-emerald-400">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            RTU Digital Token Card • WhatsApp Share
+          <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#A3E635]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#A3E635]"></span>
+            WhatsApp Digital Token Card (PNG Image)
           </span>
-          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">Send OP Token Image to WhatsApp</h3>
-          <p id="wa-modal-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Preview token card &amp; send directly to patient's WhatsApp</p>
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">Send OP Token Image to Patient WhatsApp</h3>
+          <p id="wa-modal-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Token Card Preview</p>
         </div>
-        <button type="button" onclick="closeWhatsAppTokenModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-400 hover:text-white" aria-label="Close">
+        <button type="button" onclick="closeWhatsAppTokenModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-[#093E78]/40 text-slate-400 hover:text-white" aria-label="Close">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <!-- Rendered Canvas Token Card Preview -->
-      <div class="rounded-2xl overflow-hidden border border-[#093E78] bg-[#0B0B0C] shadow-lg flex items-center justify-center p-2">
-        <canvas id="wa-token-canvas" width="760" height="440" class="w-full h-auto rounded-xl"></canvas>
+      <!-- Generated Digital Token Image Preview -->
+      <div class="rounded-2xl overflow-hidden border border-[#093E78] bg-[#0B0B0C] shadow-lg">
+        <canvas id="wa-token-canvas" width="760" height="420" class="w-full h-auto block"></canvas>
       </div>
 
-      <!-- Editable Patient WhatsApp Number -->
-      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
-        <div class="sm:col-span-7">
-          <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Patient WhatsApp Number (10-digit or +91)</label>
-          <input
-            type="tel"
-            id="wa-phone-input"
-            placeholder="e.g., 98421 33412"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C] border border-slate-200 dark:border-emerald-500/40 focus:border-[#A3E635] outline-none text-xs sm:text-sm font-mono font-bold"
-          />
-        </div>
-        <div class="sm:col-span-5">
-          <button
-            type="button"
-            onclick="downloadWhatsAppTokenPNG()"
-            class="w-full py-2.5 px-3 rounded-xl bg-[#093E78] hover:bg-[#155BA8] border border-sky-400/35 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-all"
-          >
-            <svg class="w-4 h-4 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-            <span>Download Token IMG</span>
-          </button>
-        </div>
+      <!-- Patient WhatsApp Number Input -->
+      <div class="space-y-1.5">
+        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">Patient WhatsApp Mobile Number (10-Digit or with 91)</label>
+        <input
+          type="tel"
+          id="wa-phone-input"
+          placeholder="e.g., 98421 33412"
+          class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C] border border-slate-200 dark:border-[#093E78] focus:border-[#A3E635] outline-none text-sm font-mono font-bold"
+        />
       </div>
 
-      <!-- Action Buttons: Share Image + Open WhatsApp Chat -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-        <button
-          type="button"
-          onclick="shareWhatsAppTokenImageNative()"
-          class="py-3 px-4 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-xs font-extrabold shadow-lg flex items-center justify-center gap-2 transition-all"
-          title="Shares the PNG Token Image directly on mobile/supported browsers or copies image to clipboard"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-          <span>Share Token Image (IMG)</span>
-        </button>
-
+      <!-- Action Buttons: Send via WhatsApp + Share Image + Download PNG -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
         <button
           type="button"
           onclick="openWhatsAppChatWithToken()"
-          class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-lg flex items-center justify-center gap-2 transition-all"
+          class="sm:col-span-3 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 transition-all"
         >
           <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-          <span>Send on WhatsApp + IMG</span>
+          <span>Send on WhatsApp + Copy Token IMG</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="shareWhatsAppTokenImageNative()"
+          class="sm:col-span-2 py-2.5 px-3 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] font-extrabold text-xs flex items-center justify-center gap-1.5 transition-all"
+        >
+          <span>Share Token Image (Mobile / App)</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="downloadWhatsAppTokenPNG()"
+          class="py-2.5 px-3 rounded-xl bg-[#093E78] hover:bg-[#155BA8] border border-sky-400/35 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all"
+        >
+          <span>Download PNG</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BILINGUAL (TAMIL & ENGLISH) CONTINUOUS LEAVE REASON MODAL ==================== -->
+  <div id="leave-reason-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-4 overflow-y-auto">
+    <div class="w-full max-w-xl rounded-3xl bg-white dark:bg-[#0B0B0C]/95 backdrop-blur-2xl border-2 border-rose-500/65 p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-200/70 dark:border-[#093E78]/50">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-rose-400">
+            <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+            Continuous Leave Follow-Up • தமிழ் &amp; English
+          </span>
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">Patient Leave Reason &amp; Clinical Follow-Up</h3>
+          <p id="leave-modal-patient-banner" class="text-xs text-slate-500 dark:text-slate-300 mt-0.5">Patient Info</p>
+        </div>
+        <button type="button" onclick="closeLeaveReasonModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-400 hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <p class="text-[11px] text-slate-400 text-center">
-        Tip: On desktop, clicking <strong>Send on WhatsApp + IMG</strong> copies the Token Image to your clipboard &amp; opens WhatsApp — simply press <kbd class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-[10px]">Ctrl+V</kbd> in chat to attach the image!
-      </p>
+      <!-- Formal Bilingual Notice Banner -->
+      <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/35 space-y-1.5 text-xs">
+        <div class="font-bold text-rose-400">
+          English Notice: Dear Patient / Attender, you have been continuously absent from physiotherapy sessions for <span id="leave-modal-days-en" class="underline font-mono">3+</span> days. Kindly provide the reason for your leave so our physiotherapist can safely adjust your rehabilitation plan.
+        </div>
+        <div class="font-bold text-amber-300 leading-relaxed">
+          தமிழ் அறிவிப்பு: அன்புள்ள நோயாளி / உதவியாளர், தாங்கள் தொடர்ந்து <span id="leave-modal-days-ta" class="underline font-mono">3+</span> நாட்களாக இயன்முறை சிகிச்சைக்கு (Physiotherapy) வரவில்லை. தங்கள் சிகிச்சையை பாதுகாப்பாக தொடர, விடுப்பு எடுத்ததற்கான காரணத்தை கீழே பதிவு செய்யவும்.
+        </div>
+      </div>
+
+      <form onsubmit="savePatientLeaveReason(event)" class="space-y-3.5">
+        <input type="hidden" id="leave-target-patient-id" />
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Select Standard Reason (தமிழ் &amp; English) *</label>
+          <select id="leave-reason-select" onchange="onLeaveReasonPresetChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C] border border-slate-200 dark:border-[#093E78] focus:border-[#A3E635] outline-none text-xs sm:text-sm font-semibold">
+            <option value="Fever / General Illness | காய்ச்சல் / உடல்நலக் குறைவு">Fever / General Illness — காய்ச்சல் / உடல்நலக் குறைவு</option>
+            <option value="Out of Station / Family Function | வெளியூர் பயணம் / குடும்ப நிகழ்வு">Out of Station / Family Function — வெளியூர் பயணம் / குடும்ப நிகழ்வு</option>
+            <option value="Transport / Travel Difficulty | போக்குவரத்து / பயண சிரமம்">Transport / Travel Difficulty — போக்குவரத்து / பயண சிரமம்</option>
+            <option value="Severe Pain / Rest Advised | அதிக வலி / ஓய்வு தேவைப்பட்டது">Severe Pain / Rest Advised — அதிக வலி / ஓய்வு தேவைப்பட்டது</option>
+            <option value="Hospital Review / Ortho Consultation | மருத்துவமனை பரிசோதனை / எலும்பு மருத்துவர் ஆலோசனை">Hospital Review / Ortho Consultation — மருத்துவமனை பரிசோதனை</option>
+            <option value="Work / Personal Commitment | வேலை / தனிப்பட்ட காரணம்">Work / Personal Commitment — வேலை / தனிப்பட்ட காரணம்</option>
+            <option value="Other Reason | பிற காரணம்">Other Reason — பிற காரணம்</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Additional Remarks / Follow-Up Note (தமிழ் அல்லது English)</label>
+          <input
+            type="text"
+            id="leave-reason-custom-note"
+            placeholder="e.g., Will resume treatment tomorrow morning / நாளை காலை சிகிச்சைக்கு வருவார்..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C] border border-slate-200 dark:border-[#093E78] focus:border-[#A3E635] outline-none text-xs sm:text-sm"
+          />
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <button
+            type="button"
+            onclick="sendBilingualLeaveFollowUpWhatsApp()"
+            class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center gap-1.5 shadow transition-all"
+          >
+            <span>Ask Reason on WhatsApp (தமிழ் + EN)</span>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeLeaveReasonModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-[#093E78]/70 text-xs font-semibold">
+              Cancel
+            </button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-xs font-extrabold shadow-lg">
+              Save Leave Reason
+            </button>
+          </div>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -3025,6 +3134,23 @@
       return Math.max(0, diffDays);
     }
 
+    function getContinuousWorkingLeaveDays(patient, referenceDateISO = getTodayISO()) {
+      const baseDateISO = getLastVisitDate(patient) || patient.registeredDate || referenceDateISO;
+      if (baseDateISO >= referenceDateISO) return 0;
+      const holidayMap = getHolidayMap();
+      let workingLeaveDays = 0;
+      let cursor = offsetDateISO(baseDateISO, 1);
+      let guard = 0;
+      while (cursor <= referenceDateISO && guard < 365) {
+        if (!holidayMap[cursor]) {
+          workingLeaveDays++;
+        }
+        cursor = offsetDateISO(cursor, 1);
+        guard++;
+      }
+      return workingLeaveDays;
+    }
+
     function getPreviousGapBeforeVisit(patient, visitDateISO) {
       if (!patient.visits || patient.visits.length === 0) return 0;
       const priorDates = patient.visits
@@ -3108,6 +3234,13 @@
       document.getElementById('sc-out-time').value = visit.outTime || getCurrentTime12H();
 
       scSelectedTreatments = Array.isArray(visit.treatments) ? [...visit.treatments] : [];
+      renderScTreatmentPills();
+      document.getElementById('sc-treatment-custom').value = visit.treatmentNotes || '';
+
+      scMedicationGiven = Boolean(visit.medicationGiven);
+      document.getElementById('sc-med-details').value = visit.medicationDetails || '';
+      toggleScMedication(scMedicationGiven);
+
       // Pre-fill Physio Stimulation Given & Intensity
       scStimulationGiven = Boolean(visit.stimulationGiven);
       document.getElementById('sc-stim-intensity').value = visit.stimulationIntensity || '';
@@ -3122,6 +3255,28 @@
       const impSelect = document.getElementById('sc-improvement-status');
       impSelect.value = visit.improvementStatus || 'Moderate Improvement';
       document.getElementById('sc-improvement-note').value = visit.improvementNote || '';
+
+      // Pre-fill Leave / Absence Reason (1+ Day Leave — Tamil & English)
+      const priorGap = getPreviousGapBeforeVisit(patient, dateISO);
+      const currentLeaveDays = getContinuousWorkingLeaveDays(patient);
+      const effectiveLeaveDays = Math.max(priorGap, currentLeaveDays);
+      const leaveBadge = document.getElementById('sc-leave-gap-badge');
+      if (leaveBadge) {
+        leaveBadge.textContent = effectiveLeaveDays >= 1
+          ? `${effectiveLeaveDays} Day${effectiveLeaveDays > 1 ? 's' : ''} Leave Detected`
+          : 'Optional / If Absent Prior';
+      }
+      const scLeaveSel = document.getElementById('sc-leave-reason-select');
+      const scLeaveNote = document.getElementById('sc-leave-reason-note');
+      const savedLeaveReason = visit.leaveReason || (patient.leaveReasonRecord && patient.leaveReasonRecord.reason) || '';
+      const savedLeaveNote = visit.leaveNote || (patient.leaveReasonRecord && patient.leaveReasonRecord.note) || '';
+      if (scLeaveSel) {
+        const matchOpt = Array.from(scLeaveSel.options).find(o => o.value === savedLeaveReason);
+        scLeaveSel.value = matchOpt ? savedLeaveReason : '';
+      }
+      if (scLeaveNote) {
+        scLeaveNote.value = savedLeaveNote;
+      }
 
       const modal = document.getElementById('session-clinical-modal');
       modal.classList.remove('hidden');
@@ -3257,6 +3412,8 @@
       const pulseRateVal = document.getElementById('sc-pulse-rate-val').value.trim();
       const improvementStatus = document.getElementById('sc-improvement-status').value;
       const improvementNote = document.getElementById('sc-improvement-note').value.trim();
+      const scLeaveReason = (document.getElementById('sc-leave-reason-select')?.value || '').trim();
+      const scLeaveNote = (document.getElementById('sc-leave-reason-note')?.value || '').trim();
 
       visit.time = inTime;
       visit.outTime = outTime;
@@ -3272,6 +3429,19 @@
       visit.pulseRate = scPulseChecked ? (pulseRateVal || 'Recorded') : '';
       visit.improvementStatus = improvementStatus;
       visit.improvementNote = improvementNote;
+      visit.leaveReason = scLeaveReason;
+      visit.leaveNote = scLeaveNote;
+
+      if (scLeaveReason || scLeaveNote) {
+        const leaveDays = Math.max(1, getPreviousGapBeforeVisit(patient, dateISO), getContinuousWorkingLeaveDays(patient));
+        patient.leaveReasonRecord = {
+          reason: scLeaveReason || 'Other Reason | பிற காரணம்',
+          note: scLeaveNote,
+          leaveDays,
+          recordedDate: dateISO,
+          recordedTime: outTime
+        };
+      }
 
       if (appState.lobbyCall && appState.lobbyCall.opNumber === patient.opNumber) {
         appState.lobbyCall = null;
@@ -3454,17 +3624,23 @@
       const sidebar = document.getElementById('sidebar');
       const icon = document.getElementById('sidebar-collapse-icon');
       const labels = sidebar.querySelectorAll('.sidebar-label, .sidebar-group-title');
+      const mainGrid = document.getElementById('sidebar-main-grid');
+      const wsGrid = document.getElementById('sidebar-workspace-grid');
 
       if (isSidebarCollapsed) {
         sidebar.classList.remove('w-72');
         sidebar.classList.add('w-20', 'sidebar-collapsed');
         icon.classList.add('rotate-180');
         labels.forEach(el => el.classList.add('hidden'));
+        if (mainGrid) { mainGrid.classList.remove('grid-cols-2'); mainGrid.classList.add('grid-cols-1'); }
+        if (wsGrid) { wsGrid.classList.remove('grid-cols-2'); wsGrid.classList.add('grid-cols-1'); }
       } else {
         sidebar.classList.remove('w-20', 'sidebar-collapsed');
         sidebar.classList.add('w-72');
         icon.classList.remove('rotate-180');
         labels.forEach(el => el.classList.remove('hidden'));
+        if (mainGrid) { mainGrid.classList.remove('grid-cols-1'); mainGrid.classList.add('grid-cols-2'); }
+        if (wsGrid) { wsGrid.classList.remove('grid-cols-1'); wsGrid.classList.add('grid-cols-2'); }
       }
     }
 
@@ -4128,6 +4304,117 @@
       }
     }
 
+    function setRegInjuryPreset(val) {
+      const condInput = document.getElementById('reg-condition');
+      if (condInput) {
+        condInput.value = val;
+        condInput.focus();
+      }
+    }
+
+    // ==================== BILINGUAL (TAMIL & ENGLISH) CONTINUOUS LEAVE REASON MODAL ====================
+    function openLeaveReasonModal(patientId) {
+      const patient = appState.patients.find(p => p.id === patientId);
+      if (!patient) return;
+
+      const leaveDays = getContinuousWorkingLeaveDays(patient);
+      document.getElementById('leave-target-patient-id').value = patient.id;
+      document.getElementById('leave-modal-patient-banner').innerHTML =
+        `<strong class="text-slate-900 dark:text-white">${escapeHTML(patient.name)}</strong> (${escapeHTML(patient.opNumber)}) • ${escapeHTML(patient.condition)} • Ph: ${escapeHTML(patient.phone)}`;
+      document.getElementById('leave-modal-days-en').textContent = `${leaveDays}`;
+      document.getElementById('leave-modal-days-ta').textContent = `${leaveDays}`;
+
+      const sel = document.getElementById('leave-reason-select');
+      const noteInput = document.getElementById('leave-reason-custom-note');
+      if (patient.leaveReasonRecord && sel) {
+        const matchedOption = Array.from(sel.options).find(o => o.value === patient.leaveReasonRecord.reason);
+        if (matchedOption) sel.value = patient.leaveReasonRecord.reason;
+      }
+      if (noteInput) {
+        noteInput.value = (patient.leaveReasonRecord && patient.leaveReasonRecord.note) || '';
+      }
+
+      const modal = document.getElementById('leave-reason-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeLeaveReasonModal() {
+      const modal = document.getElementById('leave-reason-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function onLeaveReasonPresetChange() {
+      const noteInput = document.getElementById('leave-reason-custom-note');
+      if (noteInput) noteInput.focus();
+    }
+
+    function savePatientLeaveReason(event) {
+      event.preventDefault();
+      const patientId = document.getElementById('leave-target-patient-id').value;
+      const patient = appState.patients.find(p => p.id === patientId);
+      if (!patient) return;
+
+      const reason = document.getElementById('leave-reason-select').value;
+      const note = document.getElementById('leave-reason-custom-note').value.trim();
+      const leaveDays = Math.max(1, getContinuousWorkingLeaveDays(patient));
+      const todayISO = getTodayISO();
+      const nowTime = getCurrentTime12H();
+
+      patient.leaveReasonRecord = {
+        reason,
+        note,
+        leaveDays,
+        recordedDate: todayISO,
+        recordedTime: nowTime
+      };
+
+      // Also attach the leave reason to the latest daily clinical session note so it appears in Daily Notes & Reports
+      if (patient.visits && patient.visits.length > 0) {
+        const sorted = [...patient.visits].sort((a, b) => b.date.localeCompare(a.date));
+        sorted[0].leaveReason = reason;
+        sorted[0].leaveNote = note;
+      }
+
+      saveState();
+      closeLeaveReasonModal();
+      refreshAllViews();
+      showToast(`Saved leave reason (${leaveDays} day${leaveDays > 1 ? 's' : ''}) into Daily Notes for ${patient.name}.`, 'success');
+    }
+
+    function sendBilingualLeaveFollowUpWhatsApp() {
+      const patientId = document.getElementById('leave-target-patient-id').value;
+      const patient = appState.patients.find(p => p.id === patientId);
+      if (!patient) return;
+
+      const waDigits = formatWhatsAppPhoneDigits(patient.phone);
+      if (!waDigits || waDigits.length < 10) {
+        showToast('Patient does not have a valid 10-digit mobile number for WhatsApp.', 'warning');
+        return;
+      }
+
+      const leaveDays = getContinuousWorkingLeaveDays(patient);
+      const s = appState.settings || buildOfficialRTUSettings();
+      const msg = [
+        `*${s.hospitalName || 'Reaching the Unreached (RTU)'} — Health & Physiotherapy Centre*`,
+        `OP No: ${patient.opNumber} | Patient: ${patient.name}`,
+        ``,
+        `*English:* Dear ${patient.name}, we noticed you have been continuously absent from your physiotherapy sessions for *${leaveDays} days*. Kindly reply with the reason for your leave so our physiotherapist can guide your recovery safely.`,
+        ``,
+        `*தமிழ்:* அன்புள்ள ${patient.name}, தாங்கள் தொடர்ந்து *${leaveDays} நாட்களாக* இயன்முறை சிகிச்சைக்கு (Physiotherapy) வரவில்லை. தங்கள் சிகிச்சையை பாதுகாப்பாக தொடர, விடுப்பு எடுத்ததற்கான காரணத்தை தயவுசெய்து தெரியப்படுத்தவும்.`,
+        ``,
+        `— RTU Physiotherapy Reception (Tel: 04546-236230)`
+      ].join('\n');
+
+      window.open(`https://wa.me/${waDigits}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      showToast(`Opened WhatsApp bilingual leave inquiry for ${patient.name}.`, 'success');
+    }
+
     function handleQuickSearch(query) {
       const clearBtn = document.getElementById('quick-search-clear');
       const container = document.getElementById('quick-search-results');
@@ -4593,14 +4880,19 @@
       tbody.innerHTML = list.map((p, idx) => {
         const visitedToday = hasVisitedOnDate(p, today);
         const daysNotCame = getDaysNotCame(p);
+        const continuousLeaveDays = getContinuousWorkingLeaveDays(p);
+        const hasAnyLeaveDays = continuousLeaveDays >= 1;
+        const isHighLeaveAlert = continuousLeaveDays >= 3;
         const lastVisit = getLastVisitDate(p);
         const visitedOnFilterDate = historyDate ? hasVisitedOnDate(p, historyDate) : null;
         const latestNoteVisit = getLatestCompletedOrAnyVisit(p);
 
         const absentBadgeClass = daysNotCame === 0
           ? 'bg-[#A3E635]/20 text-[#A3E635]'
-          : daysNotCame >= 14
-          ? 'bg-rose-500/20 text-rose-400'
+          : isHighLeaveAlert
+          ? 'bg-rose-600 text-white ring-2 ring-rose-400/70'
+          : hasAnyLeaveDays
+          ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40'
           : 'bg-[#093E78] text-sky-300';
 
         let clinicalPreviewHTML = '';
@@ -4638,12 +4930,43 @@
                 <span class="font-mono ${latestNoteVisit.pulseChecked ? 'text-sky-300 font-semibold' : 'text-slate-400'}">${pulseLabel}</span>
               </div>
               ${impNote ? `<div class="text-slate-500 dark:text-slate-400 italic">Progress: ${impNote}</div>` : ''}
+              ${
+                (latestNoteVisit.leaveReason || latestNoteVisit.leaveNote)
+                  ? `<div class="text-rose-400 font-semibold">Leave Reason: ${escapeHTML(latestNoteVisit.leaveReason || '')}${latestNoteVisit.leaveNote ? ` — ${escapeHTML(latestNoteVisit.leaveNote)}` : ''}</div>`
+                  : ''
+              }
             </div>
           `;
         }
 
+        const leaveAlertBannerHTML = hasAnyLeaveDays
+          ? `
+            <div class="mt-2 p-2.5 rounded-xl ${isHighLeaveAlert ? 'bg-rose-500/15 border-2 border-rose-500/65' : 'bg-amber-500/12 border border-amber-500/45'} space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold ${isHighLeaveAlert ? 'text-rose-400' : 'text-amber-400'}">
+                  <span class="w-2 h-2 rounded-full ${isHighLeaveAlert ? 'bg-rose-500 animate-ping' : 'bg-amber-400'}"></span>
+                  ${isHighLeaveAlert
+                    ? `HIGH ALERT: CONTINUOUS ${continuousLeaveDays} DAYS LEAVE • தொடர் ${continuousLeaveDays} நாட்கள் விடுப்பு`
+                    : `${continuousLeaveDays} DAY${continuousLeaveDays > 1 ? 'S' : ''} LEAVE • ${continuousLeaveDays} நாள் விடுப்பு`}
+                </span>
+                <button onclick="openLeaveReasonModal('${p.id}')" class="px-2.5 py-1 rounded-lg ${isHighLeaveAlert ? 'bg-rose-600 hover:bg-rose-500 text-white' : 'bg-amber-500 hover:bg-amber-400 text-[#0B0B0C]'} text-[10px] font-extrabold shadow transition-all">
+                  ${p.leaveReasonRecord ? 'Edit Leave Reason' : '+ Ask / Add Leave Reason (தமிழ் / EN)'}
+                </button>
+              </div>
+              ${
+                p.leaveReasonRecord
+                  ? `<div class="text-[11px] text-slate-800 dark:text-rose-100 bg-black/10 dark:bg-black/30 px-2.5 py-1.5 rounded-lg">
+                      <strong>Leave Reason / விடுப்பு காரணம்:</strong> ${escapeHTML(p.leaveReasonRecord.reason)}
+                      ${p.leaveReasonRecord.note ? `<span class="block text-[10px] text-slate-500 dark:text-rose-200/80 mt-0.5">Daily Note Remark: ${escapeHTML(p.leaveReasonRecord.note)} (${formatDisplayDate(p.leaveReasonRecord.recordedDate)})</span>` : ''}
+                    </div>`
+                  : `<div class="text-[10px] ${isHighLeaveAlert ? 'text-rose-300/90' : 'text-amber-300/90'}">Kindly ask &amp; record the leave reason (1+ day) — automatically synced to Daily Notes.</div>`
+              }
+            </div>
+          `
+          : '';
+
         return `
-          <tr class="align-top hover:bg-slate-50/80 dark:hover:bg-[#093E78]/20 transition-colors">
+          <tr class="align-top transition-colors ${isHighLeaveAlert ? 'bg-rose-950/25 border-l-4 border-l-rose-500 hover:bg-rose-950/35' : hasAnyLeaveDays ? 'bg-amber-950/15 border-l-4 border-l-amber-400 hover:bg-amber-950/25' : 'hover:bg-slate-50/80 dark:hover:bg-[#093E78]/20'}">
             <td class="py-3.5 px-4 whitespace-nowrap align-top">
               <div class="flex items-center justify-between md:justify-start gap-2.5">
                 <div class="flex items-center gap-2.5">
@@ -4654,7 +4977,7 @@
                   <span class="font-mono text-xs font-extrabold text-[#A3E635]">${p.opNumber}</span>
                 </div>
                 <span class="md:hidden inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold font-mono ${absentBadgeClass}">
-                  ${daysNotCame === 0 ? '0d Absent' : `${daysNotCame}d Absent`}
+                  ${daysNotCame === 0 ? '0d Absent' : isHighLeaveAlert ? `⚠ ${continuousLeaveDays}d Leave` : `${continuousLeaveDays}d Leave`}
                 </span>
               </div>
             </td>
@@ -4671,6 +4994,7 @@
                       </span>`
                     : ''
                 }
+                ${leaveAlertBannerHTML}
                 ${clinicalPreviewHTML}
               </div>
             </td>
@@ -4713,29 +5037,34 @@
             </td>
             <td class="hidden md:table-cell py-3.5 px-4 whitespace-nowrap align-top">
               <span class="inline-block px-2.5 py-1 rounded-full text-xs font-extrabold font-mono ${absentBadgeClass}">
-                ${daysNotCame === 0 ? '0 Days (Today)' : `${daysNotCame} ${daysNotCame === 1 ? 'Day' : 'Days'} Absent`}
+                ${daysNotCame === 0 ? '0 Days (Today)' : isHighLeaveAlert ? `⚠ ${continuousLeaveDays}d Continuous Leave` : `${continuousLeaveDays} ${continuousLeaveDays === 1 ? 'Day' : 'Days'} Leave`}
               </span>
               <span class="block text-[10px] text-slate-400 mt-1">Last: ${lastVisit === today ? 'Today' : formatDisplayDate(lastVisit)}</span>
+              ${hasAnyLeaveDays ? `<button onclick="openLeaveReasonModal('${p.id}')" class="mt-1 text-[10px] font-extrabold ${isHighLeaveAlert ? 'text-rose-400' : 'text-amber-400'} hover:underline block">Leave Reason (தமிழ்/EN) &rarr;</button>` : ''}
             </td>
           </tr>
         `;
       }).join('');
     }
-
-    function renderFinishedDirectory() {
-      const tbody = document.getElementById('finished-tbody');
-      if (!tbody) return;
-
-      const searchQ = (document.getElementById('finished-search')?.value || '').trim().toLowerCase();
-      const reasonFilter = document.getElementById('finished-reason-filter')?.value || 'ALL';
-
-      let list = getFinishedPatients();
-      if (searchQ) {
-        list = list.filter(p =>
-          p.name.toLowerCase().includes(searchQ) ||
-          p.opNumber.toLowerCase().includes(searchQ) ||
-          p.phone.replace(/\s+/g, '').includes(searchQ.replace(/\s+/g, ''))
-        );
+                <div class="sm:col-span-2 flex flex-wrap items-center gap-1.5">
+                  <span class="text-slate-400 font-semibold">Before vs. Now:</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${impBadgeColor}">
+                    ${escapeHTML(v.improvementStatus || 'Not Recorded')}
+                  </span>
+                  ${v.improvementNote ? `<span class="text-slate-600 dark:text-slate-300">— ${escapeHTML(v.improvementNote)}</span>` : ''}
+                </div>
+                ${
+                  (v.leaveReason || v.leaveNote)
+                    ? `<div class="sm:col-span-2 p-2 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300">
+                        <span class="font-bold">Leave Reason (தமிழ்/EN):</span> ${escapeHTML(v.leaveReason || '')}
+                        ${v.leaveNote ? ` — <span>${escapeHTML(v.leaveNote)}</span>` : ''}
+                      </div>`
+                    : ''
+                }
+              </div>
+            </div>
+          `;
+        }).join('');
       }
       if (reasonFilter !== 'ALL') {
         list = list.filter(p => (p.finishReason || '') === reasonFilter);
@@ -6396,7 +6725,9 @@
       } catch (e) {}
 
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js?v=4').catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=6').then((reg) => {
+          reg.update().catch(() => {});
+        }).catch(() => {});
       }
       initGlassColorPalette();
       initPortalAuthLock();
