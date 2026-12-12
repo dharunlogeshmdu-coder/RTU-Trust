@@ -7,9 +7,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="RTU Physio OP" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json?v=4" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=4" />
+  <link rel="shortcut icon" type="image/svg+xml" href="./icon.svg?v=4" />
+  <link rel="apple-touch-icon" href="./icon.svg?v=4" />
   <title>Reaching the Unreached (RTU) • Health &amp; Physiotherapy OP Portal • G. Kallupatti</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -282,8 +283,36 @@
     <div id="login-card-box" class="w-full max-w-md rounded-3xl bg-gradient-to-br from-[#093E78]/55 via-[#0B0B0C]/90 to-[#093E78]/35 backdrop-blur-2xl border border-[#A3E635]/40 p-6 sm:p-8 shadow-2xl space-y-6">
       <!-- RTU Emblem & Identity -->
       <div class="text-center space-y-2.5">
-        <div class="w-20 h-20 mx-auto rounded-2xl overflow-hidden ring-2 ring-[#A3E635] shadow-lg glow-lime">
-          <img src="./icon.svg" alt="Reaching the Unreached (RTU) Logo" class="w-full h-full object-cover" />
+        <div class="w-24 h-24 mx-auto rounded-2xl overflow-hidden ring-2 ring-[#A3E635] shadow-lg glow-lime bg-[#0B0B0C]">
+          <svg viewBox="0 0 512 512" class="w-full h-full" aria-label="Reaching the Unreached (RTU) Logo">
+            <defs>
+              <linearGradient id="rtuLoginBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#093E78" />
+                <stop offset="52%" stop-color="#0B0B0C" />
+                <stop offset="100%" stop-color="#093E78" />
+              </linearGradient>
+              <linearGradient id="rtuLoginTextGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#DC2626" />
+                <stop offset="48%" stop-color="#F97316" />
+                <stop offset="100%" stop-color="#FACC15" />
+              </linearGradient>
+              <clipPath id="rtuLoginClip">
+                <rect x="16" y="16" width="480" height="480" rx="108" ry="108" />
+              </clipPath>
+            </defs>
+            <g clip-path="url(#rtuLoginClip)">
+              <rect x="16" y="16" width="480" height="480" fill="url(#rtuLoginBg)" />
+              <circle cx="110" cy="110" r="170" fill="#155BA8" opacity="0.42" />
+              <circle cx="410" cy="410" r="160" fill="#A3E635" opacity="0.2" />
+              <rect x="28" y="28" width="456" height="456" rx="96" ry="96" fill="none" stroke="#65A30D" stroke-opacity="0.7" stroke-width="6" />
+              <path d="M 105 162 Q 256 112 407 162" fill="none" stroke="#A16207" stroke-width="7" stroke-linecap="round" opacity="0.85" />
+              <text x="256" y="272" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="168" letter-spacing="-4" fill="url(#rtuLoginTextGrad)" stroke="#EF4444" stroke-width="2">RTU</text>
+              <text x="256" y="336" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="34" letter-spacing="4" fill="#F87171">REACHING</text>
+              <text x="256" y="376" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="31" letter-spacing="2" fill="#FCA5A5">THE UNREACHED</text>
+              <rect x="116" y="394" width="280" height="38" rx="19" fill="#093E78" stroke="#A3E635" stroke-width="3" />
+              <text x="256" y="418" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="15" letter-spacing="2.5" fill="#A3E635">HEALTH &amp; PHYSIO OP</text>
+            </g>
+          </svg>
         </div>
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#093E78]/65 border border-sky-400/30 text-[10px] font-mono font-bold text-sky-300">
           G. Kallupatti, Genguvarpatti • Society Reg. 42/1978
@@ -364,8 +393,36 @@
         <!-- Brand Header -->
         <div class="p-4 flex items-center justify-between gap-2.5">
           <div class="flex items-center gap-3 min-w-0">
-            <div class="w-11 h-11 rounded-2xl overflow-hidden ring-2 ring-[#A3E635] shadow-md shrink-0 bg-[#093E78]">
-              <img src="./icon.svg" alt="RTU Logo" class="w-full h-full object-cover" />
+            <div class="w-11 h-11 rounded-2xl overflow-hidden ring-2 ring-[#A3E635] shadow-md shrink-0 bg-[#0B0B0C]">
+              <svg viewBox="0 0 512 512" class="w-full h-full" aria-label="RTU Emblem">
+                <defs>
+                  <linearGradient id="rtuSideBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#093E78" />
+                    <stop offset="52%" stop-color="#0B0B0C" />
+                    <stop offset="100%" stop-color="#093E78" />
+                  </linearGradient>
+                  <linearGradient id="rtuSideTextGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#DC2626" />
+                    <stop offset="48%" stop-color="#F97316" />
+                    <stop offset="100%" stop-color="#FACC15" />
+                  </linearGradient>
+                  <clipPath id="rtuSideClip">
+                    <rect x="16" y="16" width="480" height="480" rx="108" ry="108" />
+                  </clipPath>
+                </defs>
+                <g clip-path="url(#rtuSideClip)">
+                  <rect x="16" y="16" width="480" height="480" fill="url(#rtuSideBg)" />
+                  <circle cx="110" cy="110" r="170" fill="#155BA8" opacity="0.42" />
+                  <circle cx="410" cy="410" r="160" fill="#A3E635" opacity="0.2" />
+                  <rect x="28" y="28" width="456" height="456" rx="96" ry="96" fill="none" stroke="#65A30D" stroke-opacity="0.7" stroke-width="6" />
+                  <path d="M 105 162 Q 256 112 407 162" fill="none" stroke="#A16207" stroke-width="7" stroke-linecap="round" opacity="0.85" />
+                  <text x="256" y="272" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="168" letter-spacing="-4" fill="url(#rtuSideTextGrad)" stroke="#EF4444" stroke-width="2">RTU</text>
+                  <text x="256" y="336" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="34" letter-spacing="4" fill="#F87171">REACHING</text>
+                  <text x="256" y="376" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="31" letter-spacing="2" fill="#FCA5A5">THE UNREACHED</text>
+                  <rect x="116" y="394" width="280" height="38" rx="19" fill="#093E78" stroke="#A3E635" stroke-width="3" />
+                  <text x="256" y="418" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="15" letter-spacing="2.5" fill="#A3E635">HEALTH &amp; PHYSIO OP</text>
+                </g>
+              </svg>
             </div>
             <div class="sidebar-label min-w-0">
               <h1 id="sidebar-hospital-name" class="text-[14px] font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white truncate">Reaching the Unreached (RTU)</h1>
@@ -482,8 +539,36 @@
         </button>
 
         <div onclick="switchTab('settings')" class="cursor-pointer flex items-center gap-3 p-2 rounded-2xl hover:bg-black/5 dark:hover:bg-[#093E78]/30 transition-colors" title="View RTU Trust Profile & Compliance">
-          <div class="relative w-10 h-10 rounded-full bg-gradient-to-br from-[#093E78] to-[#155BA8] text-[#A3E635] ring-1 ring-[#A3E635]/40 font-extrabold text-xs flex items-center justify-center shrink-0">
-            RTU
+          <div class="relative w-10 h-10 rounded-xl overflow-hidden bg-[#0B0B0C] ring-1 ring-[#A3E635]/60 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 512 512" class="w-full h-full">
+              <defs>
+                <linearGradient id="rtuFootBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#093E78" />
+                  <stop offset="52%" stop-color="#0B0B0C" />
+                  <stop offset="100%" stop-color="#093E78" />
+                </linearGradient>
+                <linearGradient id="rtuFootTextGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#DC2626" />
+                  <stop offset="48%" stop-color="#F97316" />
+                  <stop offset="100%" stop-color="#FACC15" />
+                </linearGradient>
+                <clipPath id="rtuFootClip">
+                  <rect x="16" y="16" width="480" height="480" rx="108" ry="108" />
+                </clipPath>
+              </defs>
+              <g clip-path="url(#rtuFootClip)">
+                <rect x="16" y="16" width="480" height="480" fill="url(#rtuFootBg)" />
+                <circle cx="110" cy="110" r="170" fill="#155BA8" opacity="0.42" />
+                <circle cx="410" cy="410" r="160" fill="#A3E635" opacity="0.2" />
+                <rect x="28" y="28" width="456" height="456" rx="96" ry="96" fill="none" stroke="#65A30D" stroke-opacity="0.7" stroke-width="6" />
+                <path d="M 105 162 Q 256 112 407 162" fill="none" stroke="#A16207" stroke-width="7" stroke-linecap="round" opacity="0.85" />
+                <text x="256" y="272" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="168" letter-spacing="-4" fill="url(#rtuFootTextGrad)" stroke="#EF4444" stroke-width="2">RTU</text>
+                <text x="256" y="336" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="34" letter-spacing="4" fill="#F87171">REACHING</text>
+                <text x="256" y="376" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="31" letter-spacing="2" fill="#FCA5A5">THE UNREACHED</text>
+                <rect x="116" y="394" width="280" height="38" rx="19" fill="#093E78" stroke="#A3E635" stroke-width="3" />
+                <text x="256" y="418" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="15" letter-spacing="2.5" fill="#A3E635">HEALTH &amp; PHYSIO OP</text>
+              </g>
+            </svg>
             <span class="w-2.5 h-2.5 rounded-full bg-[#A3E635] ring-2 ring-[#0B0B0C] absolute bottom-0 right-0"></span>
           </div>
           <div class="sidebar-label min-w-0 flex-1">
@@ -740,8 +825,36 @@
             <!-- Lobby Control Header -->
             <div class="portal-card rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 border-[#093E78]">
               <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#093E78] to-[#155BA8] ring-2 ring-[#A3E635] flex items-center justify-center text-[#A3E635] font-extrabold text-sm shrink-0">
-                  RTU
+                <div class="w-12 h-12 rounded-2xl overflow-hidden bg-[#0B0B0C] ring-2 ring-[#A3E635] flex items-center justify-center shrink-0 shadow">
+                  <svg viewBox="0 0 512 512" class="w-full h-full">
+                    <defs>
+                      <linearGradient id="rtuLobbyBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#093E78" />
+                        <stop offset="52%" stop-color="#0B0B0C" />
+                        <stop offset="100%" stop-color="#093E78" />
+                      </linearGradient>
+                      <linearGradient id="rtuLobbyTextGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#DC2626" />
+                        <stop offset="48%" stop-color="#F97316" />
+                        <stop offset="100%" stop-color="#FACC15" />
+                      </linearGradient>
+                      <clipPath id="rtuLobbyClip">
+                        <rect x="16" y="16" width="480" height="480" rx="108" ry="108" />
+                      </clipPath>
+                    </defs>
+                    <g clip-path="url(#rtuLobbyClip)">
+                      <rect x="16" y="16" width="480" height="480" fill="url(#rtuLobbyBg)" />
+                      <circle cx="110" cy="110" r="170" fill="#155BA8" opacity="0.42" />
+                      <circle cx="410" cy="410" r="160" fill="#A3E635" opacity="0.2" />
+                      <rect x="28" y="28" width="456" height="456" rx="96" ry="96" fill="none" stroke="#65A30D" stroke-opacity="0.7" stroke-width="6" />
+                      <path d="M 105 162 Q 256 112 407 162" fill="none" stroke="#A16207" stroke-width="7" stroke-linecap="round" opacity="0.85" />
+                      <text x="256" y="272" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="168" letter-spacing="-4" fill="url(#rtuLobbyTextGrad)" stroke="#EF4444" stroke-width="2">RTU</text>
+                      <text x="256" y="336" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="34" letter-spacing="4" fill="#F87171">REACHING</text>
+                      <text x="256" y="376" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="31" letter-spacing="2" fill="#FCA5A5">THE UNREACHED</text>
+                      <rect x="116" y="394" width="280" height="38" rx="19" fill="#093E78" stroke="#A3E635" stroke-width="3" />
+                      <text x="256" y="418" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="15" letter-spacing="2.5" fill="#A3E635">HEALTH &amp; PHYSIO OP</text>
+                    </g>
+                  </svg>
                 </div>
                 <div>
                   <div class="flex flex-wrap items-center gap-2">
@@ -1850,6 +1963,79 @@
     </div>
   </div>
 
+  <!-- ==================== WHATSAPP TOKEN IMAGE & MESSAGE SHARE MODAL ==================== -->
+  <div id="whatsapp-token-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-4 overflow-y-auto">
+    <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-[#0B0B0C]/95 backdrop-blur-2xl border-2 border-emerald-500/50 p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-emerald-400">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            RTU Digital Token Card • WhatsApp Share
+          </span>
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">Send OP Token Image to WhatsApp</h3>
+          <p id="wa-modal-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Preview token card &amp; send directly to patient's WhatsApp</p>
+        </div>
+        <button type="button" onclick="closeWhatsAppTokenModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-400 hover:text-white" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Rendered Canvas Token Card Preview -->
+      <div class="rounded-2xl overflow-hidden border border-[#093E78] bg-[#0B0B0C] shadow-lg flex items-center justify-center p-2">
+        <canvas id="wa-token-canvas" width="760" height="440" class="w-full h-auto rounded-xl"></canvas>
+      </div>
+
+      <!-- Editable Patient WhatsApp Number -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+        <div class="sm:col-span-7">
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Patient WhatsApp Number (10-digit or +91)</label>
+          <input
+            type="tel"
+            id="wa-phone-input"
+            placeholder="e.g., 98421 33412"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C] border border-slate-200 dark:border-emerald-500/40 focus:border-[#A3E635] outline-none text-xs sm:text-sm font-mono font-bold"
+          />
+        </div>
+        <div class="sm:col-span-5">
+          <button
+            type="button"
+            onclick="downloadWhatsAppTokenPNG()"
+            class="w-full py-2.5 px-3 rounded-xl bg-[#093E78] hover:bg-[#155BA8] border border-sky-400/35 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-all"
+          >
+            <svg class="w-4 h-4 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span>Download Token IMG</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Action Buttons: Share Image + Open WhatsApp Chat -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+        <button
+          type="button"
+          onclick="shareWhatsAppTokenImageNative()"
+          class="py-3 px-4 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-xs font-extrabold shadow-lg flex items-center justify-center gap-2 transition-all"
+          title="Shares the PNG Token Image directly on mobile/supported browsers or copies image to clipboard"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span>Share Token Image (IMG)</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openWhatsAppChatWithToken()"
+          class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-lg flex items-center justify-center gap-2 transition-all"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+          <span>Send on WhatsApp + IMG</span>
+        </button>
+      </div>
+
+      <p class="text-[11px] text-slate-400 text-center">
+        Tip: On desktop, clicking <strong>Send on WhatsApp + IMG</strong> copies the Token Image to your clipboard &amp; opens WhatsApp — simply press <kbd class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-[10px]">Ctrl+V</kbd> in chat to attach the image!
+      </p>
+    </div>
+  </div>
+
   <!-- Print Area (A4 Landscape & Individual/Total Reports) -->
   <div id="print-slip-area" class="hidden"></div>
 
@@ -2604,7 +2790,7 @@
             class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
               active
                 ? 'bg-[#A3E635] text-[#0B0B0C] border-[#A3E635] shadow-sm'
-                : 'bg-slate-50 dark:bg-[#0B0B0C]/80 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-[#093E78]/60 hover:border-[#A3E635]'
+                : 'bg-slate-50 dark:bg-[#0B0B0C] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-[#093E78] hover:border-[#A3E635]/60'
             }"
           >
             ${active ? '✓ ' : '+ '}${escapeHTML(tr)}
@@ -2838,30 +3024,30 @@
         register: 'RTU Physiotherapy OP Registration & Re-OP Entry',
         directory: 'Active Patient Directory & Visit Ledger',
         finished: 'Finished / Discharged Patients Archive',
-        calendar: 'Monthly Attendance Calendar • RTU G. Kallupatti',
-        reports: 'Attendance Print Reports & RTU Holidays',
+        calendar: 'Monthly Attendance Calendar',
+        reports: 'Attendance Print Reports & RTU Campus Holidays',
         lobby: 'RTU OP Lobby Token & Room Calling Display',
         staff: 'Doctors, Physiotherapists & Staff Roster',
-        settings: 'RTU Organization Profile & Data Backup'
+        settings: 'RTU Organization Profile & Backup Settings'
       };
 
       tabs.forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabId);
         const navBtn = document.getElementById(`nav-${t}`);
         if (t === tabId) {
-          navBtn.classList.add('bg-[#093E78]/80', 'dark:bg-[#093E78]/85', 'text-white', 'font-bold', 'border', 'border-[#A3E635]/45', 'shadow-sm');
+          navBtn.classList.add('bg-[#093E78]/85', 'text-white', 'font-bold', 'border', 'border-[#A3E635]/45', 'shadow-sm');
           navBtn.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-black/5', 'dark:hover:bg-[#093E78]/30');
         } else {
-          navBtn.classList.remove('bg-[#093E78]/80', 'dark:bg-[#093E78]/85', 'text-white', 'font-bold', 'border', 'border-[#A3E635]/45', 'shadow-sm');
+          navBtn.classList.remove('bg-[#093E78]/85', 'text-white', 'font-bold', 'border', 'border-[#A3E635]/45', 'shadow-sm');
           navBtn.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-black/5', 'dark:hover:bg-[#093E78]/30');
         }
         const mNavBtn = document.getElementById(`mnav-${t}`);
         if (mNavBtn) {
           if (t === tabId) {
-            mNavBtn.classList.add('text-[#A3E635]', 'bg-[#093E78]/60');
+            mNavBtn.classList.add('text-[#A3E635]', 'bg-[#093E78]/50');
             mNavBtn.classList.remove('text-slate-500', 'dark:text-slate-400');
           } else {
-            mNavBtn.classList.remove('text-[#A3E635]', 'bg-[#093E78]/60');
+            mNavBtn.classList.remove('text-[#A3E635]', 'bg-[#093E78]/50');
             mNavBtn.classList.add('text-slate-500', 'dark:text-slate-400');
           }
         }
@@ -3171,7 +3357,7 @@
                     <button onclick="moveTodayQueueRow('${p.id}', 1)" ${rowIdx === todayEntries.length - 1 ? 'disabled' : ''} class="px-1.5 py-0.5 bg-slate-200/70 dark:bg-[#093E78]/50 hover:bg-[#A3E635] hover:text-[#0B0B0C] disabled:opacity-25 text-[9px] leading-none font-bold border-t border-slate-300/50 dark:border-[#093E78]" title="Move Down">▼</button>
                   </div>
                   <div class="min-w-0">
-                    <span class="inline-block px-2 py-0.5 rounded-md font-mono text-[11px] font-extrabold ${isCurrentlyCalled ? 'bg-[#A3E635] text-[#0B0B0C]' : 'bg-[#093E78] text-sky-300'}">
+                    <span class="inline-block px-2 py-0.5 rounded-md font-mono text-[11px] font-extrabold ${isCurrentlyCalled ? 'bg-[#A3E635] text-[#0B0B0C]' : 'bg-[#093E78] text-[#A3E635]'}">
                       ${escapeHTML(token)}
                     </span>
                     <span class="block font-mono text-[10px] font-bold text-slate-500 dark:text-slate-400 mt-0.5">${p.opNumber}</span>
@@ -3199,7 +3385,7 @@
               </div>
             </td>
             <td class="py-2.5 px-3 align-middle">
-              <div class="mobile-row-grid grid grid-cols-3 gap-1 w-full md:w-60">
+              <div class="mobile-row-grid grid grid-cols-3 gap-1 w-full md:w-64">
                 ${
                   visit.status !== 'Completed'
                     ? `<button onclick="completeVisitAndMoveToRehab('${p.id}', '${today}')" class="h-8 md:h-6 px-1.5 rounded-md bg-[#A3E635] text-[#0B0B0C] hover:bg-[#BEF264] text-[11px] md:text-[10px] font-extrabold inline-flex items-center justify-center shadow-sm transition-all" title="Finish OP Session & Log Out Time, Treatment, Meds, Stim & Progress">
@@ -3212,14 +3398,14 @@
                 <button onclick="callPatientToLobby('${p.id}', '${today}')" class="h-8 md:h-6 px-1.5 rounded-md bg-[#093E78] hover:bg-[#155BA8] border border-sky-400/35 text-white text-[11px] md:text-[10px] font-bold inline-flex items-center justify-center shadow-sm transition-all">
                   Call Room
                 </button>
-                <button onclick="openPatientDrawer('${p.id}')" class="h-8 md:h-6 px-1.5 rounded-md bg-slate-100 dark:bg-white/10 hover:bg-[#093E78] hover:text-white text-[11px] md:text-[10px] font-semibold inline-flex items-center justify-center transition-colors">
-                  History
+                <button onclick="openWhatsAppTokenModal('${p.id}', '${today}')" class="h-8 md:h-6 px-1.5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] md:text-[10px] font-extrabold inline-flex items-center justify-center shadow-sm transition-all" title="Send Token Card Image to WhatsApp">
+                  WA Token
                 </button>
-                <button onclick="printIndividualPatientFullReport('${p.id}')" class="h-8 md:h-6 px-1.5 rounded-md bg-[#A3E635]/15 text-slate-900 dark:text-[#A3E635] hover:bg-[#A3E635] hover:text-[#0B0B0C] text-[11px] md:text-[10px] font-bold inline-flex items-center justify-center transition-colors" title="Print Individual Full Patient Report">
+                <button onclick="printIndividualPatientFullReport('${p.id}')" class="h-8 md:h-6 px-1.5 rounded-md bg-[#A3E635]/15 text-slate-900 dark:text-[#A3E635] hover:bg-[#A3E635] hover:text-[#0B0B0C] text-[11px] md:text-[10px] font-bold inline-flex items-center justify-center transition-colors" title="Print Individual Patient Full Report">
                   Print Indiv.
                 </button>
-                <button onclick="openEditPatientDirectly('${p.id}')" class="h-8 md:h-6 px-1.5 rounded-md bg-slate-200/70 dark:bg-white/10 hover:bg-[#093E78] hover:text-white text-[11px] md:text-[10px] font-semibold inline-flex items-center justify-center transition-colors">
-                  Edit
+                <button onclick="openPatientDrawer('${p.id}')" class="h-8 md:h-6 px-1.5 rounded-md bg-slate-100 dark:bg-white/10 hover:bg-[#093E78] hover:text-white text-[11px] md:text-[10px] font-semibold inline-flex items-center justify-center transition-colors">
+                  History
                 </button>
                 <button onclick="deletePatientRecord('${p.id}')" class="h-8 md:h-6 px-1.5 rounded-md bg-rose-500/15 text-rose-400 hover:bg-rose-500 hover:text-white text-[11px] md:text-[10px] font-bold inline-flex items-center justify-center transition-colors">
                   Delete
@@ -3238,7 +3424,7 @@
                   <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#A3E635]/20 text-[#A3E635] font-mono">
                     Day ${p.visits.length}
                   </span>
-                  ${visit.visitType === 'Re-OP' ? `<span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-sky-500/20 text-sky-300">Re-OP</span>` : ''}
+                  ${visit.visitType === 'Re-OP' ? `<span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-[#093E78] text-sky-300">Re-OP</span>` : ''}
                 </div>
                 ${(() => {
                   const gapDays = getPreviousGapBeforeVisit(p, today);
@@ -3335,7 +3521,7 @@
               ? 'bg-[#093E78] text-sky-300'
               : v.improvementStatus === 'Mild Improvement'
               ? 'bg-sky-500/20 text-sky-300'
-              : 'bg-slate-500/15 text-slate-400';
+              : 'bg-slate-500/20 text-slate-400';
 
           return `
             <div class="p-3.5 rounded-2xl glass-subpanel space-y-2.5">
@@ -3347,7 +3533,7 @@
                   <div>
                     <div class="flex flex-wrap items-center gap-1.5">
                       <span class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">${formatDateWithDay(v.date)}</span>
-                      <span class="px-2 py-0.5 rounded bg-white dark:bg-[#0B0B0C] font-mono text-[10px] font-bold text-slate-600 dark:text-sky-200">
+                      <span class="px-2 py-0.5 rounded bg-white dark:bg-[#0B0B0C] font-mono text-[10px] font-bold text-slate-600 dark:text-slate-300">
                         In: ${escapeHTML(v.time || '-')} ${v.outTime ? `→ Out: ${escapeHTML(v.outTime)}` : '(In Session)'}
                       </span>
                     </div>
@@ -3357,10 +3543,13 @@
                   </div>
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
-                  <button onclick="openSessionClinicalModal('${patient.id}', '${v.date}')" class="px-2.5 py-1 rounded-lg bg-[#093E78] text-[#A3E635] hover:bg-[#A3E635] hover:text-[#0B0B0C] text-[11px] font-bold transition-colors">
+                  <button onclick="openWhatsAppTokenModal('${patient.id}', '${v.date}')" class="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition-colors">
+                    WA Token
+                  </button>
+                  <button onclick="openSessionClinicalModal('${patient.id}', '${v.date}')" class="px-2.5 py-1 rounded-lg bg-[#093E78] text-sky-300 hover:bg-[#A3E635] hover:text-[#0B0B0C] text-[11px] font-bold transition-colors">
                     Edit Note
                   </button>
-                  <button onclick="removePatientVisit('${patient.id}', '${v.date}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors" title="Remove this date">
+                  <button onclick="removePatientVisit('${patient.id}', '${v.date}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/15 transition-colors" title="Remove this date">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                   </button>
                 </div>
@@ -3377,7 +3566,7 @@
                 </div>
                 <div>
                   <span class="text-slate-400 font-semibold">Physio Stim:</span>
-                  <span class="${v.stimulationGiven ? 'text-sky-300 font-bold font-mono' : 'text-slate-500 dark:text-slate-400'}"> ${stimStr}</span>
+                  <span class="${v.stimulationGiven ? 'text-sky-400 font-bold font-mono' : 'text-slate-500 dark:text-slate-400'}"> ${stimStr}</span>
                 </div>
                 <div class="sm:col-span-2 flex flex-wrap items-center gap-1.5">
                   <span class="text-slate-400 font-semibold">Before vs. Now:</span>
@@ -3465,8 +3654,11 @@
 
     // ==================== QUICK SEARCH, RE-OP & NEW OP REGISTRATION ====================
     function setRegVillagePreset(val) {
-      const input = document.getElementById('reg-address');
-      if (input) input.value = val;
+      const addrInput = document.getElementById('reg-address');
+      if (addrInput) {
+        addrInput.value = val;
+        addrInput.focus();
+      }
     }
 
     function handleQuickSearch(query) {
@@ -3490,7 +3682,7 @@
       if (matches.length === 0) {
         container.innerHTML = `
           <div class="p-3.5 rounded-2xl glass-subpanel flex items-center justify-between gap-3">
-            <span class="text-xs text-slate-500 dark:text-slate-300">No existing RTU OP card found for "<strong>${escapeHTML(query)}</strong>".</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">No existing OP card found for "<strong>${escapeHTML(query)}</strong>".</span>
             <button onclick="switchTab('register')" class="px-3.5 py-2 rounded-xl bg-[#A3E635] text-[#0B0B0C] text-xs font-extrabold shrink-0">+ Register New OP</button>
           </div>
         `;
@@ -3511,13 +3703,14 @@
                 <span class="text-xs text-slate-400 font-mono">(${p.age}y / ${p.gender[0]} • ${escapeHTML(p.phone)})</span>
                 ${finished ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-400">Finished (${escapeHTML(p.finishReason || 'Archived')})</span>` : ''}
               </div>
-              <div class="text-xs text-slate-500 dark:text-slate-300 mt-1">
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 ${escapeHTML(p.condition)} • Visited <strong>${p.visits.length} days</strong> • Absent: <strong>${daysAbsent}d</strong>
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button onclick="openWhatsAppTokenModal('${p.id}')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">WA Token</button>
+              <button onclick="printIndividualPatientFullReport('${p.id}')" class="px-3 py-2 rounded-xl bg-[#093E78] hover:bg-[#155BA8] text-white text-xs font-bold border border-sky-400/35">Print Report</button>
               <button onclick="openPatientDrawer('${p.id}')" class="px-3 py-2 rounded-xl bg-slate-200/70 dark:bg-white/10 text-xs font-semibold">Ledger</button>
-              <button onclick="printIndividualPatientFullReport('${p.id}')" class="px-3 py-2 rounded-xl bg-[#093E78] text-white text-xs font-bold border border-sky-400/35">Print Report</button>
               ${
                 finished
                   ? `<button onclick="restoreFinishedPatient('${p.id}', true); clearQuickSearch();" class="px-4 py-2 rounded-xl bg-[#A3E635] text-[#0B0B0C] text-xs font-extrabold shadow">Restore &amp; Check-In</button>`
@@ -3563,7 +3756,7 @@
             Already Registered RTU OP Members Found (Click to Record Re-OP):
           </div>
           ${matches.map(p => `
-            <div class="p-2.5 rounded-xl bg-white dark:bg-[#0B0B0C]/90 border border-slate-200 dark:border-[#093E78] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="p-2.5 rounded-xl bg-white dark:bg-[#0B0B0C]/85 border border-slate-200 dark:border-[#093E78] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="font-mono text-xs font-extrabold text-[#A3E635]">${p.opNumber}</span>
@@ -3573,7 +3766,10 @@
                 <span class="block text-[11px] text-slate-500 dark:text-slate-400">${escapeHTML(p.condition)} • Total Visits: ${p.visits.length} days</span>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="printIndividualPatientFullReport('${p.id}')" class="px-3 py-2 rounded-xl bg-[#093E78] text-white text-xs font-bold border border-sky-400/35">
+                <button type="button" onclick="openWhatsAppTokenModal('${p.id}')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+                  WA Token
+                </button>
+                <button type="button" onclick="printIndividualPatientFullReport('${p.id}')" class="px-3 py-2 rounded-xl bg-[#093E78] hover:bg-[#155BA8] text-white text-xs font-bold border border-sky-400/35">
                   Print Indiv. Report
                 </button>
                 <button type="button" onclick="recordExistingPatientReOp('${p.id}')" class="px-3.5 py-2 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-xs font-extrabold shadow">
@@ -3763,15 +3959,6 @@
       showToast(`Re-announcing Token ${c.token} (${c.patientName})`, 'success');
     }
 
-    function printActiveLobbyPatientReport() {
-      if (!appState.lobbyCall || !appState.lobbyCall.opNumber) {
-        showToast('No active patient currently called on Lobby TV.', 'warning');
-        return;
-      }
-      const p = appState.patients.find(item => item.opNumber === appState.lobbyCall.opNumber);
-      if (p) printIndividualPatientFullReport(p.id);
-    }
-
     function toggleLobbyFullscreen() {
       const wrapper = document.getElementById('lobby-display-wrapper');
       const btn = document.getElementById('lobby-fullscreen-btn');
@@ -3781,12 +3968,19 @@
       if (btn) btn.textContent = isLobbyFullscreen ? 'Exit Fullscreen TV' : 'Fullscreen TV Mode';
     }
 
+    function printActiveLobbyPatientReport() {
+      if (!appState.lobbyCall) {
+        showToast('No patient is currently being called in the Lobby.', 'warning');
+        return;
+      }
+      const patient = appState.patients.find(p => p.opNumber === appState.lobbyCall.opNumber);
+      if (!patient) return;
+      printIndividualPatientFullReport(patient.id);
+    }
+
     function renderLobbyDisplay() {
-      const s = appState.settings || buildOfficialRTUSettings();
       const titleEl = document.getElementById('lobby-hospital-title');
-      if (titleEl) titleEl.textContent = `${s.hospitalName} • Health & Physiotherapy Centre`;
-      const subEl = document.getElementById('lobby-hospital-sub');
-      if (subEl) subEl.textContent = `${s.hospitalAddress} • Tel: ${s.phone || '04546-236230'} • Soc. Reg: 42/1978`;
+      if (titleEl) titleEl.textContent = `${appState.settings.hospitalName} • Health & Physiotherapy Centre`;
 
       const call = appState.lobbyCall;
       const nowCallingEl = document.getElementById('lobby-now-calling-content');
@@ -3799,15 +3993,15 @@
             <div>
               <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Token Number</span>
               <div class="text-5xl sm:text-6xl font-extrabold font-mono text-[#A3E635] tracking-tight mt-1">${escapeHTML(call.token)}</div>
-              <span class="inline-block mt-2 px-2.5 py-0.5 rounded-md bg-[#093E78] font-mono text-xs text-sky-200">${escapeHTML(call.opNumber)}</span>
+              <span class="inline-block mt-2 px-2.5 py-0.5 rounded-md bg-[#093E78] font-mono text-xs text-sky-300 font-bold">${escapeHTML(call.opNumber)}</span>
             </div>
             <div class="sm:text-right">
               <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Proceed To</span>
-              <div class="text-3xl sm:text-4xl font-extrabold font-mono text-sky-300 mt-1">${escapeHTML(call.room)}</div>
+              <div class="text-3xl sm:text-4xl font-extrabold font-mono text-white mt-1">${escapeHTML(call.room)}</div>
               <div class="text-sm sm:text-base font-bold text-[#A3E635] mt-1">${escapeHTML(call.doctorName)}</div>
             </div>
           </div>
-          <div class="mt-5 pt-4 border-t border-slate-200/60 dark:border-[#093E78]/60">
+          <div class="mt-5 pt-4 border-t border-slate-200/60 dark:border-[#093E78]/50">
             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Patient Name</span>
             <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-0.5">${escapeHTML(call.patientName)}</div>
           </div>
@@ -3828,10 +4022,10 @@
         roomsGrid.innerHTML = doctors.map(d => {
           const activeInThisRoom = call && call.room === d.room ? call : null;
           return `
-            <div class="p-3.5 rounded-2xl glass-subpanel ${activeInThisRoom ? 'border-[#A3E635]' : ''} flex items-center justify-between gap-3">
+            <div class="p-3.5 rounded-2xl glass-subpanel ${activeInThisRoom ? 'border-[#A3E635]/70' : ''} flex items-center justify-between gap-3">
               <div>
                 <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 rounded-md bg-[#093E78] text-sky-300 font-mono text-xs font-extrabold">${escapeHTML(d.room)}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-[#093E78] text-[#A3E635] font-mono text-xs font-extrabold">${escapeHTML(d.room)}</span>
                   <strong class="text-xs sm:text-sm text-slate-900 dark:text-white">${escapeHTML(d.name)}</strong>
                 </div>
                 <span class="block text-[11px] text-slate-400 mt-0.5">${escapeHTML(d.role)}</span>
@@ -3840,7 +4034,7 @@
                 ${
                   activeInThisRoom
                     ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-extrabold bg-[#A3E635] text-[#0B0B0C]">Token ${escapeHTML(activeInThisRoom.token)}</span>`
-                    : `<span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${d.onDuty ? 'bg-[#A3E635]/20 text-[#A3E635]' : 'bg-slate-500/15 text-slate-400'}">${d.onDuty ? 'Available' : 'Off Duty'}</span>`
+                    : `<span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${d.onDuty ? 'bg-[#A3E635]/20 text-[#A3E635]' : 'bg-slate-500/20 text-slate-400'}">${d.onDuty ? 'Available' : 'Off Duty'}</span>`
                 }
               </div>
             </div>
@@ -3869,7 +4063,7 @@
             <div onclick="callPatientToLobby('${p.id}', '${today}')" class="cursor-pointer p-3.5 rounded-2xl glass-subpanel hover:border-[#A3E635] transition-all flex flex-col justify-between gap-2">
               <div class="flex items-center justify-between">
                 <span class="px-2.5 py-0.5 rounded-lg font-mono text-xs font-extrabold bg-[#093E78] text-[#A3E635]">${escapeHTML(v.token || 'T-01')}</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${v.status === 'Completed' ? 'bg-[#A3E635]/20 text-[#A3E635]' : v.status === 'In Room' ? 'bg-[#A3E635] text-[#0B0B0C]' : 'bg-sky-500/20 text-sky-300'}">${escapeHTML(v.status || 'Waiting')}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${v.status === 'Completed' ? 'bg-[#A3E635]/20 text-[#A3E635]' : v.status === 'In Room' ? 'bg-sky-400/20 text-sky-300' : 'bg-white/10 text-slate-300'}">${escapeHTML(v.status || 'Waiting')}</span>
               </div>
               <div>
                 <div class="font-bold text-sm text-slate-900 dark:text-white truncate">${escapeHTML(p.name)}</div>
@@ -3960,7 +4154,7 @@
           clinicalPreviewHTML = `
             <div class="mt-2 p-2.5 rounded-xl glass-subpanel space-y-1 text-[11px]">
               <div class="flex flex-wrap items-center justify-between gap-1.5">
-                <span class="font-mono font-bold text-sky-300">${formatDisplayDate(latestNoteVisit.date)} • ${timeRange}</span>
+                <span class="font-mono font-bold text-sky-400">${formatDisplayDate(latestNoteVisit.date)} • ${timeRange}</span>
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#A3E635]/20 text-[#A3E635]">${escapeHTML(impLabel)}</span>
               </div>
               <div class="text-slate-700 dark:text-slate-200">
@@ -4000,7 +4194,7 @@
                 <div class="text-xs text-slate-400 font-mono">${p.age}y / ${p.gender[0]} • ${escapeHTML(p.phone)}</div>
                 ${
                   historyDate
-                    ? `<span class="inline-block w-fit mt-1 px-2 py-0.5 rounded text-[10px] font-bold ${visitedOnFilterDate ? 'bg-[#A3E635]/20 text-[#A3E635]' : 'bg-rose-500/15 text-rose-400'}">
+                    ? `<span class="inline-block w-fit mt-1 px-2 py-0.5 rounded text-[10px] font-bold ${visitedOnFilterDate ? 'bg-[#A3E635]/20 text-[#A3E635]' : 'bg-rose-500/20 text-rose-400'}">
                         ${formatDisplayDate(historyDate)}: ${visitedOnFilterDate ? 'Present' : 'Absent'}
                       </span>`
                     : ''
@@ -4009,7 +4203,7 @@
               </div>
             </td>
             <td class="py-3.5 px-4 align-top">
-              <div class="mobile-row-grid grid grid-cols-3 gap-2 md:gap-1.5 w-full md:w-60">
+              <div class="mobile-row-grid grid grid-cols-3 gap-2 md:gap-1.5 w-full md:w-64">
                 <button onclick="openSessionClinicalModal('${p.id}', '${today}')" class="h-9 md:h-7 px-2 rounded-lg bg-[#A3E635] text-[#0B0B0C] hover:bg-[#BEF264] text-xs md:text-[11px] font-extrabold inline-flex items-center justify-center shadow-sm transition-all" title="Record or Edit Today's Out Time, Treatment, Meds, Stim & Progress">
                   Daily Note
                 </button>
@@ -4018,12 +4212,12 @@
                     ? `<button onclick="openPatientDrawer('${p.id}')" class="h-9 md:h-7 px-2 rounded-lg bg-[#A3E635]/20 text-[#A3E635] border border-[#A3E635]/40 text-xs md:text-[11px] font-bold inline-flex items-center justify-center">
                         ✓ Today
                       </button>`
-                    : `<button onclick="logPatientVisit('${p.id}')" class="h-9 md:h-7 px-2 rounded-lg bg-[#093E78] hover:bg-[#155BA8] border border-sky-400/35 text-white text-xs md:text-[11px] font-bold inline-flex items-center justify-center shadow-sm">
+                    : `<button onclick="logPatientVisit('${p.id}')" class="h-9 md:h-7 px-2 rounded-lg bg-[#093E78] hover:bg-[#155BA8] text-white text-xs md:text-[11px] font-bold inline-flex items-center justify-center shadow-sm">
                         + Log Today
                       </button>`
                 }
-                <button onclick="openFinishPatientModal('${p.id}')" class="h-9 md:h-7 px-2 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/30 hover:bg-rose-500 hover:text-white text-xs md:text-[11px] font-bold inline-flex items-center justify-center transition-colors">
-                  Finish
+                <button onclick="openWhatsAppTokenModal('${p.id}')" class="h-9 md:h-7 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs md:text-[11px] font-extrabold inline-flex items-center justify-center transition-colors">
+                  WA Token
                 </button>
                 <button onclick="openPatientDrawer('${p.id}')" class="h-9 md:h-7 px-2 rounded-lg bg-slate-100 dark:bg-white/10 hover:bg-[#093E78] hover:text-white text-xs md:text-[11px] font-semibold inline-flex items-center justify-center transition-colors">
                   Ledger
@@ -4031,8 +4225,8 @@
                 <button onclick="printIndividualPatientFullReport('${p.id}')" class="h-9 md:h-7 px-2 rounded-lg bg-[#A3E635]/15 text-slate-900 dark:text-[#A3E635] hover:bg-[#A3E635] hover:text-[#0B0B0C] text-xs md:text-[11px] font-bold inline-flex items-center justify-center transition-colors" title="Print Individual Full Patient Report">
                   Print Indiv.
                 </button>
-                <button onclick="openEditPatientDirectly('${p.id}')" class="h-9 md:h-7 px-2 rounded-lg bg-slate-200/70 dark:bg-white/10 hover:bg-[#093E78] hover:text-white text-xs md:text-[11px] font-semibold inline-flex items-center justify-center transition-colors">
-                  Edit
+                <button onclick="openFinishPatientModal('${p.id}')" class="h-9 md:h-7 px-2 rounded-lg bg-rose-500/15 text-rose-400 border border-rose-500/35 hover:bg-rose-500 hover:text-white text-xs md:text-[11px] font-bold inline-flex items-center justify-center transition-colors">
+                  Finish
                 </button>
               </div>
             </td>
@@ -4107,10 +4301,13 @@
             <td class="py-3.5 px-4 text-xs font-mono text-slate-400 whitespace-nowrap">${formatDisplayDate(p.finishedDate)}</td>
             <td class="py-3.5 px-4 text-right whitespace-nowrap">
               <div class="inline-flex flex-wrap gap-1.5 justify-end">
-                <button onclick="printIndividualPatientFullReport('${p.id}')" class="px-3 py-1.5 rounded-lg bg-[#093E78] text-white hover:bg-[#155BA8] border border-sky-400/35 text-xs font-bold transition-colors">
-                  Print Indiv.
+                <button onclick="openWhatsAppTokenModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors">
+                  WA Token
                 </button>
-                <button onclick="restoreFinishedPatient('${p.id}', false)" class="px-3 py-1.5 rounded-lg bg-white/10 text-sky-300 hover:bg-[#093E78] hover:text-white text-xs font-bold transition-colors">
+                <button onclick="printIndividualPatientFullReport('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-[#093E78] hover:bg-[#155BA8] text-white text-xs font-bold border border-sky-400/35 transition-colors">
+                  Print
+                </button>
+                <button onclick="restoreFinishedPatient('${p.id}', false)" class="px-3 py-1.5 rounded-lg bg-[#093E78]/60 text-sky-300 hover:bg-[#093E78] hover:text-white text-xs font-bold transition-colors">
                   Restore OP
                 </button>
                 <button onclick="restoreFinishedPatient('${p.id}', true)" class="px-3 py-1.5 rounded-lg bg-[#A3E635] text-[#0B0B0C] hover:bg-[#BEF264] text-xs font-extrabold transition-colors">
@@ -4135,7 +4332,7 @@
           <div>
             <div class="flex items-center justify-between gap-2">
               <span class="px-2.5 py-0.5 rounded-md bg-[#093E78] text-[#A3E635] font-mono text-xs font-extrabold">${escapeHTML(s.room)}</span>
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${s.onDuty ? 'bg-[#A3E635]/20 text-[#A3E635]' : 'bg-slate-500/15 text-slate-400'}">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${s.onDuty ? 'bg-[#A3E635]/20 text-[#A3E635]' : 'bg-slate-500/20 text-slate-400'}">
                 ${s.onDuty ? '● On Duty' : '○ Off Duty'}
               </span>
             </div>
@@ -4427,10 +4624,15 @@
       saveState();
       closeDeleteAllPasswordModal();
       closePatientDrawer();
-      clearQuickSearch();
       refreshAllViews();
       switchTab('dashboard');
-      showToast('All details deleted! System reset to clean slate starting at RTU-OP-1001.', 'success');
+      showToast('All details deleted! System reset to clean slate (Next OP: RTU-OP-1001).', 'warning');
+    }
+
+    // ==================== CALENDAR & CSV EXPORT ====================
+    function changeCalendarMonth(delta) {
+      calendarViewDate = new Date(calendarViewDate.getFullYear(), calendarViewDate.getMonth() + delta, 1);
+      renderCalendar();
     }
 
     function resetCalendarToToday() {
@@ -4871,28 +5073,63 @@
       if (!printArea) return;
       printArea.innerHTML = htmlContent;
       printArea.classList.remove('hidden');
-      window.scrollTo(0, 0);
       setTimeout(() => {
         window.print();
-      }, 150);
+      }, 120);
+    }
+
+    function getRTUInlineSVGIcon(sizePx = 56) {
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="${sizePx}" height="${sizePx}" style="display:block; flex-shrink:0;">
+          <defs>
+            <linearGradient id="rtuPrintBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#093E78" />
+              <stop offset="52%" stop-color="#0B0B0C" />
+              <stop offset="100%" stop-color="#093E78" />
+            </linearGradient>
+            <linearGradient id="rtuPrintTextGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#DC2626" />
+              <stop offset="48%" stop-color="#F97316" />
+              <stop offset="100%" stop-color="#FACC15" />
+            </linearGradient>
+            <clipPath id="rtuPrintClip">
+              <rect x="16" y="16" width="480" height="480" rx="108" ry="108" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#rtuPrintClip)">
+            <rect x="16" y="16" width="480" height="480" fill="url(#rtuPrintBg)" />
+            <circle cx="110" cy="110" r="170" fill="#155BA8" opacity="0.42" />
+            <circle cx="410" cy="410" r="160" fill="#A3E635" opacity="0.2" />
+            <rect x="28" y="28" width="456" height="456" rx="96" ry="96" fill="none" stroke="#65A30D" stroke-opacity="0.7" stroke-width="6" />
+            <path d="M 105 162 Q 256 112 407 162" fill="none" stroke="#A16207" stroke-width="7" stroke-linecap="round" opacity="0.85" />
+            <text x="256" y="272" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="168" letter-spacing="-4" fill="url(#rtuPrintTextGrad)" stroke="#EF4444" stroke-width="2">RTU</text>
+            <text x="256" y="336" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="34" letter-spacing="4" fill="#F87171">REACHING</text>
+            <text x="256" y="376" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="31" letter-spacing="2" fill="#FCA5A5">THE UNREACHED</text>
+            <rect x="116" y="394" width="280" height="38" rx="19" fill="#093E78" stroke="#A3E635" stroke-width="3" />
+            <text x="256" y="418" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="15" letter-spacing="2.5" fill="#A3E635">HEALTH &amp; PHYSIO OP</text>
+          </g>
+        </svg>
+      `;
     }
 
     function buildRTUPrintLetterheadHTML(reportSubtitle) {
       const s = appState.settings || buildOfficialRTUSettings();
       return `
-        <div style="text-align: center; border-bottom: 2px solid #093E78; padding-bottom: 8px; margin-bottom: 10px;">
-          <h1 style="margin: 0; font-size: 17pt; color: #093E78; letter-spacing: 0.4px; text-transform: uppercase;">${escapeHTML(s.hospitalName || 'Reaching the Unreached (RTU)')}</h1>
-          <p style="margin: 2px 0; font-size: 9pt; font-weight: 700; color: #0f172a;">${escapeHTML(s.hospitalSub || 'Health & Physiotherapy Centre • Non-Profit Rural Development & Child-Care Organization')}</p>
-          <p style="margin: 1px 0; font-size: 8.5pt; color: #1e293b;">${escapeHTML(s.hospitalAddress || 'G. Kallupatti (Post), Genguvarpatti Area, Periyakulam Taluk, Theni District, Tamil Nadu – 625203')}</p>
-          <p style="margin: 2px 0; font-size: 8pt; color: #334155;">
-            <strong>Tel:</strong> ${escapeHTML(s.phone || '04546-236230, 236645')} &nbsp;|&nbsp;
-            <strong>Contact:</strong> ${escapeHTML(s.email || 'rtu@rtuindia.org | rtuadmin@gmail.com | rtuindia.org')}
-          </p>
-          <p style="margin: 1px 0; font-size: 8pt; color: #334155;">
-            ${escapeHTML(s.regInfo || 'Society Reg. No: 42/1978 | FCRA No: 075940008 (Valid through 31-03-2028)')} &nbsp;|&nbsp;
-            ${escapeHTML(s.leadership || 'Founder (1974): Brother James E. Kimpton • President: Rev. Fr. J. Antony Paulsamy')}
-          </p>
-          <div style="margin-top: 6px; padding: 4px 10px; background: #093E78; color: #ffffff; font-size: 9.5pt; font-weight: 700; text-transform: uppercase;">
+        <div style="border-bottom: 2px solid #093E78; padding-bottom: 8px; margin-bottom: 10px;">
+          <div style="text-align: center;">
+            <h1 style="margin: 0; font-size: 16.5pt; color: #093E78; letter-spacing: 0.4px; text-transform: uppercase;">${escapeHTML(s.hospitalName || 'Reaching the Unreached (RTU)')}</h1>
+            <p style="margin: 2px 0; font-size: 8.8pt; font-weight: 700; color: #0f172a;">${escapeHTML(s.hospitalSub || 'Health & Physiotherapy Centre • Non-Profit Rural Development & Child-Care Organization')}</p>
+            <p style="margin: 1px 0; font-size: 8.2pt; color: #1e293b;">${escapeHTML(s.hospitalAddress || 'G. Kallupatti (Post), Genguvarpatti Area, Periyakulam Taluk, Theni District, Tamil Nadu – 625203')}</p>
+            <p style="margin: 2px 0; font-size: 7.8pt; color: #334155;">
+              <strong>Tel:</strong> ${escapeHTML(s.phone || '04546-236230, 236645')} &nbsp;|&nbsp;
+              <strong>Contact:</strong> ${escapeHTML(s.email || 'rtu@rtuindia.org | rtuadmin@gmail.com | rtuindia.org')}
+            </p>
+            <p style="margin: 1px 0; font-size: 7.8pt; color: #334155;">
+              ${escapeHTML(s.regInfo || 'Society Reg. No: 42/1978 | FCRA No: 075940008 (Valid through 31-03-2028)')} &nbsp;|&nbsp;
+              ${escapeHTML(s.leadership || 'Founder (1974): Brother James E. Kimpton • President: Rev. Fr. J. Antony Paulsamy')}
+            </p>
+          </div>
+          <div style="margin-top: 6px; padding: 4px 10px; background: #093E78; color: #ffffff; font-size: 9.2pt; font-weight: 700; text-transform: uppercase; text-align: center;">
             ${escapeHTML(reportSubtitle)}
           </div>
         </div>
@@ -5259,9 +5496,9 @@
       const html = `
         <div style="font-family: Arial, Helvetica, sans-serif; color: #0f172a; max-width: 440px; margin: 0 auto; border: 2px solid #093E78; padding: 14px;">
           <div style="text-align:center; border-bottom:1.5px solid #093E78; padding-bottom:8px; margin-bottom:10px;">
-            <strong style="font-size:13pt; color:#093E78; text-transform:uppercase;">${escapeHTML(s.hospitalName || 'Reaching the Unreached (RTU)')}</strong><br/>
+            <strong style="font-size:12.5pt; color:#093E78; text-transform:uppercase;">${escapeHTML(s.hospitalName || 'Reaching the Unreached (RTU)')}</strong><br/>
             <span style="font-size:8.5pt; font-weight:700;">Health &amp; Physiotherapy Centre • G. Kallupatti, Genguvarpatti</span><br/>
-            <span style="font-size:8pt; color:#334155;">Periyakulam Tk, Theni Dist. – 625203 • Tel: ${escapeHTML(s.phone || '04546-236230')} • Reg: 42/1978</span>
+            <span style="font-size:7.8pt; color:#334155;">Periyakulam Tk, Theni Dist. – 625203 • Tel: ${escapeHTML(s.phone || '04546-236230')} • Reg: 42/1978</span>
           </div>
           <table style="width:100%; table-layout:fixed; border-collapse:collapse; font-size:10pt;">
             <tr><td style="width:40%; font-weight:700;">OP Number:</td><td>${escapeHTML(p.opNumber)}</td></tr>
@@ -5274,6 +5511,332 @@
         </div>
       `;
       triggerPrintHTML(html);
+    }
+
+    // ==================== WHATSAPP DIGITAL TOKEN IMAGE GENERATOR & SENDER ====================
+    let activeWhatsAppTokenContext = null;
+
+    function formatWhatsAppPhoneDigits(rawPhone) {
+      const digits = String(rawPhone || '').replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.length === 10) return `91${digits}`;
+      return digits;
+    }
+
+    function drawRoundedRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function renderWhatsAppTokenCanvas(patient, visit) {
+      const canvas = document.getElementById('wa-token-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const s = appState.settings || buildOfficialRTUSettings();
+      const w = canvas.width;
+      const h = canvas.height;
+
+      // Midnight Black + Royal Blue Glass Background
+      const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+      bgGrad.addColorStop(0, '#093E78');
+      bgGrad.addColorStop(0.5, '#0B0B0C');
+      bgGrad.addColorStop(1, '#093E78');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Ambient Glows
+      const limeGlow = ctx.createRadialGradient(w - 110, 90, 10, w - 110, 90, 220);
+      limeGlow.addColorStop(0, 'rgba(163, 230, 53, 0.25)');
+      limeGlow.addColorStop(1, 'rgba(163, 230, 53, 0)');
+      ctx.fillStyle = limeGlow;
+      ctx.fillRect(0, 0, w, h);
+
+      // Outer Glass Card Frame
+      drawRoundedRectPath(ctx, 18, 18, w - 36, h - 36, 24);
+      ctx.fillStyle = 'rgba(11, 11, 12, 0.72)';
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = 'rgba(163, 230, 53, 0.55)';
+      ctx.stroke();
+
+      // Header Banner
+      ctx.fillStyle = '#A3E635';
+      ctx.font = '800 20px Inter, Arial, sans-serif';
+      ctx.fillText('REACHING THE UNREACHED (RTU)', 96, 56);
+
+      ctx.fillStyle = '#BAE6FD';
+      ctx.font = '600 12.5px Inter, Arial, sans-serif';
+      ctx.fillText('Health & Physiotherapy Centre • G. Kallupatti, Genguvarpatti, Theni Dist.', 96, 78);
+
+      // Mini RTU Glass Emblem inside WhatsApp Canvas
+      drawRoundedRectPath(ctx, 40, 34, 46, 46, 11);
+      ctx.fillStyle = '#0B0B0C';
+      ctx.fill();
+      ctx.lineWidth = 1.8;
+      ctx.strokeStyle = '#65A30D';
+      ctx.stroke();
+      ctx.strokeStyle = '#A16207';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(48, 48);
+      ctx.quadraticCurveTo(63, 42, 78, 48);
+      ctx.stroke();
+      const miniRtuGrad = ctx.createLinearGradient(45, 0, 81, 0);
+      miniRtuGrad.addColorStop(0, '#DC2626');
+      miniRtuGrad.addColorStop(0.5, '#F97316');
+      miniRtuGrad.addColorStop(1, '#FACC15');
+      ctx.fillStyle = miniRtuGrad;
+      ctx.font = '900 16px Arial Black, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('RTU', 63, 63);
+      drawRoundedRectPath(ctx, 47, 68, 32, 7, 3.5);
+      ctx.fillStyle = '#093E78';
+      ctx.fill();
+      ctx.strokeStyle = '#A3E635';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.textAlign = 'left';
+
+      // Divider Line
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.28)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(42, 98);
+      ctx.lineTo(w - 42, 98);
+      ctx.stroke();
+
+      // Left Token Highlight Box
+      const tokenStr = (visit && visit.token) ? visit.token : getNextDailyToken(getTodayISO());
+      drawRoundedRectPath(ctx, 42, 116, 210, 178, 20);
+      ctx.fillStyle = 'rgba(9, 62, 120, 0.55)';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#A3E635';
+      ctx.stroke();
+
+      ctx.fillStyle = '#BAE6FD';
+      ctx.font = '700 13px Inter, Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('TOKEN NUMBER', 147, 148);
+
+      ctx.fillStyle = '#A3E635';
+      ctx.font = '800 58px monospace';
+      ctx.fillText(tokenStr, 147, 216);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 15px monospace';
+      ctx.fillText(patient.opNumber, 147, 250);
+
+      ctx.fillStyle = '#38BDF8';
+      ctx.font = '700 13px Inter, Arial, sans-serif';
+      ctx.fillText(`Attendance: Day ${patient.visits.length}`, 147, 276);
+      ctx.textAlign = 'left';
+
+      // Right Patient & Room Details
+      const rx = 276;
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '700 12px Inter, Arial, sans-serif';
+      ctx.fillText('PATIENT NAME', rx, 134);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '800 24px Inter, Arial, sans-serif';
+      const displayName = patient.name.length > 26 ? patient.name.slice(0, 25) + '…' : patient.name;
+      ctx.fillText(displayName, rx, 162);
+
+      ctx.fillStyle = '#CBD5E1';
+      ctx.font = '600 14px Inter, Arial, sans-serif';
+      ctx.fillText(`${patient.age} Yrs / ${patient.gender}  •  Ph: ${patient.phone}`, rx, 186);
+
+      // Room & Consulting Doctor Box
+      drawRoundedRectPath(ctx, rx, 204, w - rx - 42, 90, 16);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+      ctx.fill();
+
+      const roomLabel = (visit && visit.room) || patient.room || 'Room 01';
+      const docLabel = (visit && visit.doctorName) || patient.doctorName || 'Duty Physiotherapist';
+
+      ctx.fillStyle = '#A3E635';
+      ctx.font = '800 20px monospace';
+      ctx.fillText(roomLabel, rx + 16, 234);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 16px Inter, Arial, sans-serif';
+      ctx.fillText(docLabel, rx + 16, 260);
+
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '600 12px Inter, Arial, sans-serif';
+      const condShort = patient.condition.length > 42 ? patient.condition.slice(0, 41) + '…' : patient.condition;
+      ctx.fillText(`Wing: ${condShort}`, rx + 16, 282);
+
+      // Date & Check-In Time Strip
+      const vDate = (visit && visit.date) || getTodayISO();
+      const vTime = (visit && visit.time) || getCurrentTime12H();
+      drawRoundedRectPath(ctx, 42, 312, w - 84, 48, 14);
+      ctx.fillStyle = 'rgba(9, 62, 120, 0.35)';
+      ctx.fill();
+
+      ctx.fillStyle = '#E2E8F0';
+      ctx.font = '700 14px monospace';
+      ctx.fillText(`Date: ${formatDateWithDay(vDate)}`, 60, 341);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#A3E635';
+      ctx.fillText(`Check-In: ${vTime}`, w - 60, 341);
+      ctx.textAlign = 'left';
+
+      // Footer
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '600 11.5px Inter, Arial, sans-serif';
+      ctx.fillText(`Please wait in the OP Lobby for your token announcement  •  Helpline: ${s.phone || '04546-236230'}`, 42, 392);
+    }
+
+    function openWhatsAppTokenModal(patientId, dateISO = getTodayISO()) {
+      const patient = appState.patients.find(p => p.id === patientId);
+      if (!patient) return;
+
+      const visit = patient.visits.find(v => v.date === dateISO) || patient.visits[patient.visits.length - 1] || {
+        date: dateISO,
+        time: getCurrentTime12H(),
+        token: getNextDailyToken(dateISO),
+        doctorName: patient.doctorName,
+        room: patient.room
+      };
+
+      activeWhatsAppTokenContext = { patient, visit };
+
+      const subEl = document.getElementById('wa-modal-subtitle');
+      if (subEl) {
+        subEl.textContent = `${patient.name} (${patient.opNumber}) • Token ${visit.token || 'T-01'} • ${formatDisplayDate(visit.date)}`;
+      }
+      const phoneInput = document.getElementById('wa-phone-input');
+      if (phoneInput) {
+        phoneInput.value = patient.phone || '';
+      }
+
+      renderWhatsAppTokenCanvas(patient, visit);
+
+      const modal = document.getElementById('whatsapp-token-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeWhatsAppTokenModal() {
+      const modal = document.getElementById('whatsapp-token-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function buildWhatsAppTokenText(patient, visit) {
+      const s = appState.settings || buildOfficialRTUSettings();
+      return [
+        `*${s.hospitalName || 'Reaching the Unreached (RTU)'}*`,
+        `Health & Physiotherapy Centre (G. Kallupatti)`,
+        `----------------------------------`,
+        `*OP Token:* ${visit.token || 'T-01'}`,
+        `*OP No:* ${patient.opNumber}`,
+        `*Patient:* ${patient.name} (${patient.age}y/${patient.gender[0]})`,
+        `*Room:* ${visit.room || patient.room || 'Room 01'}`,
+        `*Doctor:* ${visit.doctorName || patient.doctorName || 'Duty Physiotherapist'}`,
+        `*Date & Time:* ${formatDateWithDay(visit.date)} at ${visit.time || getCurrentTime12H()}`,
+        `*Attendance:* Day ${patient.visits.length}`,
+        `----------------------------------`,
+        `Please wait in the OP Lobby for your token announcement. Tel: 04546-236230`
+      ].join('\n');
+    }
+
+    function downloadWhatsAppTokenPNG() {
+      const canvas = document.getElementById('wa-token-canvas');
+      if (!canvas || !activeWhatsAppTokenContext) return;
+      const { patient, visit } = activeWhatsAppTokenContext;
+      const url = canvas.toDataURL('image/png');
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `RTU_Token_${visit.token || 'OP'}_${patient.opNumber}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast(`Downloaded Token Image (${visit.token}) as PNG!`, 'success');
+    }
+
+    function shareWhatsAppTokenImageNative() {
+      const canvas = document.getElementById('wa-token-canvas');
+      if (!canvas || !activeWhatsAppTokenContext) return;
+      const { patient, visit } = activeWhatsAppTokenContext;
+      const messageText = buildWhatsAppTokenText(patient, visit);
+
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        const fileName = `RTU_Token_${visit.token || 'OP'}_${patient.opNumber}.png`;
+        const file = new File([blob], fileName, { type: 'image/png' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: `RTU OP Token ${visit.token}`,
+              text: messageText
+            });
+            showToast('Shared Token Image via WhatsApp / Share Sheet!', 'success');
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+
+        // Fallback: Copy PNG to clipboard + download PNG
+        try {
+          if (navigator.clipboard && window.ClipboardItem) {
+            await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+            showToast('Token Image copied to clipboard! Paste (Ctrl+V) in WhatsApp chat.', 'success');
+          } else {
+            downloadWhatsAppTokenPNG();
+          }
+        } catch (clipErr) {
+          downloadWhatsAppTokenPNG();
+        }
+      }, 'image/png');
+    }
+
+    function openWhatsAppChatWithToken() {
+      if (!activeWhatsAppTokenContext) return;
+      const { patient, visit } = activeWhatsAppTokenContext;
+      const phoneInput = document.getElementById('wa-phone-input');
+      const waDigits = formatWhatsAppPhoneDigits(phoneInput ? phoneInput.value : patient.phone);
+
+      if (!waDigits || waDigits.length < 10) {
+        showToast('Please enter a valid 10-digit WhatsApp mobile number.', 'warning');
+        if (phoneInput) phoneInput.focus();
+        return;
+      }
+
+      const canvas = document.getElementById('wa-token-canvas');
+      const messageText = encodeURIComponent(buildWhatsAppTokenText(patient, visit));
+      const waUrl = `https://wa.me/${waDigits}?text=${messageText}`;
+
+      // Copy Token PNG image to clipboard if supported so user can immediately paste image in WhatsApp
+      if (canvas && navigator.clipboard && window.ClipboardItem) {
+        canvas.toBlob((blob) => {
+          if (blob) {
+            navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).catch(() => {});
+          }
+        }, 'image/png');
+      }
+
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      showToast(`Opened WhatsApp for ${patient.name} • Token Image copied (Ctrl+V to paste)!`, 'success');
     }
 
     function escapeHTML(str) {
@@ -5304,8 +5867,57 @@
     }
 
     window.onload = function () {
+      // Dynamically render crisp PNG favicon on canvas so browser tabs always display the exact RTU logo
+      try {
+        const favCanvas = document.createElement('canvas');
+        favCanvas.width = 128;
+        favCanvas.height = 128;
+        const fctx = favCanvas.getContext('2d');
+        if (fctx) {
+          drawRoundedRectPath(fctx, 4, 4, 120, 120, 28);
+          const bg = fctx.createLinearGradient(0, 0, 128, 128);
+          bg.addColorStop(0, '#093E78');
+          bg.addColorStop(0.52, '#0B0B0C');
+          bg.addColorStop(1, '#093E78');
+          fctx.fillStyle = bg;
+          fctx.fill();
+          fctx.lineWidth = 4;
+          fctx.strokeStyle = '#65A30D';
+          fctx.stroke();
+
+          fctx.strokeStyle = '#A16207';
+          fctx.lineWidth = 4;
+          fctx.beginPath();
+          fctx.moveTo(24, 38);
+          fctx.quadraticCurveTo(64, 24, 104, 38);
+          fctx.stroke();
+
+          const rtuGrad = fctx.createLinearGradient(16, 0, 112, 0);
+          rtuGrad.addColorStop(0, '#DC2626');
+          rtuGrad.addColorStop(0.5, '#F97316');
+          rtuGrad.addColorStop(1, '#FACC15');
+          fctx.fillStyle = rtuGrad;
+          fctx.font = '900 44px Arial Black, Impact, sans-serif';
+          fctx.textAlign = 'center';
+          fctx.fillText('RTU', 64, 78);
+
+          drawRoundedRectPath(fctx, 24, 88, 80, 18, 9);
+          fctx.fillStyle = '#093E78';
+          fctx.fill();
+          fctx.strokeStyle = '#A3E635';
+          fctx.lineWidth = 2.5;
+          fctx.stroke();
+
+          const pngUrl = favCanvas.toDataURL('image/png');
+          document.querySelectorAll('link[rel*="icon"]').forEach(link => {
+            link.type = 'image/png';
+            link.href = pngUrl;
+          });
+        }
+      } catch (e) {}
+
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js?v=4').catch(() => {});
       }
       initPortalAuthLock();
       initClockAndTheme();
