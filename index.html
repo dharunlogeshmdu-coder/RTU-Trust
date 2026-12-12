@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#093E78" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="RTU Physio OP" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
   <title>Reaching the Unreached (RTU) • Health &amp; Physiotherapy OP Portal • G. Kallupatti</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -275,8 +282,8 @@
     <div id="login-card-box" class="w-full max-w-md rounded-3xl bg-gradient-to-br from-[#093E78]/55 via-[#0B0B0C]/90 to-[#093E78]/35 backdrop-blur-2xl border border-[#A3E635]/40 p-6 sm:p-8 shadow-2xl space-y-6">
       <!-- RTU Emblem & Identity -->
       <div class="text-center space-y-2.5">
-        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-[#093E78] to-[#155BA8] ring-2 ring-[#A3E635] text-[#A3E635] flex items-center justify-center font-extrabold text-xl shadow-lg glow-lime">
-          RTU
+        <div class="w-20 h-20 mx-auto rounded-2xl overflow-hidden ring-2 ring-[#A3E635] shadow-lg glow-lime">
+          <img src="./icon.svg" alt="Reaching the Unreached (RTU) Logo" class="w-full h-full object-cover" />
         </div>
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#093E78]/65 border border-sky-400/30 text-[10px] font-mono font-bold text-sky-300">
           G. Kallupatti, Genguvarpatti • Society Reg. 42/1978
@@ -357,8 +364,8 @@
         <!-- Brand Header -->
         <div class="p-4 flex items-center justify-between gap-2.5">
           <div class="flex items-center gap-3 min-w-0">
-            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-[#093E78] to-[#155BA8] ring-2 ring-[#A3E635] text-[#A3E635] flex items-center justify-center font-extrabold shadow-md shrink-0">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/></svg>
+            <div class="w-11 h-11 rounded-2xl overflow-hidden ring-2 ring-[#A3E635] shadow-md shrink-0 bg-[#093E78]">
+              <img src="./icon.svg" alt="RTU Logo" class="w-full h-full object-cover" />
             </div>
             <div class="sidebar-label min-w-0">
               <h1 id="sidebar-hospital-name" class="text-[14px] font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white truncate">Reaching the Unreached (RTU)</h1>
@@ -5297,6 +5304,9 @@
     }
 
     window.onload = function () {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
       initPortalAuthLock();
       initClockAndTheme();
       refreshAllViews();
