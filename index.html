@@ -1818,6 +1818,37 @@
           </div>
         </div>
 
+        <!-- Pulse Rate Checked (Yes / No + Record BPM Rate) -->
+        <div class="p-3.5 rounded-2xl glass-subpanel space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-sky-300">Pulse Rate Checked?</label>
+            <div class="inline-flex rounded-xl p-0.5 bg-slate-200/80 dark:bg-[#0B0B0C]">
+              <button type="button" id="sc-pulse-no-btn" onclick="toggleScPulseRate(false)" class="px-3 py-1 rounded-lg text-[11px] font-bold transition-all">
+                No
+              </button>
+              <button type="button" id="sc-pulse-yes-btn" onclick="toggleScPulseRate(true)" class="px-3 py-1 rounded-lg text-[11px] font-bold transition-all">
+                Yes
+              </button>
+            </div>
+          </div>
+
+          <div id="sc-pulse-rate-wrap" class="hidden space-y-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="setScPulsePreset('72 BPM')" class="px-2 py-0.5 rounded-md bg-[#093E78] hover:bg-[#A3E635] hover:text-[#0B0B0C] text-sky-300 text-[10px] font-mono font-bold transition-colors">72 BPM</button>
+              <button type="button" onclick="setScPulsePreset('78 BPM')" class="px-2 py-0.5 rounded-md bg-[#093E78] hover:bg-[#A3E635] hover:text-[#0B0B0C] text-sky-300 text-[10px] font-mono font-bold transition-colors">78 BPM</button>
+              <button type="button" onclick="setScPulsePreset('84 BPM')" class="px-2 py-0.5 rounded-md bg-[#093E78] hover:bg-[#A3E635] hover:text-[#0B0B0C] text-sky-300 text-[10px] font-mono font-bold transition-colors">84 BPM</button>
+              <button type="button" onclick="setScPulsePreset('92 BPM')" class="px-2 py-0.5 rounded-md bg-[#093E78] hover:bg-[#A3E635] hover:text-[#0B0B0C] text-sky-300 text-[10px] font-mono font-bold transition-colors">92 BPM</button>
+            </div>
+            <input
+              type="text"
+              id="sc-pulse-rate-val"
+              placeholder="Enter Pulse Rate (e.g., 76 BPM)..."
+              class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0B0B0C] border border-[#093E78] focus:border-[#A3E635] outline-none text-xs font-mono font-bold"
+            />
+          </div>
+          <p id="sc-pulse-none-hint" class="text-[11px] text-slate-400">Marked as: <strong>Pulse Rate Not Checked</strong></p>
+        </div>
+
         <!-- Improvement Status (Before vs. Now) -->
         <div class="p-3.5 rounded-2xl glass-subpanel space-y-2.5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -2526,6 +2557,7 @@
     let scSelectedTreatments = [];
     let scMedicationGiven = false;
     let scStimulationGiven = false;
+    let scPulseChecked = false;
 
     function loadState() {
       try {
@@ -2747,17 +2779,17 @@
       document.getElementById('sc-out-time').value = visit.outTime || getCurrentTime12H();
 
       scSelectedTreatments = Array.isArray(visit.treatments) ? [...visit.treatments] : [];
-      renderScTreatmentPills();
-      document.getElementById('sc-treatment-custom').value = visit.treatmentNotes || '';
-
-      scMedicationGiven = Boolean(visit.medicationGiven);
-      document.getElementById('sc-med-details').value = visit.medicationDetails || '';
-      toggleScMedication(scMedicationGiven);
-
+      // Pre-fill Physio Stimulation Given & Intensity
       scStimulationGiven = Boolean(visit.stimulationGiven);
       document.getElementById('sc-stim-intensity').value = visit.stimulationIntensity || '';
       toggleScStimulation(scStimulationGiven);
 
+      // Pre-fill Pulse Rate Checked & BPM Rate
+      scPulseChecked = Boolean(visit.pulseChecked);
+      document.getElementById('sc-pulse-rate-val').value = visit.pulseRate || '';
+      toggleScPulseRate(scPulseChecked);
+
+      // Pre-fill Improvement Status (Before vs. Now)
       const impSelect = document.getElementById('sc-improvement-status');
       impSelect.value = visit.improvementStatus || 'Moderate Improvement';
       document.getElementById('sc-improvement-note').value = visit.improvementNote || '';
@@ -2853,6 +2885,31 @@
       if (input) input.value = val;
     }
 
+    function toggleScPulseRate(isChecked) {
+      scPulseChecked = Boolean(isChecked);
+      const yesBtn = document.getElementById('sc-pulse-yes-btn');
+      const noBtn = document.getElementById('sc-pulse-no-btn');
+      const wrap = document.getElementById('sc-pulse-rate-wrap');
+      const hint = document.getElementById('sc-pulse-none-hint');
+
+      if (scPulseChecked) {
+        yesBtn.className = 'px-3 py-1 rounded-lg text-[11px] font-extrabold bg-[#A3E635] text-[#0B0B0C] shadow';
+        noBtn.className = 'px-3 py-1 rounded-lg text-[11px] font-bold text-slate-500 dark:text-slate-400';
+        wrap.classList.remove('hidden');
+        hint.classList.add('hidden');
+      } else {
+        noBtn.className = 'px-3 py-1 rounded-lg text-[11px] font-extrabold bg-[#093E78] text-white shadow';
+        yesBtn.className = 'px-3 py-1 rounded-lg text-[11px] font-bold text-slate-500 dark:text-slate-400';
+        wrap.classList.add('hidden');
+        hint.classList.remove('hidden');
+      }
+    }
+
+    function setScPulsePreset(val) {
+      const input = document.getElementById('sc-pulse-rate-val');
+      if (input) input.value = val;
+    }
+
     function saveSessionClinicalNote(event) {
       event.preventDefault();
       const patientId = document.getElementById('sc-patient-id').value;
@@ -2868,6 +2925,7 @@
       const customTreatment = document.getElementById('sc-treatment-custom').value.trim();
       const medDetails = document.getElementById('sc-med-details').value.trim();
       const stimIntensity = document.getElementById('sc-stim-intensity').value.trim();
+      const pulseRateVal = document.getElementById('sc-pulse-rate-val').value.trim();
       const improvementStatus = document.getElementById('sc-improvement-status').value;
       const improvementNote = document.getElementById('sc-improvement-note').value.trim();
 
@@ -2881,6 +2939,8 @@
       visit.medicationDetails = scMedicationGiven ? (medDetails || 'Given as prescribed') : '';
       visit.stimulationGiven = scStimulationGiven;
       visit.stimulationIntensity = scStimulationGiven ? (stimIntensity || 'Standard Intensity') : '';
+      visit.pulseChecked = scPulseChecked;
+      visit.pulseRate = scPulseChecked ? (pulseRateVal || 'Recorded') : '';
       visit.improvementStatus = improvementStatus;
       visit.improvementNote = improvementNote;
 
@@ -3378,7 +3438,7 @@
                 ${
                   visit.status === 'Completed' && (visit.treatments?.length || visit.improvementStatus)
                     ? `<div class="text-[10px] text-[#A3E635] font-medium md:truncate md:max-w-xs">
-                        ${escapeHTML(formatTreatmentSummary(visit))} • Stim: ${visit.stimulationGiven ? escapeHTML(visit.stimulationIntensity || 'Yes') : 'No'} • ${escapeHTML(visit.improvementStatus || '')}
+                        ${escapeHTML(formatTreatmentSummary(visit))} • Stim: ${visit.stimulationGiven ? escapeHTML(visit.stimulationIntensity || 'Yes') : 'No'}${visit.pulseChecked ? ` • Pulse: ${escapeHTML(visit.pulseRate || 'Checked')}` : ''} • ${escapeHTML(visit.improvementStatus || '')}
                       </div>`
                     : ''
                 }
@@ -3514,6 +3574,9 @@
           const stimStr = v.stimulationGiven
             ? `Given — ${escapeHTML(v.stimulationIntensity || 'Standard')}`
             : 'Not Given';
+          const pulseStr = v.pulseChecked
+            ? `Yes — ${escapeHTML(v.pulseRate || 'Checked')}`
+            : 'Not Checked';
           const impBadgeColor =
             v.improvementStatus === 'Significant Improvement'
               ? 'bg-[#A3E635]/20 text-[#A3E635]'
@@ -3567,6 +3630,10 @@
                 <div>
                   <span class="text-slate-400 font-semibold">Physio Stim:</span>
                   <span class="${v.stimulationGiven ? 'text-sky-400 font-bold font-mono' : 'text-slate-500 dark:text-slate-400'}"> ${stimStr}</span>
+                </div>
+                <div class="sm:col-span-2">
+                  <span class="text-slate-400 font-semibold">Pulse Rate:</span>
+                  <span class="${v.pulseChecked ? 'text-[#A3E635] font-bold font-mono' : 'text-slate-500 dark:text-slate-400'}"> ${pulseStr}</span>
                 </div>
                 <div class="sm:col-span-2 flex flex-wrap items-center gap-1.5">
                   <span class="text-slate-400 font-semibold">Before vs. Now:</span>
@@ -4145,6 +4212,9 @@
           const stimLabel = latestNoteVisit.stimulationGiven
             ? `Stim: ${escapeHTML(latestNoteVisit.stimulationIntensity || 'Given')}`
             : 'Stim: Not Given';
+          const pulseLabel = latestNoteVisit.pulseChecked
+            ? `Pulse: ${escapeHTML(latestNoteVisit.pulseRate || 'Checked')}`
+            : 'Pulse: Not Checked';
           const impLabel = latestNoteVisit.improvementStatus || 'Recorded';
           const impNote = latestNoteVisit.improvementNote ? ` — ${escapeHTML(latestNoteVisit.improvementNote)}` : '';
           const timeRange = latestNoteVisit.outTime
@@ -4164,6 +4234,8 @@
                 <span>${medLabel}</span>
                 <span>•</span>
                 <span class="font-mono text-[#A3E635] font-semibold">${stimLabel}</span>
+                <span>•</span>
+                <span class="font-mono ${latestNoteVisit.pulseChecked ? 'text-sky-300 font-semibold' : 'text-slate-400'}">${pulseLabel}</span>
               </div>
               ${impNote ? `<div class="text-slate-500 dark:text-slate-400 italic">Progress: ${impNote}</div>` : ''}
             </div>
@@ -4758,7 +4830,7 @@
     }
 
     function exportDateCSV(targetISO) {
-      const rows = [['Token', 'OP Number', 'Patient Name', 'Age', 'Gender', 'Phone', 'Condition', 'Doctor', 'Room', 'In Time', 'Out Time', 'Treatments Provided', 'Medication Given', 'Physio Stimulation', 'Improvement (Before vs Now)', 'Status']];
+      const rows = [['Token', 'OP Number', 'Patient Name', 'Age', 'Gender', 'Phone', 'Condition', 'Doctor', 'Room', 'In Time', 'Out Time', 'Treatments Provided', 'Medication Given', 'Physio Stimulation', 'Pulse Rate', 'Improvement (Before vs Now)', 'Status']];
       appState.patients.forEach(p => {
         const v = p.visits.find(item => item.date === targetISO);
         if (v) {
@@ -4777,6 +4849,7 @@
             formatTreatmentSummary(v),
             v.medicationGiven ? `Yes (${v.medicationDetails || ''})` : 'No',
             v.stimulationGiven ? `Given (${v.stimulationIntensity || ''})` : 'Not Given',
+            v.pulseChecked ? `Yes (${v.pulseRate || 'Checked'})` : 'Not Checked',
             `${v.improvementStatus || ''} ${v.improvementNote ? '- ' + v.improvementNote : ''}`.trim(),
             v.status || 'Present'
           ]);
@@ -5235,7 +5308,7 @@
                 <th style="width: 15%; padding: 5px 4px; text-align: left;">OP ID, Patient &amp; Token</th>
                 <th style="width: 13%; padding: 5px 4px; text-align: left;">Condition &amp; Doctor</th>
                 <th style="width: 19%; padding: 5px 4px; text-align: left;">Treatments Provided</th>
-                <th style="width: 12%; padding: 5px 4px; text-align: left;">Meds &amp; Physio Stim</th>
+                <th style="width: 12%; padding: 5px 4px; text-align: left;">Meds, Stim &amp; Pulse</th>
                 <th style="width: 16%; padding: 5px 4px; text-align: left;">Improvement &amp; Status</th>
               </tr>
             </thead>
@@ -5251,6 +5324,9 @@
                       const stimText = v.stimulationGiven
                         ? `<strong>Stim:</strong> ${escapeHTML(v.stimulationIntensity || 'Given')}`
                         : `<strong>Stim:</strong> None`;
+                      const pulseText = v.pulseChecked
+                        ? `<strong>Pulse:</strong> ${escapeHTML(v.pulseRate || 'Checked')}`
+                        : `<strong>Pulse:</strong> Not Checked`;
                       return `
                         <tr style="background: ${rowBg}; font-size: 8pt; line-height: 1.32;">
                           <td style="text-align: center; font-weight: 700;">${index + 1}</td>
@@ -5274,7 +5350,8 @@
                           <td>${escapeHTML(formatTreatmentSummary(v))}</td>
                           <td>
                             ${medsText}<br/>
-                            ${stimText}
+                            ${stimText}<br/>
+                            ${pulseText}
                           </td>
                           <td>
                             <strong>${escapeHTML(v.improvementStatus || v.status || 'Present')}</strong>
@@ -5431,19 +5508,20 @@
             <thead>
               <tr style="background:#093E78; color:#ffffff; font-size: 8pt; text-transform: uppercase;">
                 <th style="width: 5%; text-align:center;">Day</th>
-                <th style="width: 14%; text-align:left;">Date &amp; Day</th>
-                <th style="width: 12%; text-align:left;">In / Out Time</th>
-                <th style="width: 12%; text-align:left;">Token &amp; Room</th>
-                <th style="width: 21%; text-align:left;">Treatments Provided</th>
-                <th style="width: 12%; text-align:left;">Medication</th>
-                <th style="width: 11%; text-align:left;">Physio Stim</th>
-                <th style="width: 13%; text-align:left;">Improvement</th>
+                <th style="width: 13%; text-align:left;">Date &amp; Day</th>
+                <th style="width: 11%; text-align:left;">In / Out Time</th>
+                <th style="width: 11%; text-align:left;">Token &amp; Room</th>
+                <th style="width: 20%; text-align:left;">Treatments Provided</th>
+                <th style="width: 10%; text-align:left;">Medication</th>
+                <th style="width: 10%; text-align:left;">Physio Stim</th>
+                <th style="width: 8%; text-align:left;">Pulse Rate</th>
+                <th style="width: 12%; text-align:left;">Improvement</th>
               </tr>
             </thead>
             <tbody>
               ${
                 sortedVisits.length === 0
-                  ? `<tr><td colspan="8" style="text-align:center; padding: 14px; font-size: 9pt;">No visits recorded yet.</td></tr>`
+                  ? `<tr><td colspan="9" style="text-align:center; padding: 14px; font-size: 9pt;">No visits recorded yet.</td></tr>`
                   : sortedVisits.map((v, idx) => `
                     <tr style="font-size: 8pt; background: ${idx % 2 === 1 ? '#f8fafc' : '#ffffff'};">
                       <td style="text-align:center; font-weight:700;">#${idx + 1}</td>
@@ -5462,6 +5540,7 @@
                       <td>${escapeHTML(formatTreatmentSummary(v))}</td>
                       <td>${v.medicationGiven ? 'Yes: ' + escapeHTML(v.medicationDetails || 'Given') : 'No'}</td>
                       <td>${v.stimulationGiven ? escapeHTML(v.stimulationIntensity || 'Given') : 'Not Given'}</td>
+                      <td>${v.pulseChecked ? 'Yes: ' + escapeHTML(v.pulseRate || 'Checked') : 'Not Checked'}</td>
                       <td>
                         <strong>${escapeHTML(v.improvementStatus || '-')}</strong>
                         ${v.improvementNote ? '<br/><span style="color:#334155;">' + escapeHTML(v.improvementNote) + '</span>' : ''}
