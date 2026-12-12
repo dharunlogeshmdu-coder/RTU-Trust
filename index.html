@@ -18,20 +18,13 @@
             mono: ['JetBrains Mono', 'monospace']
           },
           colors: {
-            midnightBlack: '#0B0B0C',
-            midnightCard: '#11161F',
-            midnightBorder: '#1E293B',
+            midnight: '#0B0B0C',
             royalBlue: '#093E78',
-            royalBlueLight: '#155BA8',
-            royalBlueGlow: '#1D74D8',
-            electricLime: '#A3E635',
-            electricLimeBright: '#BEF264',
-            electricLimeDark: '#65A30D',
-            /* Mapped legacy semantic tokens to the Midnight Black + #093E78 Blue + #A3E635 Lime palette */
+            royalBlueBright: '#155BA8',
+            limePulse: '#A3E635',
+            limeGlow: '#BEF264',
             neonBlue: '#38BDF8',
-            neonBlueDark: '#093E78',
-            neonRose: '#A3E635',
-            neonRoseDark: '#65A30D'
+            neonRose: '#A3E635'
           }
         }
       }
@@ -46,54 +39,40 @@
       overflow-x: hidden;
     }
 
-    /* Ambient Midnight Black + Royal Blue (#093E78) + Electric Lime (#A3E635) Smoke Backdrop */
-    .midnight-glass-canvas {
+    /* Midnight Black (#0B0B0C) + Deep Royal Blue (#093E78) + Electric Lime (#A3E635) Ambient Mesh */
+    html.dark body {
       background-color: #0B0B0C;
       background-image:
-        radial-gradient(circle at 14% 16%, rgba(9, 62, 120, 0.42) 0%, transparent 44%),
-        radial-gradient(circle at 86% 14%, rgba(163, 230, 53, 0.14) 0%, transparent 40%),
-        radial-gradient(circle at 78% 82%, rgba(9, 62, 120, 0.36) 0%, transparent 48%),
-        radial-gradient(circle at 22% 88%, rgba(163, 230, 53, 0.10) 0%, transparent 42%);
+        radial-gradient(circle at 12% 10%, rgba(9, 62, 120, 0.44) 0%, transparent 44%),
+        radial-gradient(circle at 88% 18%, rgba(163, 230, 53, 0.13) 0%, transparent 40%),
+        radial-gradient(circle at 75% 88%, rgba(9, 62, 120, 0.36) 0%, transparent 48%);
+      background-attachment: fixed;
     }
-    html:not(.dark) .midnight-glass-canvas {
-      background-color: #EEF3F9;
+    html:not(.dark) body {
+      background-color: #EFF4FA;
       background-image:
-        radial-gradient(circle at 14% 16%, rgba(9, 62, 120, 0.12) 0%, transparent 46%),
-        radial-gradient(circle at 86% 18%, rgba(163, 230, 53, 0.22) 0%, transparent 44%),
-        radial-gradient(circle at 75% 84%, rgba(9, 62, 120, 0.10) 0%, transparent 48%);
+        radial-gradient(circle at 14% 8%, rgba(9, 62, 120, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 86% 16%, rgba(163, 230, 53, 0.14) 0%, transparent 42%);
+      background-attachment: fixed;
     }
 
-    /* Frosted Glass Floating Pill Sidebar & Top Header */
+    /* Frosted Glass Floating Pill Sidebar & Modals */
     .glass-nav {
-      backdrop-filter: blur(26px) saturate(175%);
-      -webkit-backdrop-filter: blur(26px) saturate(175%);
+      backdrop-filter: blur(26px) saturate(170%);
+      -webkit-backdrop-filter: blur(26px) saturate(170%);
     }
 
     .glass-pill-sidebar {
-      background: linear-gradient(
-        165deg,
-        rgba(17, 25, 38, 0.76) 0%,
-        rgba(11, 11, 12, 0.86) 52%,
-        rgba(9, 62, 120, 0.44) 100%
-      );
-      backdrop-filter: blur(30px) saturate(185%);
-      -webkit-backdrop-filter: blur(30px) saturate(185%);
+      background: linear-gradient(165deg, rgba(14, 24, 38, 0.84) 0%, rgba(11, 11, 12, 0.90) 58%, rgba(9, 62, 120, 0.45) 100%);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
       border: 1px solid rgba(163, 230, 53, 0.18);
-      box-shadow:
-        0 26px 64px -12px rgba(0, 0, 0, 0.78),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14),
-        inset 0 0 28px rgba(9, 62, 120, 0.28);
+      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
     html:not(.dark) .glass-pill-sidebar {
-      background: linear-gradient(
-        165deg,
-        rgba(255, 255, 255, 0.82) 0%,
-        rgba(235, 243, 252, 0.88) 100%
-      );
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.88) 0%, rgba(235, 244, 255, 0.92) 100%);
       border: 1px solid rgba(9, 62, 120, 0.16);
-      box-shadow:
-        0 20px 50px -12px rgba(9, 62, 120, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 50px -12px rgba(9, 62, 120, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
     /* Collapsed Rail Floating Tooltip */
@@ -104,58 +83,40 @@
       display: flex;
     }
 
-    /* Signature Royal Blue (#093E78) & Electric Lime (#A3E635) Glass Elevation */
+    /* Royal Blue & Electric Lime Glass Elevation */
     .glow-blue {
-      box-shadow:
-        0 14px 36px -10px rgba(9, 62, 120, 0.65),
-        0 0 24px -8px rgba(163, 230, 53, 0.22);
+      box-shadow: 0 0 28px -6px rgba(9, 62, 120, 0.65), 0 0 18px -8px rgba(163, 230, 53, 0.35);
     }
     .glow-lime {
-      box-shadow: 0 0 28px -6px rgba(163, 230, 53, 0.35);
+      box-shadow: 0 0 24px -6px rgba(163, 230, 53, 0.35);
     }
-
     .portal-card {
-      background: linear-gradient(
-        145deg,
-        rgba(18, 24, 34, 0.68) 0%,
-        rgba(11, 11, 12, 0.76) 65%,
-        rgba(9, 62, 120, 0.24) 100%
-      );
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      background: linear-gradient(155deg, rgba(16, 23, 34, 0.78) 0%, rgba(11, 11, 12, 0.86) 100%);
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
       border: 1px solid rgba(255, 255, 255, 0.10);
-      box-shadow:
-        0 18px 42px -16px rgba(0, 0, 0, 0.7),
-        inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     html:not(.dark) .portal-card {
-      background: linear-gradient(
-        145deg,
-        rgba(255, 255, 255, 0.85) 0%,
-        rgba(241, 247, 254, 0.90) 100%
-      );
-      border: 1px solid rgba(9, 62, 120, 0.14);
-      box-shadow:
-        0 10px 28px -12px rgba(9, 62, 120, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(9, 62, 120, 0.12);
+      box-shadow: 0 10px 28px -12px rgba(9, 62, 120, 0.10);
     }
     .portal-card:hover {
-      border-color: rgba(163, 230, 53, 0.38);
-      box-shadow:
-        0 20px 44px -14px rgba(9, 62, 120, 0.45),
-        inset 0 1px 0 rgba(163, 230, 53, 0.18);
+      border-color: rgba(163, 230, 53, 0.42);
     }
 
-    /* Glass Inner Sub-Panel */
     .glass-subpanel {
-      background: rgba(11, 11, 12, 0.56);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(11, 11, 12, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
     html:not(.dark) .glass-subpanel {
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(248, 250, 252, 0.92);
       border: 1px solid rgba(9, 62, 120, 0.12);
     }
 
@@ -168,37 +129,92 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(9, 62, 120, 0.65);
+      background: rgba(9, 62, 120, 0.55);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
       background: rgba(163, 230, 53, 0.75);
     }
 
-    /* Print Styles for Charitable OP Slip & Token Slip */
+    /* Print Styles for Charitable OP Slip & A4 Landscape Tabular Reports */
     @media print {
-      body * {
-        visibility: hidden !important;
+      @page {
+        size: A4 landscape;
+        margin: 10mm;
       }
-      #print-slip-area, #print-slip-area * {
-        visibility: visible !important;
+      html, body {
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #0f172a !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      /* Completely remove interactive app shell & overlays from layout flow so zero blank pages are generated */
+      #app-shell,
+      #patient-drawer-backdrop,
+      #patient-drawer,
+      #toast-banner,
+      #mobile-bottom-nav,
+      #session-clinical-modal,
+      #finish-patient-modal,
+      #confirm-modal {
+        display: none !important;
       }
       #print-slip-area {
-        position: fixed !important;
-        left: 0 !important;
-        top: 0 !important;
-        width: 100% !important;
-        background: #ffffff !important;
-        color: #000000 !important;
-        padding: 20px !important;
         display: block !important;
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        visibility: visible !important;
+      }
+      #print-slip-area * {
+        visibility: visible !important;
+      }
+      #print-slip-area table {
+        width: 100% !important;
+        table-layout: fixed !important;
+        border-collapse: collapse !important;
+        font-size: 9pt !important;
+        line-height: 1.35 !important;
+        margin: 0 !important;
+      }
+      #print-slip-area thead {
+        display: table-header-group !important;
+      }
+      #print-slip-area tr {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      #print-slip-area th,
+      #print-slip-area td {
+        border: 1px solid #1e293b !important;
+        padding: 5px 6px !important;
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
+        vertical-align: top !important;
+        text-align: left !important;
+      }
+      #print-slip-area th {
+        background-color: #e2e8f0 !important;
+        color: #0f172a !important;
+        font-weight: 700 !important;
       }
     }
 
     @keyframes pulseRing {
-      0% { transform: scale(0.95); opacity: 0.78; }
+      0% { transform: scale(0.95); opacity: 0.75; }
       50% { transform: scale(1.04); opacity: 1; }
-      100% { transform: scale(0.95); opacity: 0.78; }
+      100% { transform: scale(0.95); opacity: 0.75; }
     }
     .calling-pulse {
       animation: pulseRing 2.2s infinite ease-in-out;
@@ -209,10 +225,7 @@
       position: fixed !important;
       inset: 0 !important;
       z-index: 60 !important;
-      background: #0B0B0C !important;
-      background-image:
-        radial-gradient(circle at 18% 20%, rgba(9, 62, 120, 0.48) 0%, transparent 48%),
-        radial-gradient(circle at 82% 80%, rgba(163, 230, 53, 0.16) 0%, transparent 45%) !important;
+      background: radial-gradient(circle at 18% 15%, rgba(9, 62, 120, 0.55), #0B0B0C 68%) !important;
       padding: 1rem !important;
       overflow-y: auto !important;
     }
@@ -232,15 +245,14 @@
         display: flex;
         flex-direction: column;
         border-radius: 1rem;
-        border: 1px solid rgba(163, 230, 53, 0.20);
-        background: rgba(11, 11, 12, 0.62);
-        backdrop-filter: blur(14px);
+        border: 1px solid rgba(163, 230, 53, 0.22);
+        background: rgba(11, 11, 12, 0.72);
         padding: 0.875rem;
         gap: 0.65rem;
       }
       html:not(.dark) .mobile-card-table tbody tr {
-        background: rgba(255, 255, 255, 0.88);
-        border-color: rgba(9, 62, 120, 0.15);
+        background: rgba(248, 250, 252, 0.96);
+        border-color: rgba(9, 62, 120, 0.14);
       }
       .mobile-card-table tbody tr td {
         display: block;
@@ -254,11 +266,11 @@
     }
   </style>
 </head>
-<body class="midnight-glass-canvas text-slate-900 dark:text-slate-100 min-h-screen pb-20 lg:pb-0 selection:bg-[#A3E635] selection:text-[#0B0B0C]">
+<body class="bg-[#EFF4FA] text-slate-900 dark:bg-[#0B0B0C] dark:text-slate-100 min-h-screen pb-20 lg:pb-0 selection:bg-[#A3E635] selection:text-[#0B0B0C]">
 
-  <div class="min-h-screen flex">
+  <div id="app-shell" class="min-h-screen flex">
     <!-- Mobile Sidebar Backdrop -->
-    <div id="mobile-sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-[#0B0B0C]/75 z-30 hidden lg:hidden backdrop-blur-md"></div>
+    <div id="mobile-sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-black/70 z-30 hidden lg:hidden backdrop-blur-sm"></div>
 
     <!-- ==================== FLOATING FROSTED-GLASS COLLAPSIBLE SIDEBAR ==================== -->
     <aside id="sidebar" class="fixed lg:sticky top-0 lg:top-3 left-0 z-40 h-screen lg:h-[calc(100vh-1.5rem)] lg:ml-3 w-72 rounded-r-3xl lg:rounded-3xl glass-pill-sidebar flex flex-col justify-between transition-all duration-300 -translate-x-full lg:translate-x-0 shrink-0">
@@ -275,12 +287,12 @@
         <!-- Brand Header -->
         <div class="p-4 flex items-center justify-between gap-2.5">
           <div class="flex items-center gap-3 min-w-0">
-            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#093E78] via-[#155BA8] to-[#A3E635] text-[#0B0B0C] flex items-center justify-center font-extrabold shadow-lg border border-[#A3E635]/40 shrink-0">
-              <svg class="w-5 h-5 text-[#A3E635] drop-shadow" fill="currentColor" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/></svg>
+            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-[#093E78] via-[#155BA8] to-[#A3E635] text-white flex items-center justify-center font-extrabold shadow-md ring-2 ring-[#A3E635]/40 shrink-0">
+              <svg class="w-5 h-5 text-[#A3E635]" fill="currentColor" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/></svg>
             </div>
             <div class="sidebar-label min-w-0">
               <h1 id="sidebar-hospital-name" class="text-[15px] font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white truncate">Trust Hospital</h1>
-              <p class="text-[11px] text-[#093E78] dark:text-[#A3E635]/85 font-medium truncate">Physio Clinic Portal</p>
+              <p class="text-[11px] text-[#093E78] dark:text-[#A3E635]/90 font-medium truncate">Physio Clinic Portal</p>
             </div>
           </div>
           <button onclick="toggleMobileSidebar(false)" class="lg:hidden p-2 rounded-full text-slate-400 hover:text-white hover:bg-white/10" aria-label="Close Sidebar">
@@ -288,7 +300,7 @@
           </button>
         </div>
 
-        <!-- Sidebar Quick Menu Filter (Expanded View) -->
+        <!-- Sidebar Quick Menu Filter -->
         <div class="px-3.5 pb-2 sidebar-label">
           <div class="relative">
             <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
@@ -298,7 +310,7 @@
               placeholder="Search tools..."
               class="w-full pl-9 pr-10 py-2 rounded-2xl bg-black/5 dark:bg-[#0B0B0C]/65 border border-slate-300/60 dark:border-[#093E78]/60 text-xs text-slate-800 dark:text-slate-200 placeholder-slate-400 outline-none focus:border-[#A3E635]"
             />
-            <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#093E78]/30 text-[#A3E635]">OP</span>
+            <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#093E78]/60 text-[#A3E635]">OP</span>
           </div>
         </div>
 
@@ -348,7 +360,7 @@
               <svg class="w-5 h-5 shrink-0 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
               <span class="sidebar-label truncate">Patient Directory</span>
             </div>
-            <span id="nav-active-badge" class="sidebar-label text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#093E78] text-white border border-sky-400/30">0</span>
+            <span id="nav-active-badge" class="sidebar-label text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#093E78] text-sky-200 border border-sky-400/30">0</span>
             <span class="nav-tooltip hidden items-center px-3 py-1.5 rounded-xl bg-[#A3E635] text-[#0B0B0C] text-xs font-bold shadow-xl whitespace-nowrap absolute left-16 z-50 pointer-events-none">Patient Directory</span>
           </button>
 
@@ -376,25 +388,25 @@
       </div>
 
       <!-- Bottom Night Mode Toggle & Trust OP Desk Profile Footer -->
-      <div class="p-3.5 border-t border-slate-200/50 dark:border-white/10 space-y-2.5">
-        <button onclick="toggleTheme()" class="w-full flex items-center justify-between px-3 py-2 rounded-2xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+      <div class="p-3.5 border-t border-slate-200/50 dark:border-[#093E78]/50 space-y-2.5">
+        <button onclick="toggleTheme()" class="w-full flex items-center justify-between px-3 py-2 rounded-2xl hover:bg-black/5 dark:hover:bg-[#093E78]/30 transition-colors">
           <div class="flex items-center gap-3">
             <svg class="w-5 h-5 shrink-0 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-            <span class="sidebar-label text-xs font-semibold text-slate-700 dark:text-slate-200">Midnight Mode</span>
+            <span class="sidebar-label text-xs font-semibold text-slate-700 dark:text-slate-200">Night mode</span>
           </div>
           <span id="night-mode-pill" class="sidebar-label w-9 h-5 rounded-full bg-[#A3E635] p-0.5 flex items-center transition-all">
             <span id="night-mode-knob" class="w-4 h-4 rounded-full bg-[#0B0B0C] translate-x-4 transition-transform"></span>
           </span>
         </button>
 
-        <div onclick="switchTab('register')" class="cursor-pointer flex items-center gap-3 p-2 rounded-2xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
-          <div class="relative w-10 h-10 rounded-full bg-gradient-to-br from-[#093E78] to-[#155BA8] text-[#A3E635] border border-[#A3E635]/40 font-extrabold text-sm flex items-center justify-center shrink-0">
+        <div onclick="switchTab('register')" class="cursor-pointer flex items-center gap-3 p-2 rounded-2xl hover:bg-black/5 dark:hover:bg-[#093E78]/30 transition-colors">
+          <div class="relative w-10 h-10 rounded-full bg-gradient-to-br from-[#093E78] to-[#155BA8] text-[#A3E635] ring-1 ring-[#A3E635]/40 font-extrabold text-sm flex items-center justify-center shrink-0">
             TH
             <span class="w-2.5 h-2.5 rounded-full bg-[#A3E635] ring-2 ring-[#0B0B0C] absolute bottom-0 right-0"></span>
           </div>
           <div class="sidebar-label min-w-0 flex-1">
             <div class="text-xs font-bold text-slate-900 dark:text-white truncate">Charitable OP Desk</div>
-            <div class="text-[11px] text-slate-500 dark:text-sky-300/80 truncate">@trust_physio_wing</div>
+            <div class="text-[11px] text-slate-500 dark:text-sky-300/75 truncate">@trust_physio_wing</div>
           </div>
         </div>
       </div>
@@ -402,10 +414,10 @@
 
     <!-- ==================== MAIN CONTENT AREA ==================== -->
     <div class="flex-1 flex flex-col min-w-0">
-      <!-- Sticky Frosted Glass Top Bar -->
-      <header class="sticky top-0 z-20 glass-nav bg-white/80 dark:bg-[#0B0B0C]/75 border-b border-slate-200/80 dark:border-[#093E78]/45 px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-3">
+      <!-- Sticky Top Bar -->
+      <header class="sticky top-0 z-20 glass-nav bg-white/80 dark:bg-[#0B0B0C]/75 border-b border-slate-200/80 dark:border-[#093E78]/50 px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
-          <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10" aria-label="Open Menu">
+          <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-[#093E78]/40 hover:bg-slate-200 dark:hover:bg-[#093E78]/60" aria-label="Open Menu">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
           <div class="min-w-0">
@@ -417,8 +429,8 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
-          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#093E78]/25 border border-slate-200/70 dark:border-[#093E78]/55 text-xs font-mono font-semibold text-slate-600 dark:text-slate-200">
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0 flex-wrap justify-end">
+          <div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#093E78]/30 border border-slate-200/70 dark:border-[#093E78]/60 text-xs font-mono font-semibold text-slate-600 dark:text-sky-200">
             <svg class="w-3.5 h-3.5 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <span id="live-clock">--:--:--</span>
           </div>
@@ -428,9 +440,14 @@
             <span class="hidden md:inline">Lobby TV</span>
           </button>
 
-          <button onclick="openPrintReportWithPreset('date', getTodayISO())" class="px-3.5 py-2 rounded-xl bg-[#A3E635]/15 hover:bg-[#A3E635]/25 border border-[#A3E635]/40 text-slate-900 dark:text-[#A3E635] text-xs font-bold flex items-center gap-1.5 transition-all">
+          <button onclick="printTotalDetailedReport({ mode: 'date', value: getTodayISO() })" class="px-3 py-2 rounded-xl bg-[#A3E635]/15 hover:bg-[#A3E635]/25 border border-[#A3E635]/40 text-slate-900 dark:text-[#A3E635] text-xs font-bold flex items-center gap-1.5 transition-all" title="Print Today's Total Report">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-            <span class="hidden sm:inline">Print Report</span>
+            <span class="hidden sm:inline">Print Today Total</span>
+          </button>
+
+          <button onclick="printTotalDetailedReport({ mode: 'all' })" class="px-3 py-2 rounded-xl bg-[#093E78]/45 hover:bg-[#093E78]/70 border border-sky-400/35 text-sky-300 text-xs font-bold flex items-center gap-1.5 transition-all" title="Print All Entries Master Report">
+            <svg class="w-4 h-4 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span class="hidden md:inline">Print All Entries Report</span>
           </button>
 
           <button onclick="callNextWaitingToken()" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#093E78] via-[#155BA8] to-[#A3E635] hover:brightness-110 text-white text-xs font-extrabold shadow-lg flex items-center gap-1.5 transition-all border border-[#A3E635]/40" title="Call Next Waiting Person to Room">
@@ -438,9 +455,9 @@
             <span class="drop-shadow">Call Next</span>
           </button>
 
-          <button onclick="exportTodayAttendanceCSV()" class="px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-white/[0.07] hover:bg-slate-800 dark:hover:bg-white/15 border border-white/10 text-white text-xs font-semibold flex items-center gap-2 transition-all">
+          <button onclick="exportTodayAttendanceCSV()" class="px-3 py-2 rounded-xl bg-slate-900 dark:bg-[#093E78]/50 hover:bg-slate-800 dark:hover:bg-[#093E78]/80 border border-sky-400/30 text-white text-xs font-semibold flex items-center gap-1.5 transition-all">
             <svg class="w-4 h-4 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-            <span class="hidden sm:inline">Export CSV</span>
+            <span class="hidden lg:inline">Export CSV</span>
           </button>
         </div>
       </header>
@@ -455,7 +472,7 @@
             <div class="portal-card rounded-2xl p-3 sm:p-3.5 relative overflow-hidden">
               <div class="flex items-center justify-between mb-1">
                 <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Today's OP Visits</span>
-                <span class="p-1.5 rounded-lg bg-[#093E78]/40 text-[#A3E635] border border-[#A3E635]/25">
+                <span class="p-1.5 rounded-lg bg-[#093E78]/45 text-[#A3E635]">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 </span>
               </div>
@@ -468,7 +485,7 @@
             <div class="portal-card rounded-2xl p-3 sm:p-3.5">
               <div class="flex items-center justify-between mb-1">
                 <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Active OP Cards</span>
-                <span class="p-1.5 rounded-lg bg-[#093E78]/40 text-sky-400 border border-sky-400/25">
+                <span class="p-1.5 rounded-lg bg-[#093E78]/45 text-sky-400">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                 </span>
               </div>
@@ -481,7 +498,7 @@
             <div class="portal-card rounded-2xl p-3 sm:p-3.5">
               <div class="flex items-center justify-between mb-1">
                 <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">New OP Today</span>
-                <span class="p-1.5 rounded-lg bg-[#A3E635]/15 text-[#A3E635] border border-[#A3E635]/30">
+                <span class="p-1.5 rounded-lg bg-[#A3E635]/20 text-[#A3E635]">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
                 </span>
               </div>
@@ -494,7 +511,7 @@
             <div class="portal-card rounded-2xl p-3 sm:p-3.5">
               <div class="flex items-center justify-between mb-1">
                 <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Repeat Visitors</span>
-                <span class="p-1.5 rounded-lg bg-[#093E78]/45 text-sky-300 border border-sky-400/25">
+                <span class="p-1.5 rounded-lg bg-[#093E78]/45 text-sky-300">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
                 </span>
               </div>
@@ -506,7 +523,7 @@
           </div>
 
           <!-- Compact Instant Repeat-Patient Daily Check-In + Doctor/Room Assignment Box -->
-          <div class="portal-card rounded-2xl p-3.5 sm:p-4 border-[#093E78]/60 glow-blue">
+          <div class="portal-card rounded-2xl p-3.5 sm:p-4 border-[#093E78]/70 glow-blue">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2 mb-3">
               <div>
                 <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#A3E635]">
@@ -516,7 +533,7 @@
                 <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Search OP Patient, Assign Doctor &amp; Issue Lobby Token</h3>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <div class="px-2.5 py-1.5 rounded-lg bg-[#093E78]/45 border border-sky-400/35 text-[11px] font-mono font-bold text-sky-300">
+                <div class="px-2.5 py-1.5 rounded-lg bg-[#093E78]/50 border border-sky-400/35 text-[11px] font-mono font-bold text-sky-300">
                   Next Token: <span id="next-token-badge" class="text-[#A3E635]">T-01</span>
                 </div>
                 <button onclick="switchTab('register')" class="px-3 py-1.5 rounded-lg bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-[11px] font-extrabold shadow transition-all">
@@ -535,7 +552,7 @@
               </div>
               <div class="lg:col-span-2">
                 <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Room</label>
-                <div id="checkin-room-preview" class="w-full px-3 py-2 rounded-xl bg-[#093E78]/40 border border-[#A3E635]/35 text-[#A3E635] font-mono font-extrabold text-xs flex items-center justify-between">
+                <div id="checkin-room-preview" class="w-full px-3 py-2 rounded-xl bg-[#093E78]/45 border border-sky-400/35 text-[#A3E635] font-mono font-extrabold text-xs flex items-center justify-between">
                   <span>Room 01</span>
                   <span class="text-[9px] uppercase tracking-wider text-sky-300">Ready</span>
                 </div>
@@ -556,7 +573,7 @@
                   <button
                     onclick="clearQuickSearch()"
                     id="quick-search-clear"
-                    class="hidden absolute inset-y-1 right-1.5 px-2.5 rounded-lg bg-slate-200 dark:bg-white/10 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-white/20"
+                    class="hidden absolute inset-y-1 right-1.5 px-2.5 rounded-lg bg-[#093E78]/50 text-[11px] font-semibold text-sky-200 hover:bg-[#093E78]"
                   >
                     Clear
                   </button>
@@ -579,9 +596,12 @@
                 <p class="text-[11px] text-slate-500 dark:text-slate-400">Click <strong>✓ Visited</strong> when OP session finishes to log Out Time, Treatments, Medication, Physio Stimulation Intensity &amp; Improvement directly into the Patient Directory.</p>
               </div>
               <div class="flex flex-wrap items-center gap-1.5">
-                <button onclick="openPrintReportWithPreset('date', getTodayISO())" class="px-3 py-1.5 rounded-lg bg-[#A3E635]/15 hover:bg-[#A3E635]/25 border border-[#A3E635]/40 text-slate-900 dark:text-[#A3E635] text-[11px] font-bold flex items-center gap-1 transition-all">
+                <button onclick="printTotalDetailedReport({ mode: 'date', value: getTodayISO() })" class="px-3 py-1.5 rounded-lg bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-[11px] font-extrabold flex items-center gap-1 shadow-sm transition-all">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                  Print Today's Register
+                  Print Today's Total Report
+                </button>
+                <button onclick="printTotalDetailedReport({ mode: 'all' })" class="px-3 py-1.5 rounded-lg bg-[#093E78]/50 hover:bg-[#093E78]/80 border border-sky-400/35 text-sky-300 text-[11px] font-bold flex items-center gap-1 transition-all">
+                  Print All-Time Total Report
                 </button>
                 <button onclick="switchTab('lobby')" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#093E78] to-[#155BA8] border border-sky-400/35 text-white text-[11px] font-bold shadow hover:brightness-110">
                   Open Lobby Screen
@@ -618,13 +638,13 @@
             <!-- Lobby Control Header -->
             <div class="portal-card rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 border-[#093E78]/60">
               <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#093E78] to-[#A3E635] flex items-center justify-center text-[#0B0B0C] font-extrabold text-lg shrink-0 shadow-lg">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#093E78] via-[#155BA8] to-[#A3E635] flex items-center justify-center text-white font-extrabold text-lg shrink-0 ring-1 ring-[#A3E635]/40">
                   OP
                 </div>
                 <div>
                   <div class="flex items-center gap-2">
                     <span class="text-[11px] font-bold uppercase tracking-widest text-sky-400" id="lobby-hospital-title">Trust Hospital • Physiotherapy OP Waiting Hall</span>
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#A3E635]/20 text-[#A3E635] border border-[#A3E635]/35">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#A3E635]/20 text-[#A3E635]">
                       <span class="w-1.5 h-1.5 rounded-full bg-[#A3E635] animate-ping"></span> LIVE QUEUE
                     </span>
                   </div>
@@ -633,6 +653,13 @@
               </div>
 
               <div class="flex flex-wrap items-center gap-2.5">
+                <button onclick="printTotalDetailedReport({ mode: 'date', value: getTodayISO() })" class="px-4 py-2.5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-xs font-extrabold flex items-center gap-1.5 shadow transition-all">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                  Print Lobby Queue Report
+                </button>
+                <button onclick="printActiveLobbyPatientReport()" class="px-3.5 py-2.5 rounded-xl bg-[#093E78]/45 hover:bg-[#093E78]/70 border border-sky-400/35 text-sky-300 text-xs font-bold transition-all">
+                  Print Active Calling Patient
+                </button>
                 <button onclick="repeatLastLobbyAnnouncement()" class="px-4 py-2.5 rounded-xl bg-[#093E78]/40 hover:bg-[#093E78]/65 border border-sky-400/40 text-sky-300 text-xs font-bold flex items-center gap-2 transition-all">
                   <svg class="w-4 h-4 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
                   Re-Announce Voice
@@ -652,7 +679,7 @@
               <!-- Active Calling Card (7 cols) -->
               <div class="lg:col-span-7 portal-card rounded-3xl p-6 sm:p-8 border-2 border-[#A3E635]/50 glow-blue relative overflow-hidden flex flex-col justify-between">
                 <div class="flex items-center justify-between gap-2 mb-4">
-                  <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-widest bg-[#A3E635] text-[#0B0B0C] calling-pulse shadow-md">
+                  <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-widest bg-[#A3E635] text-[#0B0B0C] calling-pulse">
                     <span class="w-2 h-2 rounded-full bg-[#0B0B0C]"></span>
                     NOW CALLING TO CONSULTATION ROOM
                   </span>
@@ -678,7 +705,7 @@
                       <span class="text-[11px] font-bold uppercase tracking-widest text-[#A3E635]">Live Room Allocation</span>
                       <h3 class="text-lg font-bold text-slate-900 dark:text-white">Physiotherapy Rooms &amp; Doctors</h3>
                     </div>
-                    <button onclick="switchTab('staff')" class="text-xs font-bold text-sky-400 hover:text-[#A3E635] hover:underline">+ Add Dr</button>
+                    <button onclick="switchTab('staff')" class="text-xs font-bold text-sky-400 hover:underline">+ Add Dr</button>
                   </div>
 
                   <div id="lobby-rooms-grid" class="space-y-3">
@@ -718,9 +745,15 @@
                 <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">Physiotherapy OP Registration &amp; Re-OP Entry</h2>
                 <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Type a patient's name or phone below — if already registered, choose them to record a <strong>Re-OP</strong> under their existing OP ID, or fill details for a new OP.</p>
               </div>
-              <div class="px-4 py-2.5 rounded-2xl bg-[#093E78]/40 border border-[#A3E635]/35 text-right shrink-0">
-                <span class="block text-[10px] font-bold uppercase tracking-wider text-[#A3E635]">Next New OP No.</span>
-                <span id="preview-next-op" class="text-base font-mono font-extrabold text-slate-900 dark:text-white">TRUST-OP-1007</span>
+              <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <button type="button" onclick="printTotalDetailedReport({ mode: 'date', value: getTodayISO() })" class="px-3.5 py-2.5 rounded-xl bg-[#A3E635]/15 hover:bg-[#A3E635]/25 border border-[#A3E635]/40 text-slate-900 dark:text-[#A3E635] text-xs font-bold flex items-center gap-1.5 transition-all">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                  Print Today's OP Report
+                </button>
+                <div class="px-4 py-2 rounded-2xl bg-[#093E78]/40 border border-[#A3E635]/35 text-right">
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-[#A3E635]">Next New OP No.</span>
+                  <span id="preview-next-op" class="text-base font-mono font-extrabold text-slate-900 dark:text-white">TRUST-OP-1007</span>
+                </div>
               </div>
             </div>
 
@@ -802,12 +835,12 @@
               </div>
 
               <!-- Auto Check-In Day 1 Checkbox -->
-              <div class="p-4 rounded-2xl bg-[#093E78]/30 border border-[#A3E635]/30 flex items-center justify-between gap-4">
+              <div class="p-4 rounded-2xl bg-[#093E78]/35 border border-[#A3E635]/30 flex items-center justify-between gap-4">
                 <label class="flex items-center gap-3 cursor-pointer">
                   <input type="checkbox" id="reg-checkin-today" checked class="w-5 h-5 rounded accent-[#A3E635]" />
                   <div>
                     <span class="block text-sm font-bold text-slate-900 dark:text-white">Log Day 1 Attendance &amp; Issue Lobby Token Immediately</span>
-                    <span class="block text-xs text-slate-500 dark:text-slate-300">Generates a daily Token # and places the patient in today's Lobby Queue.</span>
+                    <span class="block text-xs text-slate-500 dark:text-sky-200/75">Generates a daily Token # and places the patient in today's Lobby Queue.</span>
                   </div>
                 </label>
               </div>
@@ -816,8 +849,8 @@
                 <button type="button" onclick="switchTab('dashboard')" class="px-5 py-3 rounded-xl border border-slate-200 dark:border-white/15 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">
                   Cancel
                 </button>
-                <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-[#093E78] via-[#155BA8] to-[#A3E635] hover:brightness-110 text-white font-extrabold text-sm shadow-lg border border-[#A3E635]/40 transition-all">
-                  Register New OP &amp; Issue Token
+                <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-[#093E78] via-[#155BA8] to-[#A3E635] hover:brightness-110 text-white font-extrabold text-sm shadow-lg transition-all border border-[#A3E635]/40">
+                  <span class="drop-shadow">Register New OP &amp; Issue Token</span>
                 </button>
               </div>
             </form>
@@ -846,7 +879,10 @@
                 </div>
                 <button onclick="printDirectoryFilteredView()" class="px-3.5 py-2.5 rounded-xl bg-[#A3E635]/15 hover:bg-[#A3E635]/25 border border-[#A3E635]/40 text-slate-900 dark:text-[#A3E635] text-xs font-bold flex items-center justify-center gap-1.5 transition-all">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                  Print History
+                  Print Filtered / Date Report
+                </button>
+                <button onclick="printTotalDetailedReport({ mode: 'all', statusFilter: 'ACTIVE' })" class="px-3.5 py-2.5 rounded-xl bg-[#093E78]/50 hover:bg-[#093E78]/80 border border-sky-400/35 text-sky-300 text-xs font-bold flex items-center justify-center gap-1.5 transition-all">
+                  Print Total Master Report (All Entries)
                 </button>
                 <input
                   type="text"
@@ -896,9 +932,9 @@
                 <p class="text-xs text-slate-500 dark:text-slate-400">Patients marked as Recovered, Not Came &gt; 2 Weeks, or Stopped Treatment. Click <strong>Restore OP</strong> when they return.</p>
               </div>
               <div class="flex flex-col sm:flex-row gap-2.5">
-                <button onclick="openPrintReportWithPreset('year', String(new Date().getFullYear()))" class="px-4 py-2.5 rounded-xl bg-[#A3E635]/15 hover:bg-[#A3E635]/25 border border-[#A3E635]/40 text-slate-900 dark:text-[#A3E635] text-xs font-bold flex items-center justify-center gap-1.5 transition-all">
+                <button onclick="printTotalDetailedReport({ mode: 'all', statusFilter: 'FINISHED' })" class="px-4 py-2.5 rounded-xl bg-[#A3E635]/15 hover:bg-[#A3E635]/25 border border-[#A3E635]/40 text-slate-900 dark:text-[#A3E635] text-xs font-bold flex items-center justify-center gap-1.5 transition-all">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                  Print Archive Report
+                  Print Finished Total Report
                 </button>
                 <input
                   type="text"
@@ -926,7 +962,7 @@
                     <th class="py-3.5 px-4">Finish Reason</th>
                     <th class="py-3.5 px-4">Attended / Days Absent</th>
                     <th class="py-3.5 px-4">Finished On</th>
-                    <th class="py-3.5 px-4 text-right">Restore Action</th>
+                    <th class="py-3.5 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody id="finished-tbody" class="divide-y divide-slate-200/60 dark:divide-white/5 text-sm">
@@ -976,8 +1012,8 @@
               </div>
 
               <div>
-                <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#093E78] to-[#155BA8] hover:brightness-110 text-[#A3E635] border border-[#A3E635]/40 font-extrabold text-sm shadow-lg glow-blue transition-all">
-                  + Add to Roster
+                <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#093E78] via-[#155BA8] to-[#A3E635] hover:brightness-110 text-white font-extrabold text-sm shadow-lg glow-blue transition-all border border-[#A3E635]/40">
+                  <span class="drop-shadow">+ Add to Roster</span>
                 </button>
               </div>
             </form>
@@ -985,9 +1021,15 @@
 
           <!-- Active Doctors & Staff Cards -->
           <div class="portal-card rounded-2xl p-6">
-            <div class="flex items-center justify-between mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Hospital Doctors &amp; Physiotherapy Staff Directory</h3>
-              <span id="staff-count-badge" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#093E78] text-[#A3E635] border border-[#A3E635]/30">0 Members</span>
+              <div class="flex items-center gap-2">
+                <button onclick="printStaffRosterReport()" class="px-3.5 py-1.5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-xs font-extrabold flex items-center gap-1.5 shadow transition-all">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                  Print Staff &amp; Room Roster Report
+                </button>
+                <span id="staff-count-badge" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#093E78] text-[#A3E635] border border-[#A3E635]/30">0 Members</span>
+              </div>
             </div>
             <div id="staff-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <!-- Populated via JS -->
@@ -1006,11 +1048,11 @@
                   <h3 id="calendar-month-label" class="text-lg font-extrabold text-slate-900 dark:text-white">Month Year</h3>
                 </div>
                 <div class="flex items-center gap-2">
-                  <button onclick="changeCalendarMonth(-1)" class="p-2 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10" aria-label="Previous Month">
+                  <button onclick="changeCalendarMonth(-1)" class="p-2 rounded-xl bg-slate-100 dark:bg-[#093E78]/40 hover:bg-slate-200 dark:hover:bg-[#093E78]/70" aria-label="Previous Month">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
                   </button>
-                  <button onclick="resetCalendarToToday()" class="px-3 py-1.5 rounded-xl bg-[#093E78] text-[#A3E635] border border-[#A3E635]/35 text-xs font-bold">Today</button>
-                  <button onclick="changeCalendarMonth(1)" class="p-2 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10" aria-label="Next Month">
+                  <button onclick="resetCalendarToToday()" class="px-3 py-1.5 rounded-xl bg-[#A3E635] text-[#0B0B0C] text-xs font-extrabold">Today</button>
+                  <button onclick="changeCalendarMonth(1)" class="p-2 rounded-xl bg-slate-100 dark:bg-[#093E78]/40 hover:bg-slate-200 dark:hover:bg-[#093E78]/70" aria-label="Next Month">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
                   </button>
                 </div>
@@ -1040,9 +1082,12 @@
                 </div>
               </div>
 
-              <div class="mt-5 grid grid-cols-2 gap-2.5">
-                <button onclick="openPrintReportWithPreset('date', selectedCalendarISO)" class="py-2.5 px-3 rounded-xl bg-[#A3E635] text-[#0B0B0C] hover:bg-[#BEF264] text-xs font-extrabold transition-all">
-                  Print Date Report
+              <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <button onclick="printTotalDetailedReport({ mode: 'date', value: selectedCalendarISO })" class="py-2.5 px-3 rounded-xl bg-[#A3E635] text-[#0B0B0C] hover:bg-[#BEF264] text-xs font-extrabold transition-all">
+                  Print Date Total Report
+                </button>
+                <button onclick="printTotalDetailedReport({ mode: 'month', value: selectedCalendarISO.slice(0, 7) })" class="py-2.5 px-3 rounded-xl bg-[#093E78]/60 hover:bg-[#093E78] text-sky-300 border border-sky-400/35 text-xs font-bold transition-all">
+                  Print Month Total Report
                 </button>
                 <button onclick="exportSelectedDateCSV()" class="py-2.5 px-3 rounded-xl bg-[#093E78] hover:bg-[#155BA8] text-white border border-sky-400/30 text-xs font-semibold transition-colors">
                   Download CSV
@@ -1058,14 +1103,19 @@
           <div class="portal-card rounded-2xl p-5 sm:p-6 border-[#A3E635]/35">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-5 border-b border-slate-200/70 dark:border-white/10">
               <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-[#A3E635]">Official Trust Hospital Attendance Register</span>
-                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">Print Attendance Report by Date, Month, Year or Patient Name</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Generates complete Present Dates (with day name), Absent Dates &amp; Days Count, and Declared Hospital Holidays.</p>
+                <span class="text-xs font-bold uppercase tracking-widest text-[#A3E635]">Official Trust Hospital Attendance &amp; Clinical Register</span>
+                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">Print Individual or Total Detailed Report (All Dates, Times &amp; Treatments)</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Generates crisp A4 Landscape tabular reports with all dates, day names, in/out times, treatments, medication, stimulation intensity, progress, and absent/holiday counts.</p>
               </div>
-              <button onclick="printFilteredAttendanceReport()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-[#A3E635] to-[#65A30D] text-[#0B0B0C] font-extrabold text-xs sm:text-sm shadow-lg hover:brightness-110 flex items-center justify-center gap-2 shrink-0 transition-all">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                Print Official Attendance Report
-              </button>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button onclick="printTotalDetailedReportFromTab()" class="px-4 py-3 rounded-xl bg-gradient-to-r from-[#A3E635] to-[#65A30D] text-[#0B0B0C] font-extrabold text-xs sm:text-sm shadow-lg hover:brightness-110 flex items-center justify-center gap-2 transition-all">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                  Print Total Detailed Report (All Dates &amp; Treatments)
+                </button>
+                <button onclick="printFilteredAttendanceReport()" class="px-4 py-3 rounded-xl bg-[#093E78] hover:bg-[#155BA8] text-sky-200 border border-sky-400/40 font-bold text-xs sm:text-sm shadow flex items-center justify-center gap-2 transition-all">
+                  Print Attendance Summary Matrix
+                </button>
+              </div>
             </div>
 
             <!-- Filter Controls Grid -->
@@ -1073,6 +1123,7 @@
               <div>
                 <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Report Filter Mode</label>
                 <select id="report-filter-type" onchange="onReportFilterTypeChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-sm font-semibold">
+                  <option value="all">All Entries (Master Total Report)</option>
                   <option value="date">By Specific Date</option>
                   <option value="month" selected>By Month</option>
                   <option value="year">By Year</option>
@@ -1124,7 +1175,7 @@
                     <th class="py-3.5 px-4">Present Days &amp; Dates (Day)</th>
                     <th class="py-3.5 px-4">Absent Days &amp; Dates (Day)</th>
                     <th class="py-3.5 px-4">Holidays Excluded</th>
-                    <th class="py-3.5 px-4 text-right">Individual Slip</th>
+                    <th class="py-3.5 px-4 text-right">Individual Full Report</th>
                   </tr>
                 </thead>
                 <tbody id="report-preview-tbody" class="divide-y divide-slate-200/60 dark:divide-white/5 text-xs sm:text-sm">
@@ -1142,7 +1193,7 @@
                 <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-0.5">Declare Trust Hospital Holidays (Excluded from Absent Count)</h3>
                 <p class="text-xs text-slate-500 dark:text-slate-400">Add Sundays, festival holidays, or trust camp days. Declared holidays appear in reports and are never counted as patient absent days.</p>
               </div>
-              <button onclick="autoAddSundaysForCurrentMonth()" class="px-4 py-2.5 rounded-xl bg-[#093E78]/45 hover:bg-[#093E78]/70 border border-sky-400/40 text-[#A3E635] text-xs font-bold shrink-0 transition-all">
+              <button onclick="autoAddSundaysForCurrentMonth()" class="px-4 py-2.5 rounded-xl bg-[#093E78]/45 hover:bg-[#093E78]/75 border border-sky-400/35 text-sky-300 text-xs font-bold shrink-0 transition-all">
                 + Auto-Mark Sundays (Selected Month)
               </button>
             </div>
@@ -1157,8 +1208,8 @@
                 <input type="text" id="holiday-reason-input" required placeholder="e.g., Sunday Weekly Holiday / Pongal / Trust Day" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 text-sm" />
               </div>
               <div>
-                <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#093E78] to-[#155BA8] text-[#A3E635] border border-[#A3E635]/40 font-extrabold text-xs sm:text-sm shadow hover:brightness-110 transition-all">
-                  + Add Hospital Holiday
+                <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#093E78] via-[#155BA8] to-[#A3E635] text-white font-extrabold text-xs sm:text-sm shadow hover:brightness-110 transition-all border border-[#A3E635]/40">
+                  <span class="drop-shadow">+ Add Hospital Holiday</span>
                 </button>
               </div>
             </form>
@@ -1193,7 +1244,7 @@
             </div>
 
             <div class="flex justify-end">
-              <button onclick="saveHospitalSettings()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#093E78] to-[#155BA8] text-[#A3E635] border border-[#A3E635]/40 text-xs font-extrabold shadow-lg glow-blue">
+              <button onclick="saveHospitalSettings()" class="px-5 py-2.5 rounded-xl bg-[#A3E635] text-[#0B0B0C] hover:bg-[#BEF264] text-xs font-extrabold shadow-lg">
                 Save Hospital Header
               </button>
             </div>
@@ -1206,10 +1257,10 @@
             </div>
 
             <div class="flex flex-wrap gap-3">
-              <button onclick="downloadJSONBackup()" class="px-4 py-2.5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-xs font-extrabold">
+              <button onclick="downloadJSONBackup()" class="px-4 py-2.5 rounded-xl bg-[#093E78] hover:bg-[#155BA8] text-white border border-sky-400/35 text-xs font-bold">
                 Download Full Backup (.JSON)
               </button>
-              <label class="px-4 py-2.5 rounded-xl bg-[#093E78]/45 hover:bg-[#093E78]/70 border border-sky-400/35 text-xs font-bold cursor-pointer">
+              <label class="px-4 py-2.5 rounded-xl bg-[#A3E635]/15 text-[#A3E635] border border-[#A3E635]/40 hover:bg-[#A3E635] hover:text-[#0B0B0C] text-xs font-bold cursor-pointer transition-colors">
                 Restore Backup (.JSON)
                 <input type="file" accept=".json" onchange="restoreJSONBackup(event)" class="hidden" />
               </label>
@@ -1225,39 +1276,39 @@
   </div>
 
   <!-- ==================== SLIDE-OVER PATIENT VISIT LEDGER DRAWER ==================== -->
-  <div id="patient-drawer-backdrop" onclick="closePatientDrawer()" class="fixed inset-0 bg-[#0B0B0C]/75 z-40 hidden backdrop-blur-md"></div>
-  <aside id="patient-drawer" class="fixed top-0 right-0 z-50 h-screen w-full max-w-xl bg-white/95 dark:bg-[#0B0B0C]/92 backdrop-blur-2xl border-l border-slate-200 dark:border-[#093E78]/60 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col justify-between">
-    <div class="p-5 sm:p-6 border-b border-slate-200/70 dark:border-white/10 flex items-start justify-between gap-3 bg-gradient-to-r from-[#093E78]/25 to-transparent">
+  <div id="patient-drawer-backdrop" onclick="closePatientDrawer()" class="fixed inset-0 bg-black/75 z-40 hidden backdrop-blur-sm"></div>
+  <aside id="patient-drawer" class="fixed top-0 right-0 z-50 h-screen w-full max-w-xl bg-white dark:bg-[#0B0B0C]/95 backdrop-blur-2xl border-l border-slate-200 dark:border-[#093E78]/60 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col justify-between">
+    <div class="p-5 sm:p-6 border-b border-slate-200/70 dark:border-white/10 flex items-start justify-between gap-3">
       <div>
         <div class="flex items-center gap-2">
-          <span id="drawer-op-id" class="px-2.5 py-0.5 rounded-lg text-xs font-mono font-extrabold bg-[#093E78] text-[#A3E635] border border-[#A3E635]/35">TRUST-OP-1001</span>
+          <span id="drawer-op-id" class="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-[#093E78] text-[#A3E635] border border-[#A3E635]/30">TRUST-OP-1001</span>
           <span class="text-xs text-slate-400">Charitable Physio Card &amp; Daily Clinical Ledger</span>
         </div>
         <h3 id="drawer-patient-name" class="text-xl font-extrabold text-slate-900 dark:text-white mt-1.5">Patient Name</h3>
         <p id="drawer-patient-meta" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Age • Gender • Phone</p>
       </div>
-      <button onclick="closePatientDrawer()" class="p-2 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10" aria-label="Close Drawer">
+      <button onclick="closePatientDrawer()" class="p-2 rounded-xl bg-slate-100 dark:bg-[#093E78]/40 hover:bg-slate-200 dark:hover:bg-[#093E78]/70" aria-label="Close Drawer">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </div>
 
     <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5">
       <!-- Total Days Visited Highlight Card -->
-      <div class="rounded-2xl p-4 bg-gradient-to-r from-[#093E78]/45 via-[#093E78]/25 to-[#A3E635]/15 border border-[#A3E635]/35 flex items-center justify-between gap-3">
+      <div class="rounded-2xl p-4 bg-gradient-to-r from-[#093E78]/50 via-[#093E78]/25 to-[#A3E635]/15 border border-[#A3E635]/35 flex items-center justify-between gap-3">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider text-[#A3E635]">Cumulative Attendance</span>
           <div class="text-2xl font-extrabold font-mono text-slate-900 dark:text-white mt-0.5">
             <span id="drawer-total-days">0</span> Total Days Visited
           </div>
-          <div id="drawer-absent-summary" class="text-xs font-semibold text-sky-300 mt-1">
+          <div id="drawer-absent-summary" class="text-xs font-semibold text-sky-400 mt-1">
             0 days since last visit
           </div>
         </div>
         <div class="flex flex-col gap-2 shrink-0">
-          <button id="drawer-checkin-btn" onclick="logVisitFromDrawer()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#093E78] to-[#155BA8] text-[#A3E635] border border-[#A3E635]/40 text-xs font-extrabold shadow-lg glow-blue">
+          <button id="drawer-checkin-btn" onclick="logVisitFromDrawer()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#093E78] to-[#155BA8] border border-sky-400/40 text-white text-xs font-bold shadow-lg glow-blue">
             + Log Today's Visit
           </button>
-          <button id="drawer-finish-btn" onclick="openFinishPatientModalFromDrawer()" class="px-4 py-2 rounded-xl bg-[#A3E635]/15 text-[#A3E635] border border-[#A3E635]/35 hover:bg-[#A3E635] hover:text-[#0B0B0C] text-xs font-bold transition-all">
+          <button id="drawer-finish-btn" onclick="openFinishPatientModalFromDrawer()" class="px-4 py-2 rounded-xl bg-[#A3E635]/15 text-[#A3E635] border border-[#A3E635]/40 hover:bg-[#A3E635] hover:text-[#0B0B0C] text-xs font-bold transition-all">
             Finish Treatment
           </button>
         </div>
@@ -1298,7 +1349,7 @@
         <span class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Add Missed / Backdated Visit Date</span>
         <div class="flex gap-2">
           <input type="date" id="drawer-manual-date" class="flex-1 px-3 py-2 rounded-xl bg-white dark:bg-[#0B0B0C] border border-slate-200 dark:border-[#093E78]/60 text-xs font-mono" />
-          <button onclick="addManualBackdatedVisit()" class="px-4 py-2 rounded-xl bg-[#093E78] hover:bg-[#155BA8] text-[#A3E635] border border-[#A3E635]/35 text-xs font-bold transition-colors">
+          <button onclick="addManualBackdatedVisit()" class="px-4 py-2 rounded-xl bg-[#093E78] hover:bg-[#155BA8] text-white text-xs font-bold transition-colors border border-sky-400/30">
             + Add Date
           </button>
         </div>
@@ -1319,23 +1370,23 @@
     <div class="p-4 border-t border-slate-200/70 dark:border-white/10 flex items-center justify-between gap-2.5 bg-slate-50/70 dark:bg-[#0B0B0C]">
       <button onclick="printPatientOPSlip()" class="flex-1 py-2.5 px-3 rounded-xl bg-[#093E78] hover:bg-[#155BA8] text-white border border-sky-400/30 text-xs font-bold flex items-center justify-center gap-1.5">
         <svg class="w-4 h-4 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-        OP Token Slip
+        Print OP Token Slip
       </button>
       <button onclick="printIndividualPatientFullReport(activeDrawerPatientId)" class="flex-1 py-2.5 px-3 rounded-xl bg-[#A3E635] text-[#0B0B0C] hover:bg-[#BEF264] text-xs font-extrabold flex items-center justify-center gap-1.5">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-        Full Attendance &amp; Clinical Report
+        Print Full Individual Report
       </button>
     </div>
   </aside>
 
   <!-- Toast Notification Banner -->
-  <div id="toast-banner" class="fixed bottom-20 lg:bottom-5 left-4 right-4 sm:left-auto sm:right-5 z-50 translate-y-28 opacity-0 pointer-events-none transition-all duration-300 sm:max-w-sm px-4 py-3.5 rounded-2xl bg-[#0B0B0C]/90 backdrop-blur-xl border border-[#A3E635]/50 text-white shadow-2xl flex items-center gap-3">
-    <span id="toast-icon" class="w-7 h-7 rounded-xl bg-[#093E78] text-[#A3E635] border border-[#A3E635]/40 flex items-center justify-center shrink-0 font-bold">✓</span>
+  <div id="toast-banner" class="fixed bottom-20 lg:bottom-5 left-4 right-4 sm:left-auto sm:right-5 z-50 translate-y-28 opacity-0 pointer-events-none transition-all duration-300 sm:max-w-sm px-4 py-3.5 rounded-2xl bg-[#0B0B0C]/95 backdrop-blur-xl border border-[#A3E635]/55 text-white shadow-2xl flex items-center gap-3">
+    <span id="toast-icon" class="w-7 h-7 rounded-xl bg-[#093E78] text-[#A3E635] flex items-center justify-center shrink-0 font-bold">✓</span>
     <div id="toast-message" class="text-xs sm:text-sm font-medium leading-snug">Notification</div>
   </div>
 
   <!-- Mobile Bottom Quick Navigation Bar (< 1024px) -->
-  <nav class="fixed bottom-0 inset-x-0 z-30 lg:hidden glass-nav bg-white/90 dark:bg-[#0B0B0C]/92 border-t border-slate-200/80 dark:border-[#093E78]/50 px-2 py-1.5 flex items-center justify-around">
+  <nav id="mobile-bottom-nav" class="fixed bottom-0 inset-x-0 z-30 lg:hidden glass-nav bg-white/90 dark:bg-[#0B0B0C]/92 border-t border-slate-200/80 dark:border-[#093E78]/60 px-2 py-1.5 flex items-center justify-around">
     <button onclick="switchTab('dashboard')" id="mnav-dashboard" class="mnav-btn flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-[10px] font-bold text-[#A3E635]">
       <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
       <span>Check-In</span>
@@ -1359,8 +1410,8 @@
   </nav>
 
   <!-- ==================== DAILY OP SESSION FINISH & CLINICAL TREATMENT NOTE MODAL ==================== -->
-  <div id="session-clinical-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0B0B0C]/80 backdrop-blur-md p-3 sm:p-4 overflow-y-auto">
-    <div class="w-full max-w-2xl rounded-3xl bg-white/95 dark:bg-[#0B0B0C]/92 backdrop-blur-2xl border border-slate-200 dark:border-[#093E78]/70 p-5 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[92vh] overflow-y-auto">
+  <div id="session-clinical-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-4 overflow-y-auto">
+    <div class="w-full max-w-2xl rounded-3xl bg-white dark:bg-[#0B0B0C]/95 border border-slate-200 dark:border-[#093E78]/70 p-5 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[92vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-200/70 dark:border-white/10">
         <div>
           <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#A3E635]">
@@ -1370,7 +1421,7 @@
           <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">Daily Treatment, Out-Time &amp; Progress Note</h3>
           <p id="session-modal-patient-banner" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Patient Info</p>
         </div>
-        <button type="button" onclick="closeSessionClinicalModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-slate-400" aria-label="Close">
+        <button type="button" onclick="closeSessionClinicalModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-[#093E78]/40 hover:bg-slate-200 dark:hover:bg-[#093E78]/70 text-slate-400" aria-label="Close">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -1383,7 +1434,7 @@
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 p-3.5 rounded-2xl glass-subpanel">
           <div>
             <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">OP Date</label>
-            <div id="sc-date-display" class="px-3 py-2 rounded-xl bg-white dark:bg-[#0B0B0C] border border-slate-200/70 dark:border-[#093E78]/50 text-xs font-mono font-bold text-sky-400">
+            <div id="sc-date-display" class="px-3 py-2 rounded-xl bg-white dark:bg-[#0B0B0C] border border-slate-200/70 dark:border-[#093E78]/60 text-xs font-mono font-bold text-sky-400">
               --
             </div>
           </div>
@@ -1394,7 +1445,7 @@
               id="sc-in-time"
               required
               placeholder="09:30 AM"
-              class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0B0B0C] border border-slate-200 dark:border-[#093E78]/50 focus:border-[#A3E635] outline-none text-xs font-mono font-bold"
+              class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0B0B0C] border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-xs font-mono font-bold"
             />
           </div>
           <div class="col-span-2 sm:col-span-1">
@@ -1407,7 +1458,7 @@
                 placeholder="10:45 AM"
                 class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0B0B0C] border border-[#A3E635]/45 focus:border-[#A3E635] outline-none text-xs font-mono font-extrabold text-slate-900 dark:text-[#A3E635]"
               />
-              <button type="button" onclick="setScOutTimeNow()" class="px-2.5 py-2 rounded-xl bg-[#093E78] hover:bg-[#155BA8] text-[#A3E635] text-[10px] font-bold shrink-0" title="Set Current Time">
+              <button type="button" onclick="setScOutTimeNow()" class="px-2.5 py-2 rounded-xl bg-[#A3E635]/20 hover:bg-[#A3E635] hover:text-[#0B0B0C] text-slate-900 dark:text-[#A3E635] text-[10px] font-bold shrink-0 transition-colors" title="Set Current Time">
                 Now
               </button>
             </div>
@@ -1427,7 +1478,7 @@
             type="text"
             id="sc-treatment-custom"
             placeholder="Additional / custom treatment details (e.g., 15 mins IFT + Quadriceps isometric exercise)..."
-            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C] border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-xs"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-xs"
           />
         </div>
 
@@ -1437,7 +1488,7 @@
           <div class="p-3.5 rounded-2xl glass-subpanel space-y-2.5">
             <div class="flex items-center justify-between">
               <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">Medication Given?</label>
-              <div class="inline-flex rounded-xl p-0.5 bg-slate-200/80 dark:bg-white/10">
+              <div class="inline-flex rounded-xl p-0.5 bg-slate-200/80 dark:bg-[#0B0B0C]">
                 <button type="button" id="sc-med-no-btn" onclick="toggleScMedication(false)" class="px-3 py-1 rounded-lg text-[11px] font-bold transition-all">
                   No
                 </button>
@@ -1461,7 +1512,7 @@
           <div class="p-3.5 rounded-2xl glass-subpanel space-y-2.5">
             <div class="flex items-center justify-between">
               <label class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-300">Physio Stimulation?</label>
-              <div class="inline-flex rounded-xl p-0.5 bg-slate-200/80 dark:bg-white/10">
+              <div class="inline-flex rounded-xl p-0.5 bg-slate-200/80 dark:bg-[#0B0B0C]">
                 <button type="button" id="sc-stim-no-btn" onclick="toggleScStimulation(false)" class="px-3 py-1 rounded-lg text-[11px] font-bold transition-all">
                   Not Given
                 </button>
@@ -1473,16 +1524,16 @@
 
             <div id="sc-stim-intensity-wrap" class="hidden space-y-2">
               <div class="flex flex-wrap gap-1">
-                <button type="button" onclick="setScStimPreset('Low (10 mA)')" class="px-2 py-0.5 rounded-md bg-[#093E78]/50 hover:bg-[#A3E635] hover:text-[#0B0B0C] text-sky-300 text-[10px] font-mono font-bold transition-colors">Low 10 mA</button>
-                <button type="button" onclick="setScStimPreset('Medium (20 mA)')" class="px-2 py-0.5 rounded-md bg-[#093E78]/50 hover:bg-[#A3E635] hover:text-[#0B0B0C] text-sky-300 text-[10px] font-mono font-bold transition-colors">Med 20 mA</button>
-                <button type="button" onclick="setScStimPreset('High (30 mA)')" class="px-2 py-0.5 rounded-md bg-[#093E78]/50 hover:bg-[#A3E635] hover:text-[#0B0B0C] text-sky-300 text-[10px] font-mono font-bold transition-colors">High 30 mA</button>
-                <button type="button" onclick="setScStimPreset('50 Hz / 18 mA')" class="px-2 py-0.5 rounded-md bg-[#093E78]/50 hover:bg-[#A3E635] hover:text-[#0B0B0C] text-sky-300 text-[10px] font-mono font-bold transition-colors">50 Hz</button>
+                <button type="button" onclick="setScStimPreset('Low (10 mA)')" class="px-2 py-0.5 rounded-md bg-[#093E78] hover:bg-[#155BA8] text-[#A3E635] text-[10px] font-mono font-bold transition-colors">Low 10 mA</button>
+                <button type="button" onclick="setScStimPreset('Medium (20 mA)')" class="px-2 py-0.5 rounded-md bg-[#093E78] hover:bg-[#155BA8] text-[#A3E635] text-[10px] font-mono font-bold transition-colors">Med 20 mA</button>
+                <button type="button" onclick="setScStimPreset('High (30 mA)')" class="px-2 py-0.5 rounded-md bg-[#093E78] hover:bg-[#155BA8] text-[#A3E635] text-[10px] font-mono font-bold transition-colors">High 30 mA</button>
+                <button type="button" onclick="setScStimPreset('50 Hz / 18 mA')" class="px-2 py-0.5 rounded-md bg-[#093E78] hover:bg-[#155BA8] text-[#A3E635] text-[10px] font-mono font-bold transition-colors">50 Hz</button>
               </div>
               <input
                 type="text"
                 id="sc-stim-intensity"
                 placeholder="Enter Intensity / Level (e.g., 22 mA / Level 4)..."
-                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0B0B0C] border border-[#A3E635]/40 focus:border-[#A3E635] outline-none text-xs font-mono"
+                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0B0B0C] border border-[#093E78]/60 focus:border-[#A3E635] outline-none text-xs font-mono"
               />
             </div>
             <p id="sc-stim-none-hint" class="text-[11px] text-slate-400">Marked as: <strong>Stimulation Not Given</strong></p>
@@ -1525,8 +1576,8 @@
   </div>
 
   <!-- ==================== FINISH / DISCHARGE PATIENT MODAL ==================== -->
-  <div id="finish-patient-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0B0B0C]/80 backdrop-blur-md p-4">
-    <div class="w-full max-w-md rounded-3xl bg-white/95 dark:bg-[#0B0B0C]/92 backdrop-blur-2xl border border-slate-200 dark:border-[#093E78]/70 p-6 shadow-2xl space-y-4">
+  <div id="finish-patient-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-[#0B0B0C]/95 border border-slate-200 dark:border-[#093E78]/70 p-6 shadow-2xl space-y-4">
       <div>
         <span class="text-[11px] font-bold uppercase tracking-widest text-[#A3E635]">Complete / Archive OP Treatment</span>
         <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">Finish Physiotherapy Treatment</h3>
@@ -1551,10 +1602,10 @@
           </div>
         </label>
 
-        <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-[#093E78]/60 hover:border-rose-400/60 cursor-pointer glass-subpanel">
-          <input type="radio" name="finish-reason" value="Stopped Treatment" class="mt-0.5 accent-rose-500" />
+        <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-[#093E78]/60 hover:border-amber-400/60 cursor-pointer glass-subpanel">
+          <input type="radio" name="finish-reason" value="Stopped Treatment" class="mt-0.5 accent-amber-400" />
           <div>
-            <span class="block text-sm font-bold text-rose-400">Stopped Treatment</span>
+            <span class="block text-sm font-bold text-amber-400">Stopped Treatment</span>
             <span class="block text-xs text-slate-500 dark:text-slate-400">Patient discontinued sessions due to personal or medical reasons.</span>
           </div>
         </label>
@@ -1568,15 +1619,15 @@
       <div class="flex justify-end gap-2.5 pt-2">
         <button onclick="closeFinishPatientModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/15 text-xs font-semibold">Cancel</button>
         <button onclick="confirmFinishPatient()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#093E78] via-[#155BA8] to-[#A3E635] text-white text-xs font-extrabold shadow-lg border border-[#A3E635]/40">
-          Move to Finished Archive
+          <span class="drop-shadow">Move to Finished Archive</span>
         </button>
       </div>
     </div>
   </div>
 
   <!-- ==================== CUSTOM CONFIRMATION MODAL ==================== -->
-  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0B0B0C]/80 backdrop-blur-md p-4">
-    <div class="w-full max-w-sm rounded-3xl bg-white/95 dark:bg-[#0B0B0C]/92 backdrop-blur-2xl border border-slate-200 dark:border-[#093E78]/70 p-6 shadow-2xl space-y-4">
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-white dark:bg-[#0B0B0C]/95 border border-slate-200 dark:border-[#093E78]/70 p-6 shadow-2xl space-y-4">
       <h3 id="confirm-title" class="text-base font-extrabold text-slate-900 dark:text-white">Confirm Action</h3>
       <p id="confirm-message" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Are you sure?</p>
       <div class="flex justify-end gap-2.5 pt-2">
@@ -1586,7 +1637,7 @@
     </div>
   </div>
 
-  <!-- Hidden Print Slip Area (80mm Thermal & Standard Friendly) -->
+  <!-- Hidden Print Area (A4 Landscape Tabular Reports & OP Slips) -->
   <div id="print-slip-area" class="hidden"></div>
 
   <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
@@ -2200,7 +2251,7 @@
       document.getElementById('sc-date-iso').value = dateISO;
       document.getElementById('sc-date-display').textContent = formatDisplayDate(dateISO);
       document.getElementById('session-modal-patient-banner').innerHTML =
-        `<strong class="text-slate-900 dark:text-white">${escapeHTML(patient.name)}</strong> (${escapeHTML(patient.opNumber)}) • Token <strong class="text-[#A3E635]">${escapeHTML(visit.token || 'T-01')}</strong> • ${escapeHTML(patient.condition)}`;
+        `<strong class="text-slate-900 dark:text-white">${escapeHTML(patient.name)}</strong> (${escapeHTML(patient.opNumber)}) • Token <strong>${escapeHTML(visit.token || 'T-01')}</strong> • ${escapeHTML(patient.condition)}`;
 
       document.getElementById('sc-in-time').value = visit.time || getCurrentTime12H();
       document.getElementById('sc-out-time').value = visit.outTime || getCurrentTime12H();
@@ -2248,8 +2299,8 @@
             onclick="toggleScTreatment('${escapeHTML(tr)}')"
             class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
               active
-                ? 'bg-[#093E78] text-[#A3E635] border-[#A3E635]/60 shadow-sm'
-                : 'bg-slate-50 dark:bg-[#0B0B0C] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-[#093E78]/50 hover:border-[#A3E635]/50'
+                ? 'bg-[#A3E635] text-[#0B0B0C] border-[#A3E635] shadow-sm'
+                : 'bg-slate-50 dark:bg-[#0B0B0C]/75 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-[#093E78]/60 hover:border-[#A3E635]/50'
             }"
           >
             ${active ? '✓ ' : '+ '}${escapeHTML(tr)}
@@ -2490,11 +2541,11 @@
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabId);
         const navBtn = document.getElementById(`nav-${t}`);
         if (t === tabId) {
-          navBtn.classList.add('bg-[#093E78]/65', 'dark:bg-[#093E78]/75', 'text-white', 'font-bold', 'border', 'border-[#A3E635]/45', 'shadow-md');
-          navBtn.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-black/5', 'dark:hover:bg-white/5');
+          navBtn.classList.add('bg-[#093E78]/65', 'text-slate-900', 'dark:text-white', 'font-bold', 'border', 'border-[#A3E635]/40', 'shadow-sm');
+          navBtn.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-black/5', 'dark:hover:bg-[#093E78]/30');
         } else {
-          navBtn.classList.remove('bg-[#093E78]/65', 'dark:bg-[#093E78]/75', 'text-white', 'font-bold', 'border', 'border-[#A3E635]/45', 'shadow-md');
-          navBtn.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-black/5', 'dark:hover:bg-white/5');
+          navBtn.classList.remove('bg-[#093E78]/65', 'text-slate-900', 'dark:text-white', 'font-bold', 'border', 'border-[#A3E635]/40', 'shadow-sm');
+          navBtn.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-black/5', 'dark:hover:bg-[#093E78]/30');
         }
         const mNavBtn = document.getElementById(`mnav-${t}`);
         if (mNavBtn) {
@@ -2808,17 +2859,17 @@
               <div class="flex items-center justify-between md:justify-start gap-2">
                 <div class="flex items-center gap-2">
                   <div class="inline-flex flex-col rounded-md overflow-hidden border border-slate-300/60 dark:border-[#093E78]/70 shrink-0">
-                    <button onclick="moveTodayQueueRow('${p.id}', -1)" ${rowIdx === 0 ? 'disabled' : ''} class="px-1.5 py-0.5 bg-slate-200/70 dark:bg-white/10 hover:bg-[#A3E635] hover:text-[#0B0B0C] disabled:opacity-25 text-[9px] leading-none font-bold" title="Move Up">▲</button>
-                    <button onclick="moveTodayQueueRow('${p.id}', 1)" ${rowIdx === todayEntries.length - 1 ? 'disabled' : ''} class="px-1.5 py-0.5 bg-slate-200/70 dark:bg-white/10 hover:bg-[#A3E635] hover:text-[#0B0B0C] disabled:opacity-25 text-[9px] leading-none font-bold border-t border-slate-300/50 dark:border-white/10" title="Move Down">▼</button>
+                    <button onclick="moveTodayQueueRow('${p.id}', -1)" ${rowIdx === 0 ? 'disabled' : ''} class="px-1.5 py-0.5 bg-slate-200/70 dark:bg-[#093E78]/40 hover:bg-[#A3E635] hover:text-[#0B0B0C] disabled:opacity-25 text-[9px] leading-none font-bold" title="Move Up">▲</button>
+                    <button onclick="moveTodayQueueRow('${p.id}', 1)" ${rowIdx === todayEntries.length - 1 ? 'disabled' : ''} class="px-1.5 py-0.5 bg-slate-200/70 dark:bg-[#093E78]/40 hover:bg-[#A3E635] hover:text-[#0B0B0C] disabled:opacity-25 text-[9px] leading-none font-bold border-t border-slate-300/50 dark:border-[#093E78]/60" title="Move Down">▼</button>
                   </div>
                   <div class="min-w-0">
-                    <span class="inline-block px-2 py-0.5 rounded-md font-mono text-[11px] font-extrabold ${isCurrentlyCalled ? 'bg-[#A3E635] text-[#0B0B0C]' : 'bg-[#093E78] text-[#A3E635] border border-[#A3E635]/30'}">
+                    <span class="inline-block px-2 py-0.5 rounded-md font-mono text-[11px] font-extrabold ${isCurrentlyCalled ? 'bg-[#A3E635] text-[#0B0B0C]' : 'bg-[#093E78] text-sky-300 border border-sky-400/30'}">
                       ${escapeHTML(token)}
                     </span>
                     <span class="block font-mono text-[10px] font-bold text-slate-500 dark:text-slate-400 mt-0.5">${p.opNumber}</span>
                   </div>
                 </div>
-                <span class="md:hidden inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold ${isCurrentlyCalled ? 'bg-[#A3E635] text-[#0B0B0C]' : visit.status === 'Completed' ? 'bg-[#A3E635]/15 text-[#A3E635]' : 'bg-slate-200/60 dark:bg-white/10 text-slate-400'}">
+                <span class="md:hidden inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold ${isCurrentlyCalled ? 'bg-[#A3E635]/20 text-[#A3E635]' : visit.status === 'Completed' ? 'bg-[#A3E635]/15 text-[#A3E635]' : 'bg-[#093E78]/45 text-sky-300'}">
                   ${isCurrentlyCalled ? 'Calling' : visit.status === 'Completed' ? `✓ Out ${escapeHTML(visit.outTime || '')}` : escapeHTML(visit.status || 'Waiting')}
                 </span>
               </div>
@@ -2856,8 +2907,8 @@
                 <button onclick="openPatientDrawer('${p.id}')" class="h-8 md:h-6 px-1.5 rounded-md bg-slate-100 dark:bg-white/10 hover:bg-[#093E78] hover:text-[#A3E635] text-[11px] md:text-[10px] font-semibold inline-flex items-center justify-center transition-colors">
                   History
                 </button>
-                <button onclick="printIndividualPatientFullReport('${p.id}')" class="h-8 md:h-6 px-1.5 rounded-md bg-[#A3E635]/15 text-slate-900 dark:text-[#A3E635] hover:bg-[#A3E635] hover:text-[#0B0B0C] text-[11px] md:text-[10px] font-bold inline-flex items-center justify-center transition-colors">
-                  Print
+                <button onclick="printIndividualPatientFullReport('${p.id}')" class="h-8 md:h-6 px-1.5 rounded-md bg-[#A3E635]/15 text-slate-900 dark:text-[#A3E635] hover:bg-[#A3E635] hover:text-[#0B0B0C] text-[11px] md:text-[10px] font-bold inline-flex items-center justify-center transition-colors" title="Print Complete Individual Report (All Dates, Times & Treatments)">
+                  Print Indiv.
                 </button>
                 <button onclick="openEditPatientDirectly('${p.id}')" class="h-8 md:h-6 px-1.5 rounded-md bg-slate-200/70 dark:bg-white/10 hover:bg-[#093E78] hover:text-white text-[11px] md:text-[10px] font-semibold inline-flex items-center justify-center transition-colors">
                   Edit
@@ -2869,7 +2920,7 @@
             </td>
             <td class="py-2.5 px-3 whitespace-nowrap align-middle">
               <div class="flex md:block items-center justify-between gap-2 pt-1 md:pt-0 border-t md:border-t-0 border-slate-200/40 dark:border-white/5">
-                <span class="inline-block px-2 py-0.5 rounded bg-[#093E78]/45 text-sky-300 border border-sky-400/25 font-mono text-[11px] font-bold">${escapeHTML(room)}</span>
+                <span class="inline-block px-2 py-0.5 rounded bg-[#093E78]/55 text-sky-300 border border-sky-400/25 font-mono text-[11px] font-bold">${escapeHTML(room)}</span>
                 <span class="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 md:mt-0.5">${escapeHTML(doctorName)}</span>
               </div>
             </td>
@@ -2879,7 +2930,7 @@
                   <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#A3E635]/15 text-[#A3E635] font-mono">
                     Day ${p.visits.length}
                   </span>
-                  ${visit.visitType === 'Re-OP' ? `<span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-[#093E78] text-sky-300 border border-sky-400/30">Re-OP</span>` : ''}
+                  ${visit.visitType === 'Re-OP' ? `<span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-[#093E78] text-sky-300">Re-OP</span>` : ''}
                 </div>
                 ${(() => {
                   const gapDays = getPreviousGapBeforeVisit(p, today);
@@ -2891,7 +2942,7 @@
               </div>
             </td>
             <td class="hidden md:table-cell py-2.5 px-3 whitespace-nowrap text-right align-middle">
-              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold ${isCurrentlyCalled ? 'bg-[#A3E635] text-[#0B0B0C]' : visit.status === 'Completed' ? 'bg-[#A3E635]/15 text-[#A3E635]' : 'bg-slate-200/60 dark:bg-white/10 text-slate-400'}">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold ${isCurrentlyCalled ? 'bg-[#A3E635]/20 text-[#A3E635]' : visit.status === 'Completed' ? 'bg-[#A3E635]/15 text-[#A3E635]' : 'bg-[#093E78]/45 text-sky-300'}">
                 ${isCurrentlyCalled ? 'Calling' : visit.status === 'Completed' ? `✓ Out ${escapeHTML(visit.outTime || '')}` : escapeHTML(visit.status || 'Waiting')}
               </span>
             </td>
@@ -2975,20 +3026,20 @@
               : v.improvementStatus === 'Moderate Improvement'
               ? 'bg-[#093E78] text-sky-300'
               : v.improvementStatus === 'Mild Improvement'
-              ? 'bg-sky-500/15 text-sky-400'
+              ? 'bg-amber-500/15 text-amber-400'
               : 'bg-slate-500/15 text-slate-400';
 
           return `
             <div class="p-3.5 rounded-2xl glass-subpanel space-y-2.5">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-center gap-2.5">
-                  <span class="w-8 h-8 rounded-lg bg-[#093E78] text-[#A3E635] border border-[#A3E635]/30 font-mono text-xs font-extrabold flex items-center justify-center shrink-0">
+                  <span class="w-8 h-8 rounded-lg bg-[#093E78] text-[#A3E635] font-mono text-xs font-extrabold flex items-center justify-center shrink-0">
                     #${dayNum}
                   </span>
                   <div>
                     <div class="flex flex-wrap items-center gap-1.5">
                       <span class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">${formatDateWithDay(v.date)}</span>
-                      <span class="px-2 py-0.5 rounded bg-white dark:bg-white/10 font-mono text-[10px] font-bold text-slate-600 dark:text-slate-300">
+                      <span class="px-2 py-0.5 rounded bg-white dark:bg-[#0B0B0C] font-mono text-[10px] font-bold text-slate-600 dark:text-sky-300">
                         In: ${escapeHTML(v.time || '-')} ${v.outTime ? `→ Out: ${escapeHTML(v.outTime)}` : '(In Session)'}
                       </span>
                     </div>
@@ -2998,7 +3049,7 @@
                   </div>
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
-                  <button onclick="openSessionClinicalModal('${patient.id}', '${v.date}')" class="px-2.5 py-1 rounded-lg bg-[#093E78] text-[#A3E635] hover:bg-[#A3E635] hover:text-[#0B0B0C] text-[11px] font-bold transition-colors">
+                  <button onclick="openSessionClinicalModal('${patient.id}', '${v.date}')" class="px-2.5 py-1 rounded-lg bg-[#A3E635]/15 text-[#A3E635] hover:bg-[#A3E635] hover:text-[#0B0B0C] text-[11px] font-bold transition-colors">
                     Edit Note
                   </button>
                   <button onclick="removePatientVisit('${patient.id}', '${v.date}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors" title="Remove this date">
@@ -3146,20 +3197,21 @@
                 <span class="px-2 py-0.5 rounded-md font-mono text-xs font-extrabold bg-[#093E78] text-[#A3E635] border border-[#A3E635]/30">${p.opNumber}</span>
                 <strong class="text-sm text-slate-900 dark:text-white">${escapeHTML(p.name)}</strong>
                 <span class="text-xs text-slate-400 font-mono">(${p.age}y / ${p.gender[0]} • ${escapeHTML(p.phone)})</span>
-                ${finished ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-400">Finished (${escapeHTML(p.finishReason || 'Archived')})</span>` : ''}
+                ${finished ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-400">Finished (${escapeHTML(p.finishReason || 'Archived')})</span>` : ''}
               </div>
               <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 ${escapeHTML(p.condition)} • Visited <strong>${p.visits.length} days</strong> • Absent: <strong>${daysAbsent}d</strong>
               </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center gap-2 shrink-0 flex-wrap">
               <button onclick="openPatientDrawer('${p.id}')" class="px-3 py-2 rounded-xl bg-slate-200/70 dark:bg-white/10 text-xs font-semibold">Ledger</button>
+              <button onclick="printIndividualPatientFullReport('${p.id}')" class="px-3 py-2 rounded-xl bg-[#A3E635]/15 text-[#A3E635] border border-[#A3E635]/35 hover:bg-[#A3E635] hover:text-[#0B0B0C] text-xs font-bold transition-colors">Print Report</button>
               ${
                 finished
                   ? `<button onclick="restoreFinishedPatient('${p.id}', true); clearQuickSearch();" class="px-4 py-2 rounded-xl bg-[#A3E635] text-[#0B0B0C] text-xs font-extrabold shadow">Restore &amp; Check-In</button>`
                   : visitedToday
                   ? `<span class="px-3.5 py-2 rounded-xl bg-[#A3E635]/15 text-[#A3E635] text-xs font-bold">✓ Checked In Today</span>`
-                  : `<button onclick="logPatientVisit('${p.id}'); clearQuickSearch();" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#093E78] to-[#155BA8] text-[#A3E635] border border-[#A3E635]/40 text-xs font-extrabold shadow">Check In &amp; Issue Token</button>`
+                  : `<button onclick="logPatientVisit('${p.id}'); clearQuickSearch();" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#093E78] to-[#155BA8] border border-sky-400/40 text-white text-xs font-bold shadow">Check In &amp; Issue Token</button>`
               }
             </div>
           </div>
@@ -3199,18 +3251,23 @@
             Already Registered OP Members Found (Click to Record Re-OP):
           </div>
           ${matches.map(p => `
-            <div class="p-2.5 rounded-xl bg-white dark:bg-[#0B0B0C]/85 border border-slate-200 dark:border-[#093E78]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="p-2.5 rounded-xl bg-white dark:bg-[#0B0B0C] border border-slate-200 dark:border-[#093E78]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-mono text-xs font-extrabold text-sky-400">${p.opNumber}</span>
+                  <span class="font-mono text-xs font-extrabold text-[#A3E635]">${p.opNumber}</span>
                   <strong class="text-xs sm:text-sm text-slate-900 dark:text-white">${escapeHTML(p.name)}</strong>
                   <span class="text-[11px] text-slate-400 font-mono">${p.age}y / ${p.gender[0]} • ${escapeHTML(p.phone)}</span>
                 </div>
                 <span class="block text-[11px] text-slate-500 dark:text-slate-400">${escapeHTML(p.condition)} • Total Visits: ${p.visits.length} days</span>
               </div>
-              <button type="button" onclick="recordExistingPatientReOp('${p.id}')" class="px-3.5 py-2 rounded-xl bg-[#A3E635] text-[#0B0B0C] text-xs font-extrabold shrink-0 shadow hover:bg-[#BEF264]">
-                Record Re-OP &amp; Issue Token
-              </button>
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="printIndividualPatientFullReport('${p.id}')" class="px-3 py-2 rounded-xl bg-[#093E78] text-sky-300 border border-sky-400/35 hover:bg-[#155BA8] text-xs font-bold">
+                  Print Indiv. Report
+                </button>
+                <button type="button" onclick="recordExistingPatientReOp('${p.id}')" class="px-3.5 py-2 rounded-xl bg-[#A3E635] text-[#0B0B0C] text-xs font-extrabold shadow hover:bg-[#BEF264]">
+                  Record Re-OP &amp; Issue Token
+                </button>
+              </div>
             </div>
           `).join('')}
         </div>
@@ -3417,8 +3474,8 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Token Number</span>
-              <div class="text-5xl sm:text-6xl font-extrabold font-mono text-[#A3E635] tracking-tight mt-1 drop-shadow">${escapeHTML(call.token)}</div>
-              <span class="inline-block mt-2 px-2.5 py-0.5 rounded-md bg-[#093E78] border border-sky-400/35 font-mono text-xs text-sky-200">${escapeHTML(call.opNumber)}</span>
+              <div class="text-5xl sm:text-6xl font-extrabold font-mono text-[#A3E635] tracking-tight mt-1">${escapeHTML(call.token)}</div>
+              <span class="inline-block mt-2 px-2.5 py-0.5 rounded-md bg-[#093E78] font-mono text-xs text-sky-200 border border-sky-400/30">${escapeHTML(call.opNumber)}</span>
             </div>
             <div class="sm:text-right">
               <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Proceed To</span>
@@ -3448,10 +3505,10 @@
         roomsGrid.innerHTML = doctors.map(d => {
           const activeInThisRoom = call && call.room === d.room ? call : null;
           return `
-            <div class="p-3.5 rounded-2xl glass-subpanel ${activeInThisRoom ? 'border-[#A3E635]/60' : ''} flex items-center justify-between gap-3">
+            <div class="p-3.5 rounded-2xl glass-subpanel ${activeInThisRoom ? 'border-[#A3E635]/65' : ''} flex items-center justify-between gap-3">
               <div>
                 <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 rounded-md bg-[#093E78] text-sky-300 border border-sky-400/30 font-mono text-xs font-extrabold">${escapeHTML(d.room)}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-[#093E78] text-sky-300 font-mono text-xs font-extrabold">${escapeHTML(d.room)}</span>
                   <strong class="text-xs sm:text-sm text-slate-900 dark:text-white">${escapeHTML(d.name)}</strong>
                 </div>
                 <span class="block text-[11px] text-slate-400 mt-0.5">${escapeHTML(d.role)}</span>
@@ -3487,10 +3544,10 @@
           queueCards.innerHTML = `<div class="col-span-full text-xs text-slate-400 py-6 text-center">No tokens issued today yet.</div>`;
         } else {
           queueCards.innerHTML = todayQueue.map(({ patient: p, visit: v }) => `
-            <div onclick="callPatientToLobby('${p.id}', '${today}')" class="cursor-pointer p-3.5 rounded-2xl glass-subpanel hover:border-[#A3E635]/60 transition-all flex flex-col justify-between gap-2">
+            <div onclick="callPatientToLobby('${p.id}', '${today}')" class="cursor-pointer p-3.5 rounded-2xl glass-subpanel hover:border-[#A3E635]/65 transition-all flex flex-col justify-between gap-2">
               <div class="flex items-center justify-between">
-                <span class="px-2.5 py-0.5 rounded-lg font-mono text-xs font-extrabold bg-[#093E78] text-[#A3E635] border border-[#A3E635]/30">${escapeHTML(v.token || 'T-01')}</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${v.status === 'Completed' ? 'bg-[#A3E635]/15 text-[#A3E635]' : v.status === 'In Room' ? 'bg-[#A3E635] text-[#0B0B0C]' : 'bg-sky-500/15 text-sky-400'}">${escapeHTML(v.status || 'Waiting')}</span>
+                <span class="px-2.5 py-0.5 rounded-lg font-mono text-xs font-extrabold bg-[#093E78] text-sky-300 border border-sky-400/30">${escapeHTML(v.token || 'T-01')}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${v.status === 'Completed' ? 'bg-[#A3E635]/15 text-[#A3E635]' : v.status === 'In Room' ? 'bg-[#A3E635] text-[#0B0B0C]' : 'bg-[#093E78]/60 text-sky-300'}">${escapeHTML(v.status || 'Waiting')}</span>
               </div>
               <div>
                 <div class="font-bold text-sm text-slate-900 dark:text-white truncate">${escapeHTML(p.name)}</div>
@@ -3513,12 +3570,26 @@
       const historyDate = document.getElementById('directory-history-date')?.value;
       const searchQ = document.getElementById('directory-search')?.value.trim();
       if (historyDate) {
-        openPrintReportWithPreset('date', historyDate);
+        printTotalDetailedReport({ mode: 'date', value: historyDate, nameQuery: searchQ, statusFilter: 'ACTIVE' });
       } else if (searchQ) {
-        openPrintReportWithPreset('name', searchQ);
+        printTotalDetailedReport({ mode: 'all', nameQuery: searchQ, statusFilter: 'ACTIVE' });
       } else {
-        openPrintReportWithPreset('month', getTodayISO().slice(0, 7));
+        printTotalDetailedReport({ mode: 'all', statusFilter: 'ACTIVE' });
       }
+    }
+
+    function printActiveLobbyPatientReport() {
+      const call = appState.lobbyCall;
+      if (!call) {
+        showToast('No active patient currently called in Lobby.', 'warning');
+        return;
+      }
+      const p = appState.patients.find(item => item.opNumber === call.opNumber);
+      if (!p) {
+        showToast('Active patient record not found.', 'warning');
+        return;
+      }
+      printIndividualPatientFullReport(p.id);
     }
 
     function renderDirectory() {
@@ -3561,7 +3632,7 @@
           ? 'bg-[#A3E635]/15 text-[#A3E635]'
           : daysNotCame >= 14
           ? 'bg-rose-500/20 text-rose-400'
-          : 'bg-[#093E78]/55 text-sky-300 border border-sky-400/25';
+          : 'bg-sky-500/15 text-sky-400';
 
         let clinicalPreviewHTML = '';
         if (latestNoteVisit) {
@@ -3582,7 +3653,7 @@
             <div class="mt-2 p-2.5 rounded-xl glass-subpanel space-y-1 text-[11px]">
               <div class="flex flex-wrap items-center justify-between gap-1.5">
                 <span class="font-mono font-bold text-sky-400">${formatDisplayDate(latestNoteVisit.date)} • ${timeRange}</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#A3E635]/15 text-[#A3E635]">${escapeHTML(impLabel)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#A3E635]/20 text-[#A3E635]">${escapeHTML(impLabel)}</span>
               </div>
               <div class="text-slate-700 dark:text-slate-200">
                 <span class="text-slate-400 font-semibold">Treatment:</span> ${escapeHTML(treatSummary)}
@@ -3603,8 +3674,8 @@
               <div class="flex items-center justify-between md:justify-start gap-2.5">
                 <div class="flex items-center gap-2.5">
                   <div class="inline-flex flex-col rounded-lg overflow-hidden border border-slate-300/60 dark:border-[#093E78]/70 shrink-0">
-                    <button onclick="movePatientDirectoryOrder('${p.id}', -1)" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1 md:px-1.5 md:py-0.5 bg-slate-200/70 dark:bg-white/10 hover:bg-[#A3E635] hover:text-[#0B0B0C] disabled:opacity-25 text-[10px] md:text-[9px] leading-tight font-bold" title="Move Up">▲</button>
-                    <button onclick="movePatientDirectoryOrder('${p.id}', 1)" ${idx === list.length - 1 ? 'disabled' : ''} class="px-2 py-1 md:px-1.5 md:py-0.5 bg-slate-200/70 dark:bg-white/10 hover:bg-[#A3E635] hover:text-[#0B0B0C] disabled:opacity-25 text-[10px] md:text-[9px] leading-tight font-bold border-t border-slate-300/50 dark:border-white/10" title="Move Down">▼</button>
+                    <button onclick="movePatientDirectoryOrder('${p.id}', -1)" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1 md:px-1.5 md:py-0.5 bg-slate-200/70 dark:bg-[#093E78]/40 hover:bg-[#A3E635] hover:text-[#0B0B0C] disabled:opacity-25 text-[10px] md:text-[9px] leading-tight font-bold" title="Move Up">▲</button>
+                    <button onclick="movePatientDirectoryOrder('${p.id}', 1)" ${idx === list.length - 1 ? 'disabled' : ''} class="px-2 py-1 md:px-1.5 md:py-0.5 bg-slate-200/70 dark:bg-[#093E78]/40 hover:bg-[#A3E635] hover:text-[#0B0B0C] disabled:opacity-25 text-[10px] md:text-[9px] leading-tight font-bold border-t border-slate-300/50 dark:border-[#093E78]/60" title="Move Down">▼</button>
                   </div>
                   <span class="font-mono text-xs font-extrabold text-[#A3E635]">${p.opNumber}</span>
                 </div>
@@ -3621,7 +3692,7 @@
                 <div class="text-xs text-slate-400 font-mono">${p.age}y / ${p.gender[0]} • ${escapeHTML(p.phone)}</div>
                 ${
                   historyDate
-                    ? `<span class="inline-block w-fit mt-1 px-2 py-0.5 rounded text-[10px] font-bold ${visitedOnFilterDate ? 'bg-[#A3E635]/15 text-[#A3E635]' : 'bg-rose-500/15 text-rose-400'}">
+                    ? `<span class="inline-block w-fit mt-1 px-2 py-0.5 rounded text-[10px] font-bold ${visitedOnFilterDate ? 'bg-[#A3E635]/20 text-[#A3E635]' : 'bg-rose-500/15 text-rose-400'}">
                         ${formatDisplayDate(historyDate)}: ${visitedOnFilterDate ? 'Present' : 'Absent'}
                       </span>`
                     : ''
@@ -3643,14 +3714,14 @@
                         + Log Today
                       </button>`
                 }
-                <button onclick="openFinishPatientModal('${p.id}')" class="h-9 md:h-7 px-2 rounded-lg bg-[#093E78]/45 text-sky-300 border border-sky-400/30 hover:bg-[#A3E635] hover:text-[#0B0B0C] text-xs md:text-[11px] font-bold inline-flex items-center justify-center transition-colors">
+                <button onclick="openFinishPatientModal('${p.id}')" class="h-9 md:h-7 px-2 rounded-lg bg-sky-500/15 text-sky-400 border border-sky-400/30 hover:bg-sky-500 hover:text-white text-xs md:text-[11px] font-bold inline-flex items-center justify-center transition-colors">
                   Finish
                 </button>
                 <button onclick="openPatientDrawer('${p.id}')" class="h-9 md:h-7 px-2 rounded-lg bg-slate-100 dark:bg-white/10 hover:bg-[#093E78] hover:text-[#A3E635] text-xs md:text-[11px] font-semibold inline-flex items-center justify-center transition-colors">
                   Ledger
                 </button>
-                <button onclick="printIndividualPatientFullReport('${p.id}')" class="h-9 md:h-7 px-2 rounded-lg bg-[#A3E635]/15 text-slate-900 dark:text-[#A3E635] hover:bg-[#A3E635] hover:text-[#0B0B0C] text-xs md:text-[11px] font-bold inline-flex items-center justify-center transition-colors">
-                  Print
+                <button onclick="printIndividualPatientFullReport('${p.id}')" class="h-9 md:h-7 px-2 rounded-lg bg-[#A3E635]/15 text-slate-900 dark:text-[#A3E635] hover:bg-[#A3E635] hover:text-[#0B0B0C] text-xs md:text-[11px] font-bold inline-flex items-center justify-center transition-colors" title="Print Complete Individual Report (All Dates, Times & Treatments)">
+                  Print Indiv.
                 </button>
                 <button onclick="openEditPatientDirectly('${p.id}')" class="h-9 md:h-7 px-2 rounded-lg bg-slate-200/70 dark:bg-white/10 hover:bg-[#093E78] hover:text-white text-xs md:text-[11px] font-semibold inline-flex items-center justify-center transition-colors">
                   Edit
@@ -3662,7 +3733,7 @@
               <div class="text-[11px] text-slate-400">${escapeHTML(p.room || 'Room 01')} • ${escapeHTML(p.doctorName || 'Physio')}</div>
             </td>
             <td class="py-3.5 px-4 whitespace-nowrap align-top">
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#093E78] text-[#A3E635] border border-[#A3E635]/30 font-mono">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#093E78] text-sky-300 border border-sky-400/25 font-mono">
                 ${p.visits.length} ${p.visits.length === 1 ? 'Day' : 'Days'}
               </span>
             </td>
@@ -3704,10 +3775,10 @@
       tbody.innerHTML = list.map(p => {
         const daysNotCame = getDaysNotCame(p);
         const reasonBadge = p.finishReason === 'Recovered'
-          ? 'bg-[#A3E635]/15 text-[#A3E635]'
+          ? 'bg-[#A3E635]/20 text-[#A3E635]'
           : p.finishReason === 'Not Came > 2 Weeks'
-          ? 'bg-[#093E78] text-sky-300 border border-sky-400/30'
-          : 'bg-rose-500/15 text-rose-400';
+          ? 'bg-sky-500/20 text-sky-400'
+          : 'bg-amber-500/20 text-amber-400';
 
         return `
           <tr class="align-middle hover:bg-slate-50/80 dark:hover:bg-[#093E78]/20">
@@ -3728,6 +3799,9 @@
             <td class="py-3.5 px-4 text-xs font-mono text-slate-400 whitespace-nowrap">${formatDisplayDate(p.finishedDate)}</td>
             <td class="py-3.5 px-4 text-right whitespace-nowrap">
               <div class="inline-flex flex-wrap gap-1.5 justify-end">
+                <button onclick="printIndividualPatientFullReport('${p.id}')" class="px-3 py-1.5 rounded-lg bg-[#A3E635]/15 text-[#A3E635] border border-[#A3E635]/35 hover:bg-[#A3E635] hover:text-[#0B0B0C] text-xs font-bold transition-colors">
+                  Print Indiv.
+                </button>
                 <button onclick="restoreFinishedPatient('${p.id}', false)" class="px-3 py-1.5 rounded-lg bg-[#093E78] text-sky-300 border border-sky-400/30 hover:bg-[#155BA8] text-xs font-bold transition-colors">
                   Restore OP
                 </button>
@@ -3753,7 +3827,7 @@
           <div>
             <div class="flex items-center justify-between gap-2">
               <span class="px-2.5 py-0.5 rounded-md bg-[#093E78] text-sky-300 border border-sky-400/30 font-mono text-xs font-extrabold">${escapeHTML(s.room)}</span>
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${s.onDuty ? 'bg-[#A3E635]/15 text-[#A3E635]' : 'bg-slate-500/15 text-slate-400'}">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${s.onDuty ? 'bg-[#A3E635]/20 text-[#A3E635]' : 'bg-slate-500/15 text-slate-400'}">
                 ${s.onDuty ? '● On Duty' : '○ Off Duty'}
               </span>
             </div>
@@ -3762,7 +3836,7 @@
             <p class="text-[11px] text-slate-400 mt-1">${escapeHTML(s.qual || 'Duty Shift')}</p>
           </div>
           <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-200/60 dark:border-white/10">
-            <button onclick="toggleStaffDuty('${s.id}')" class="px-3 py-1.5 rounded-lg bg-slate-200/70 dark:bg-white/10 hover:bg-[#093E78] hover:text-[#A3E635] text-xs font-semibold transition-colors">
+            <button onclick="toggleStaffDuty('${s.id}')" class="px-3 py-1.5 rounded-lg bg-[#093E78]/45 hover:bg-[#093E78] text-sky-200 text-xs font-semibold transition-colors">
               Toggle Duty
             </button>
             <button onclick="removeStaffMember('${s.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 hover:bg-rose-500 hover:text-white text-xs font-bold transition-colors">
@@ -3873,7 +3947,7 @@
           iconEl.className = 'w-7 h-7 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 font-bold';
         } else {
           iconEl.textContent = '✓';
-          iconEl.className = 'w-7 h-7 rounded-xl bg-[#093E78] text-[#A3E635] border border-[#A3E635]/40 flex items-center justify-center shrink-0 font-bold';
+          iconEl.className = 'w-7 h-7 rounded-xl bg-[#093E78] text-[#A3E635] flex items-center justify-center shrink-0 font-bold';
         }
       }
 
@@ -4023,8 +4097,8 @@
               isSelected
                 ? 'border-[#A3E635] bg-[#093E78]/55 ring-2 ring-[#A3E635]/35'
                 : holidayReason
-                ? 'border-sky-400/40 bg-[#093E78]/25'
-                : 'border-slate-200/70 dark:border-white/10 glass-subpanel hover:border-[#A3E635]/50'
+                ? 'border-sky-400/40 bg-[#093E78]/30'
+                : 'border-slate-200/70 dark:border-white/10 bg-slate-50/60 dark:bg-[#0B0B0C]/65 hover:border-[#A3E635]/50'
             }"
           >
             <div class="flex items-center justify-between w-full">
@@ -4067,16 +4141,21 @@
           `;
         } else {
           listEl.innerHTML = dateVisits.map(({ patient: p, visit: v }) => `
-            <div onclick="openPatientDrawer('${p.id}')" class="cursor-pointer p-3 rounded-xl glass-subpanel hover:border-[#A3E635]/60 flex items-center justify-between gap-2 transition-all">
-              <div>
+            <div class="p-3 rounded-xl glass-subpanel hover:border-[#A3E635]/60 flex items-center justify-between gap-2 transition-all">
+              <div onclick="openPatientDrawer('${p.id}')" class="cursor-pointer flex-1 min-w-0">
                 <div class="flex items-center gap-2">
                   <span class="font-mono text-[11px] font-bold text-[#A3E635]">${escapeHTML(v.token || p.opNumber)}</span>
-                  <strong class="text-xs sm:text-sm text-slate-900 dark:text-white">${escapeHTML(p.name)}</strong>
+                  <strong class="text-xs sm:text-sm text-slate-900 dark:text-white truncate">${escapeHTML(p.name)}</strong>
                 </div>
-                <span class="block text-[11px] text-slate-400">${escapeHTML(p.condition)} • ${escapeHTML(v.doctorName || p.doctorName || '')}</span>
+                <span class="block text-[11px] text-slate-400 truncate">${escapeHTML(p.condition)} • ${escapeHTML(v.doctorName || p.doctorName || '')}</span>
                 ${v.outTime ? `<span class="block text-[10px] text-[#A3E635] font-mono mt-0.5">Out: ${escapeHTML(v.outTime)} • ${escapeHTML(v.improvementStatus || '')}</span>` : ''}
               </div>
-              <span class="text-[11px] font-mono text-slate-400">${v.time}</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-[11px] font-mono text-slate-400">${v.time}</span>
+                <button onclick="printIndividualPatientFullReport('${p.id}')" class="px-2.5 py-1 rounded-lg bg-[#A3E635]/15 text-[#A3E635] border border-[#A3E635]/35 hover:bg-[#A3E635] hover:text-[#0B0B0C] text-[10px] font-bold transition-colors">
+                  Print
+                </button>
+              </div>
             </div>
           `).join('');
         }
@@ -4181,6 +4260,16 @@
       const mode = document.getElementById('report-filter-type')?.value || 'month';
       const today = getTodayISO();
 
+      if (mode === 'all') {
+        let earliest = today;
+        appState.patients.forEach(p => {
+          if (p.registeredDate && p.registeredDate < earliest) earliest = p.registeredDate;
+          p.visits.forEach(v => {
+            if (v.date && v.date < earliest) earliest = v.date;
+          });
+        });
+        return { startISO: earliest, endISO: today, label: `All Entries (${formatDisplayDate(earliest)} to ${formatDisplayDate(today)})` };
+      }
       if (mode === 'date') {
         const d = document.getElementById('report-date-val')?.value || today;
         return { startISO: d, endISO: d, label: `Date: ${formatDateWithDay(d)}` };
@@ -4275,12 +4364,12 @@
           <div class="text-xl font-extrabold font-mono text-[#A3E635] mt-0.5">${totalPresent}</div>
         </div>
         <div class="p-3.5 rounded-2xl bg-[#093E78]/45 border border-sky-400/30">
-          <span class="text-[10px] font-bold uppercase text-sky-300">Total Absent Days</span>
+          <span class="text-[10px] font-bold uppercase text-sky-400">Total Absent Days</span>
           <div class="text-xl font-extrabold font-mono text-sky-300 mt-0.5">${totalAbsent}</div>
         </div>
-        <div class="p-3.5 rounded-2xl bg-[#093E78]/30 border border-[#A3E635]/25">
-          <span class="text-[10px] font-bold uppercase text-[#A3E635]">Declared Holidays</span>
-          <div class="text-xl font-extrabold font-mono text-[#A3E635] mt-0.5">${totalHolidays}</div>
+        <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25">
+          <span class="text-[10px] font-bold uppercase text-amber-400">Declared Holidays</span>
+          <div class="text-xl font-extrabold font-mono text-amber-400 mt-0.5">${totalHolidays}</div>
         </div>
       `;
 
@@ -4305,7 +4394,7 @@
             </div>
           </td>
           <td class="py-3.5 px-4">
-            <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#093E78] text-sky-300 border border-sky-400/30 mb-1">
+            <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#093E78] text-sky-300 mb-1">
               ${absentEntries.length} Absent
             </span>
             <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
@@ -4317,7 +4406,7 @@
           </td>
           <td class="py-3.5 px-4 text-right">
             <button onclick="printIndividualPatientFullReport('${p.id}')" class="px-3 py-1.5 rounded-lg bg-[#A3E635] text-[#0B0B0C] font-extrabold text-xs hover:bg-[#BEF264]">
-              Print Sheet
+              Print Indiv. Report
             </button>
           </td>
         </tr>
@@ -4399,49 +4488,306 @@
       if (!printArea) return;
       printArea.innerHTML = htmlContent;
       printArea.classList.remove('hidden');
-      setTimeout(() => {
-        window.print();
+
+      const cleanupPrint = () => {
         printArea.classList.add('hidden');
-      }, 100);
+        printArea.innerHTML = '';
+        window.removeEventListener('afterprint', cleanupPrint);
+      };
+      window.addEventListener('afterprint', cleanupPrint);
+
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          window.print();
+          setTimeout(cleanupPrint, 500);
+        }, 120);
+      });
+    }
+
+    function printTotalDetailedReportFromTab() {
+      const mode = document.getElementById('report-filter-type')?.value || 'month';
+      const nameQuery = document.getElementById('report-name-val')?.value.trim() || '';
+      const statusFilter = document.getElementById('report-status-filter')?.value || 'ALL';
+      let value = '';
+      if (mode === 'date') value = document.getElementById('report-date-val')?.value || getTodayISO();
+      else if (mode === 'month') value = document.getElementById('report-month-val')?.value || getTodayISO().slice(0, 7);
+      else if (mode === 'year') value = document.getElementById('report-year-val')?.value || String(new Date().getFullYear());
+      printTotalDetailedReport({ mode, value, nameQuery, statusFilter });
+    }
+
+    function printTotalDetailedReport(opts = {}) {
+      const mode = opts.mode || 'all';
+      const today = getTodayISO();
+      const nameQuery = (opts.nameQuery || '').trim().toLowerCase();
+      const statusFilter = opts.statusFilter || 'ALL';
+      const holidayMap = getHolidayMap();
+      const s = appState.settings || {};
+
+      let startISO = '1970-01-01';
+      let endISO = '2999-12-31';
+      let scopeLabel = 'Master Total Report (All Dates & All Entries)';
+
+      if (mode === 'date') {
+        const d = opts.value || today;
+        startISO = d;
+        endISO = d;
+        scopeLabel = `Daily Total Report — ${formatDateWithDay(d)}`;
+      } else if (mode === 'month') {
+        const ym = opts.value || today.slice(0, 7);
+        const [y, m] = ym.split('-').map(Number);
+        const lastDay = new Date(y, m, 0).getDate();
+        startISO = `${ym}-01`;
+        endISO = `${ym}-${String(lastDay).padStart(2, '0')}`;
+        scopeLabel = `Monthly Total Report — ${new Date(y, m - 1, 1).toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}`;
+      } else if (mode === 'year') {
+        const yr = opts.value || String(new Date().getFullYear());
+        startISO = `${yr}-01-01`;
+        endISO = `${yr}-12-31`;
+        scopeLabel = `Annual Total Report — Year ${yr}`;
+      } else if (mode === 'name') {
+        scopeLabel = `Filtered Total Report — "${opts.nameQuery || 'All Patients'}"`;
+      }
+
+      let patients = [...appState.patients];
+      if (statusFilter === 'ACTIVE') patients = patients.filter(p => !isPatientFinished(p));
+      if (statusFilter === 'FINISHED') patients = patients.filter(p => isPatientFinished(p));
+      if (nameQuery) {
+        patients = patients.filter(p =>
+          p.name.toLowerCase().includes(nameQuery) ||
+          p.opNumber.toLowerCase().includes(nameQuery) ||
+          p.phone.replace(/\s+/g, '').includes(nameQuery.replace(/\s+/g, ''))
+        );
+      }
+
+      const allEntries = [];
+      patients.forEach(p => {
+        (p.visits || []).forEach(v => {
+          if (v.date >= startISO && v.date <= endISO) {
+            allEntries.push({ patient: p, visit: v });
+          }
+        });
+      });
+
+      allEntries.sort((a, b) => {
+        const dateCmp = b.visit.date.localeCompare(a.visit.date);
+        if (dateCmp !== 0) return dateCmp;
+        return (a.visit.token || '').localeCompare(b.visit.token || '');
+      });
+
+      const effectiveSummaryStart = mode === 'all'
+        ? (allEntries.length ? allEntries[allEntries.length - 1].visit.date : today)
+        : startISO;
+      const effectiveSummaryEnd = endISO > today ? today : endISO;
+      const rangeDates = effectiveSummaryStart <= effectiveSummaryEnd
+        ? enumerateDatesInRange(effectiveSummaryStart, effectiveSummaryEnd)
+        : [today];
+
+      const patientSummaries = patients.map(p => {
+        const pStart = p.registeredDate && p.registeredDate > effectiveSummaryStart ? p.registeredDate : effectiveSummaryStart;
+        const activeDates = rangeDates.filter(d => d >= pStart);
+        let presentCount = 0;
+        let absentCount = 0;
+        let holidayCount = 0;
+        activeDates.forEach(d => {
+          if (p.visits.some(v => v.date === d)) presentCount++;
+          else if (holidayMap[d]) holidayCount++;
+          else absentCount++;
+        });
+        return { patient: p, presentCount, absentCount, holidayCount };
+      });
+
+      const totalCompleted = allEntries.filter(e => e.visit.status === 'Completed').length;
+      const totalStimGiven = allEntries.filter(e => e.visit.stimulationGiven).length;
+      const totalMedsGiven = allEntries.filter(e => e.visit.medicationGiven).length;
+
+      const html = `
+        <div style="font-family: Arial, Helvetica, sans-serif; color: #0f172a; width: 100%;">
+          <div style="text-align: center; border-bottom: 2px solid #093E78; padding-bottom: 8px; margin-bottom: 10px;">
+            <h1 style="margin: 0; font-size: 18pt; color: #093E78; letter-spacing: 0.4px;">${escapeHTML(s.hospitalName || 'Trust Hospital')}</h1>
+            <p style="margin: 2px 0; font-size: 9.5pt; font-weight: 600;">${escapeHTML(s.hospitalSub || '')}</p>
+            <p style="margin: 1px 0; font-size: 8.5pt; color: #334155;">${escapeHTML(s.hospitalAddress || '')}</p>
+            <div style="margin-top: 6px; padding: 4px 10px; background: #093E78; color: #ffffff; font-size: 10pt; font-weight: 700; text-transform: uppercase;">
+              TOTAL PHYSIOTHERAPY OP CLINICAL &amp; ATTENDANCE REGISTER — ${escapeHTML(scopeLabel)}
+            </div>
+          </div>
+
+          <table style="width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 10px; font-size: 9pt;">
+            <tr>
+              <td style="width: 20%;"><strong>Report Scope:</strong><br/>${escapeHTML(scopeLabel)}</td>
+              <td style="width: 20%;"><strong>Total OP Entries:</strong><br/>${allEntries.length} Sessions (${totalCompleted} Completed)</td>
+              <td style="width: 20%;"><strong>Patients Covered:</strong><br/>${patients.length} OP Cards</td>
+              <td style="width: 20%;"><strong>Stimulation / Meds:</strong><br/>Stim: ${totalStimGiven} | Meds: ${totalMedsGiven}</td>
+              <td style="width: 20%;"><strong>Generated On:</strong><br/>${formatDateWithDay(today)} • ${getCurrentTime12H()}</td>
+            </tr>
+          </table>
+
+          <h3 style="margin: 6px 0 4px; font-size: 10.5pt; color: #093E78; text-transform: uppercase;">
+            1. Complete Chronological Treatment, Time &amp; Session Entries (${allEntries.length} Total Entries)
+          </h3>
+          <table style="width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 14px;">
+            <thead>
+              <tr>
+                <th style="width: 4%;">S.No</th>
+                <th style="width: 13%;">Date, Day &amp; In/Out Time</th>
+                <th style="width: 16%;">OP No &amp; Patient Details</th>
+                <th style="width: 13%;">Token, Room &amp; Doctor</th>
+                <th style="width: 20%;">Treatments Provided &amp; Notes</th>
+                <th style="width: 11%;">Medication Given</th>
+                <th style="width: 11%;">Physio Stimulation</th>
+                <th style="width: 12%;">Improvement &amp; Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${
+                allEntries.length === 0
+                  ? `<tr><td colspan="8" style="text-align: center; padding: 14px;">No OP treatment entries recorded for this selected period.</td></tr>`
+                  : allEntries.map(({ patient: p, visit: v }, idx) => `
+                    <tr>
+                      <td>${idx + 1}</td>
+                      <td>
+                        <strong>${formatDateWithDay(v.date)}</strong><br/>
+                        In: ${escapeHTML(v.time || '-')}<br/>
+                        Out: ${escapeHTML(v.outTime || 'In Session')}
+                      </td>
+                      <td>
+                        <strong>${escapeHTML(p.opNumber)}</strong><br/>
+                        ${escapeHTML(p.name)}<br/>
+                        <span style="font-size: 8.5pt;">${p.age}y / ${p.gender[0]} • ${escapeHTML(p.phone)}</span><br/>
+                        <span style="font-size: 8pt; color: #334155;">${escapeHTML(p.condition)}</span>
+                      </td>
+                      <td>
+                        <strong>Token: ${escapeHTML(v.token || '-')}</strong><br/>
+                        Room: ${escapeHTML(v.room || p.room || '-')}<br/>
+                        ${escapeHTML(v.doctorName || p.doctorName || '-')}
+                      </td>
+                      <td>${escapeHTML(formatTreatmentSummary(v))}</td>
+                      <td>${v.medicationGiven ? '<strong>Yes:</strong> ' + escapeHTML(v.medicationDetails || 'Prescribed') : 'No'}</td>
+                      <td>${v.stimulationGiven ? '<strong>Given:</strong> ' + escapeHTML(v.stimulationIntensity || 'Standard') : 'Not Given'}</td>
+                      <td>
+                        <strong>${escapeHTML(v.improvementStatus || v.status || 'Present')}</strong>
+                        ${v.improvementNote ? '<br/><span style="font-size: 8.5pt;">' + escapeHTML(v.improvementNote) + '</span>' : ''}
+                      </td>
+                    </tr>
+                  `).join('')
+              }
+            </tbody>
+          </table>
+
+          <h3 style="margin: 8px 0 4px; font-size: 10.5pt; color: #093E78; text-transform: uppercase;">
+            2. Patient-Wise Attendance Reconciliation Summary
+          </h3>
+          <table style="width: 100%; table-layout: fixed; border-collapse: collapse;">
+            <thead>
+              <tr>
+                <th style="width: 5%;">S.No</th>
+                <th style="width: 13%;">OP Number</th>
+                <th style="width: 22%;">Patient Name &amp; Contact</th>
+                <th style="width: 24%;">Condition &amp; Assigned Doctor</th>
+                <th style="width: 12%;">Total Visits (All-Time)</th>
+                <th style="width: 12%;">Period Present / Absent</th>
+                <th style="width: 12%;">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${patientSummaries.map(({ patient: p, presentCount, absentCount, holidayCount }, i) => `
+                <tr>
+                  <td>${i + 1}</td>
+                  <td><strong>${escapeHTML(p.opNumber)}</strong></td>
+                  <td>${escapeHTML(p.name)} (${p.age}y/${p.gender[0]})<br/>${escapeHTML(p.phone)}</td>
+                  <td>${escapeHTML(p.condition)}<br/>${escapeHTML(p.doctorName || '')} (${escapeHTML(p.room || '')})</td>
+                  <td><strong>${p.visits.length} Days</strong></td>
+                  <td>Present: <strong>${presentCount}d</strong><br/>Absent: ${absentCount}d (Hol: ${holidayCount}d)</td>
+                  <td>${isPatientFinished(p) ? 'Finished (' + escapeHTML(p.finishReason || 'Archived') + ')' : 'Active OP'}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+
+          <div style="margin-top: 18px; display: flex; justify-content: space-between; font-size: 9pt;">
+            <div>Prepared By: ___________________________ (OP Reception Desk)</div>
+            <div>Verified By: ___________________________ (Chief Physiotherapist, Trust Hospital)</div>
+          </div>
+        </div>
+      `;
+      triggerPrintHTML(html);
+    }
+
+    function printStaffRosterReport() {
+      const s = appState.settings || {};
+      const today = getTodayISO();
+      const html = `
+        <div style="font-family: Arial, Helvetica, sans-serif; color: #0f172a; width: 100%;">
+          <div style="text-align: center; border-bottom: 2px solid #093E78; padding-bottom: 8px; margin-bottom: 12px;">
+            <h1 style="margin: 0; font-size: 18pt; color: #093E78;">${escapeHTML(s.hospitalName || 'Trust Hospital')}</h1>
+            <p style="margin: 2px 0; font-size: 9.5pt;">${escapeHTML(s.hospitalSub || '')}</p>
+            <h2 style="margin: 6px 0 0; font-size: 11pt; text-transform: uppercase;">Doctors, Physiotherapists &amp; Room Allocation Roster (${formatDateWithDay(today)})</h2>
+          </div>
+          <table style="width: 100%; table-layout: fixed; border-collapse: collapse;">
+            <thead>
+              <tr>
+                <th style="width: 6%;">S.No</th>
+                <th style="width: 26%;">Doctor / Staff Name</th>
+                <th style="width: 24%;">Role / Designation</th>
+                <th style="width: 14%;">Assigned Room</th>
+                <th style="width: 18%;">Qualification &amp; Shift</th>
+                <th style="width: 12%;">Duty Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${appState.staff.map((m, idx) => `
+                <tr>
+                  <td>${idx + 1}</td>
+                  <td><strong>${escapeHTML(m.name)}</strong></td>
+                  <td>${escapeHTML(m.role)}</td>
+                  <td><strong>${escapeHTML(m.room)}</strong></td>
+                  <td>${escapeHTML(m.qual || '-')}</td>
+                  <td><strong>${m.onDuty ? 'On Duty' : 'Off Duty'}</strong></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+      triggerPrintHTML(html);
     }
 
     function printFilteredAttendanceReport() {
       const { rows, label } = computeReportRows();
       const s = appState.settings || {};
       const html = `
-        <div style="font-family: Arial, sans-serif; color: #000; padding: 12px;">
-          <div style="text-align:center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 14px;">
-            <h1 style="margin:0; font-size:20px;">${escapeHTML(s.hospitalName || 'Trust Hospital')}</h1>
-            <p style="margin:3px 0; font-size:12px;">${escapeHTML(s.hospitalSub || '')}</p>
-            <p style="margin:2px 0; font-size:11px;">${escapeHTML(s.hospitalAddress || '')}</p>
-            <h2 style="margin:8px 0 0; font-size:14px; text-transform:uppercase;">Physiotherapy OP Attendance Report (${escapeHTML(label)})</h2>
+        <div style="font-family: Arial, Helvetica, sans-serif; color: #0f172a; width: 100%;">
+          <div style="text-align:center; border-bottom: 2px solid #093E78; padding-bottom: 8px; margin-bottom: 12px;">
+            <h1 style="margin:0; font-size:18pt; color: #093E78;">${escapeHTML(s.hospitalName || 'Trust Hospital')}</h1>
+            <p style="margin:2px 0; font-size:9.5pt;">${escapeHTML(s.hospitalSub || '')}</p>
+            <p style="margin:2px 0; font-size:8.5pt;">${escapeHTML(s.hospitalAddress || '')}</p>
+            <h2 style="margin:6px 0 0; font-size:11pt; text-transform:uppercase;">Physiotherapy OP Attendance Summary Matrix (${escapeHTML(label)})</h2>
           </div>
-          <table style="width:100%; border-collapse:collapse; font-size:11px;">
+          <table style="width:100%; table-layout: fixed; border-collapse:collapse;">
             <thead>
-              <tr style="background:#f1f5f9;">
-                <th style="border:1px solid #333; padding:6px; text-align:left;">OP No &amp; Patient</th>
-                <th style="border:1px solid #333; padding:6px; text-align:left;">Present Dates &amp; Days</th>
-                <th style="border:1px solid #333; padding:6px; text-align:left;">Absent Dates &amp; Days</th>
-                <th style="border:1px solid #333; padding:6px; text-align:left;">Holidays Excluded</th>
+              <tr>
+                <th style="width: 22%;">OP No &amp; Patient</th>
+                <th style="width: 30%;">Present Dates &amp; Days</th>
+                <th style="width: 30%;">Absent Dates &amp; Days</th>
+                <th style="width: 18%;">Holidays Excluded</th>
               </tr>
             </thead>
             <tbody>
               ${rows.map(({ patient: p, presentEntries, absentEntries, holidayEntries }) => `
                 <tr>
-                  <td style="border:1px solid #333; padding:6px; vertical-align:top;">
+                  <td>
                     <strong>${escapeHTML(p.opNumber)}</strong><br/>
                     ${escapeHTML(p.name)} (${p.age}y/${p.gender[0]})<br/>
                     <span>${escapeHTML(p.condition)}</span>
                   </td>
-                  <td style="border:1px solid #333; padding:6px; vertical-align:top;">
+                  <td>
                     <strong>Total: ${presentEntries.length} Days</strong><br/>
                     ${presentEntries.map(e => `${formatDisplayDate(e.date)} (${e.day})`).join(', ') || '-'}
                   </td>
-                  <td style="border:1px solid #333; padding:6px; vertical-align:top;">
+                  <td>
                     <strong>Total: ${absentEntries.length} Days</strong><br/>
                     ${absentEntries.map(e => `${formatDisplayDate(e.date)} (${e.day})`).join(', ') || '0 Days'}
                   </td>
-                  <td style="border:1px solid #333; padding:6px; vertical-align:top;">
+                  <td>
                     ${holidayEntries.map(h => `${formatDisplayDate(h.date)} (${escapeHTML(h.reason)})`).join(', ') || '-'}
                   </td>
                 </tr>
@@ -4474,55 +4820,89 @@
       });
 
       const sortedVisits = [...p.visits].sort((a, b) => a.date.localeCompare(b.date));
+      const daysNotCame = getDaysNotCame(p);
 
       const html = `
-        <div style="font-family: Arial, sans-serif; color: #000; padding: 16px;">
-          <div style="text-align:center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 14px;">
-            <h1 style="margin:0; font-size:20px;">${escapeHTML(s.hospitalName || 'Trust Hospital')}</h1>
-            <p style="margin:3px 0; font-size:12px;">${escapeHTML(s.hospitalSub || '')}</p>
-            <h2 style="margin:8px 0 0; font-size:14px;">INDIVIDUAL PHYSIOTHERAPY ATTENDANCE &amp; CLINICAL TREATMENT LEDGER</h2>
+        <div style="font-family: Arial, Helvetica, sans-serif; color: #0f172a; width: 100%;">
+          <div style="text-align:center; border-bottom: 2px solid #093E78; padding-bottom: 8px; margin-bottom: 10px;">
+            <h1 style="margin:0; font-size:18pt; color: #093E78;">${escapeHTML(s.hospitalName || 'Trust Hospital')}</h1>
+            <p style="margin:2px 0; font-size:9.5pt; font-weight: 600;">${escapeHTML(s.hospitalSub || '')}</p>
+            <p style="margin:1px 0; font-size:8.5pt; color: #334155;">${escapeHTML(s.hospitalAddress || '')}</p>
+            <div style="margin-top: 6px; padding: 4px 10px; background: #093E78; color: #ffffff; font-size: 10pt; font-weight: 700; text-transform: uppercase;">
+              INDIVIDUAL PHYSIOTHERAPY OP CLINICAL &amp; ATTENDANCE RECORD
+            </div>
           </div>
-          <p style="font-size:12px; line-height:1.6;">
-            <strong>OP Number:</strong> ${escapeHTML(p.opNumber)} &nbsp;|&nbsp;
-            <strong>Patient Name:</strong> ${escapeHTML(p.name)} (${p.age}y / ${p.gender})<br/>
-            <strong>Phone:</strong> ${escapeHTML(p.phone)} &nbsp;|&nbsp;
-            <strong>Condition:</strong> ${escapeHTML(p.condition)}<br/>
-            <strong>Doctor &amp; Room:</strong> ${escapeHTML(p.doctorName || '')} (${escapeHTML(p.room || '')})
-          </p>
 
-          <table style="width:100%; border-collapse:collapse; font-size:11px; margin-top:10px;">
+          <table style="width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 12px; font-size: 9pt;">
+            <tr>
+              <td style="width: 25%;"><strong>OP Number:</strong><br/>${escapeHTML(p.opNumber)}</td>
+              <td style="width: 25%;"><strong>Patient Name:</strong><br/>${escapeHTML(p.name)} (${p.age}y / ${p.gender})</td>
+              <td style="width: 25%;"><strong>Mobile / Address:</strong><br/>${escapeHTML(p.phone)} • ${escapeHTML(p.address || '-')}</td>
+              <td style="width: 25%;"><strong>Registered Date:</strong><br/>${formatDateWithDay(p.registeredDate)}</td>
+            </tr>
+            <tr>
+              <td colspan="2"><strong>Diagnosis / Physio Wing:</strong> ${escapeHTML(p.condition)}</td>
+              <td><strong>Primary Doctor &amp; Room:</strong> ${escapeHTML(p.doctorName || '-')} (${escapeHTML(p.room || '-')})</td>
+              <td><strong>Attendance Summary:</strong> ${p.visits.length} Visited • ${absentDates.length} Absent (${daysNotCame}d since last)</td>
+            </tr>
+          </table>
+
+          <h3 style="margin: 6px 0 4px; font-size: 10.5pt; color: #093E78; text-transform: uppercase;">
+            Complete Chronological Treatment &amp; Attendance Entries (${sortedVisits.length} Sessions)
+          </h3>
+          <table style="width:100%; table-layout: fixed; border-collapse:collapse; margin-bottom: 12px;">
             <thead>
-              <tr style="background:#f1f5f9;">
-                <th style="border:1px solid #333; padding:5px; text-align:left;">Date &amp; In/Out Time</th>
-                <th style="border:1px solid #333; padding:5px; text-align:left;">Treatments Provided</th>
-                <th style="border:1px solid #333; padding:5px; text-align:left;">Medication</th>
-                <th style="border:1px solid #333; padding:5px; text-align:left;">Physio Stim &amp; Intensity</th>
-                <th style="border:1px solid #333; padding:5px; text-align:left;">Improvement (Before vs. Now)</th>
+              <tr>
+                <th style="width: 5%;">Day #</th>
+                <th style="width: 14%;">Date &amp; Day</th>
+                <th style="width: 13%;">In &amp; Out Time</th>
+                <th style="width: 14%;">Token, Room &amp; Doctor</th>
+                <th style="width: 21%;">Treatments Provided &amp; Notes</th>
+                <th style="width: 10%;">Medication</th>
+                <th style="width: 11%;">Physio Stim &amp; Intensity</th>
+                <th style="width: 12%;">Improvement (Before vs. Now)</th>
               </tr>
             </thead>
             <tbody>
-              ${sortedVisits.map(v => `
-                <tr>
-                  <td style="border:1px solid #333; padding:5px; vertical-align:top;">
-                    <strong>${formatDateWithDay(v.date)}</strong><br/>
-                    In: ${escapeHTML(v.time || '-')} | Out: ${escapeHTML(v.outTime || '-')}
-                  </td>
-                  <td style="border:1px solid #333; padding:5px; vertical-align:top;">${escapeHTML(formatTreatmentSummary(v))}</td>
-                  <td style="border:1px solid #333; padding:5px; vertical-align:top;">${v.medicationGiven ? 'Yes: ' + escapeHTML(v.medicationDetails || 'Given') : 'No'}</td>
-                  <td style="border:1px solid #333; padding:5px; vertical-align:top;">${v.stimulationGiven ? 'Given (' + escapeHTML(v.stimulationIntensity || 'Standard') + ')' : 'Not Given'}</td>
-                  <td style="border:1px solid #333; padding:5px; vertical-align:top;">
-                    <strong>${escapeHTML(v.improvementStatus || '-')}</strong>
-                    ${v.improvementNote ? '<br/>' + escapeHTML(v.improvementNote) : ''}
-                  </td>
-                </tr>
-              `).join('')}
+              ${
+                sortedVisits.length === 0
+                  ? `<tr><td colspan="8" style="text-align:center; padding: 12px;">No treatment sessions recorded yet.</td></tr>`
+                  : sortedVisits.map((v, idx) => `
+                    <tr>
+                      <td><strong>#${idx + 1}</strong></td>
+                      <td><strong>${formatDateWithDay(v.date)}</strong></td>
+                      <td>
+                        In: ${escapeHTML(v.time || '-')}<br/>
+                        Out: ${escapeHTML(v.outTime || 'In Session')}
+                      </td>
+                      <td>
+                        Token: <strong>${escapeHTML(v.token || '-')}</strong><br/>
+                        ${escapeHTML(v.room || p.room || '-')} • ${escapeHTML(v.doctorName || p.doctorName || '-')}
+                      </td>
+                      <td>${escapeHTML(formatTreatmentSummary(v))}</td>
+                      <td>${v.medicationGiven ? 'Yes: ' + escapeHTML(v.medicationDetails || 'Given') : 'No'}</td>
+                      <td>${v.stimulationGiven ? 'Given (' + escapeHTML(v.stimulationIntensity || 'Standard') + ')' : 'Not Given'}</td>
+                      <td>
+                        <strong>${escapeHTML(v.improvementStatus || v.status || '-')}</strong>
+                        ${v.improvementNote ? '<br/>' + escapeHTML(v.improvementNote) : ''}
+                      </td>
+                    </tr>
+                  `).join('')
+              }
             </tbody>
           </table>
 
-          <div style="margin-top:12px; font-size:11px;">
-            <p><strong>Present Days (${presentDates.length}):</strong> ${presentDates.join(', ') || 'None'}</p>
-            <p><strong>Absent Days (${absentDates.length}):</strong> ${absentDates.join(', ') || '0 Days'}</p>
-            <p><strong>Holidays Excluded (${holidays.length}):</strong> ${holidays.join(', ') || 'None'}</p>
+          <table style="width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 9pt;">
+            <tr>
+              <td style="width: 34%;"><strong>Present Dates (${presentDates.length}):</strong><br/>${presentDates.join(', ') || 'None'}</td>
+              <td style="width: 33%;"><strong>Absent Dates (${absentDates.length}):</strong><br/>${absentDates.join(', ') || '0 Days'}</td>
+              <td style="width: 33%;"><strong>Declared Holidays Excluded (${holidays.length}):</strong><br/>${holidays.join(', ') || 'None'}</td>
+            </tr>
+          </table>
+
+          <div style="margin-top: 18px; display: flex; justify-content: space-between; font-size: 9pt;">
+            <div>Patient / Attender Signature: ______________________</div>
+            <div>Authorized Physiotherapist Signature: ______________________ (${escapeHTML(s.hospitalName || 'Trust Hospital')})</div>
           </div>
         </div>
       `;
@@ -4536,20 +4916,37 @@
       const today = getTodayISO();
       const todayVisit = p.visits.find(v => v.date === today) || p.visits[p.visits.length - 1];
       const html = `
-        <div style="font-family: monospace; color: #000; max-width: 320px; margin: 0 auto; border: 1px dashed #000; padding: 14px;">
-          <div style="text-align:center; border-bottom:1px dashed #000; padding-bottom:8px; margin-bottom:8px;">
-            <strong style="font-size:16px;">${escapeHTML(s.hospitalName || 'Trust Hospital')}</strong><br/>
-            <span style="font-size:11px;">Physiotherapy OP Token Slip</span>
+        <div style="font-family: Arial, Helvetica, sans-serif; color: #0f172a; max-width: 420px; margin: 0 auto; border: 2px solid #093E78; padding: 14px;">
+          <div style="text-align:center; border-bottom:1.5px solid #093E78; padding-bottom:8px; margin-bottom:10px;">
+            <strong style="font-size:15pt; color:#093E78;">${escapeHTML(s.hospitalName || 'Trust Hospital')}</strong><br/>
+            <span style="font-size:9.5pt; font-weight:600;">Physiotherapy OP Token &amp; Consultation Slip</span>
           </div>
-          <div style="font-size:12px; line-height:1.6;">
-            <div><strong>OP No:</strong> ${escapeHTML(p.opNumber)}</div>
-            <div><strong>Token:</strong> ${escapeHTML(todayVisit ? todayVisit.token : 'T-01')}</div>
-            <div><strong>Name:</strong> ${escapeHTML(p.name)} (${p.age}y/${p.gender[0]})</div>
-            <div><strong>Room:</strong> ${escapeHTML(todayVisit ? todayVisit.room : p.room)}</div>
-            <div><strong>Doctor:</strong> ${escapeHTML(todayVisit ? todayVisit.doctorName : p.doctorName)}</div>
-            <div><strong>Total Days Visited:</strong> Day ${p.visits.length}</div>
-            <div><strong>Date:</strong> ${formatDisplayDate(today)}</div>
-          </div>
+          <table style="width:100%; table-layout:fixed; border-collapse:collapse; font-size:10pt;">
+            <tr>
+              <td style="width:38%; font-weight:700;">OP Number</td>
+              <td style="width:62%; font-weight:700;">${escapeHTML(p.opNumber)}</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;">Daily Token</td>
+              <td style="font-size:13pt; font-weight:800; color:#093E78;">${escapeHTML(todayVisit ? todayVisit.token : 'T-01')}</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;">Patient Name</td>
+              <td>${escapeHTML(p.name)} (${p.age}y / ${p.gender})</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;">Condition</td>
+              <td>${escapeHTML(p.condition)}</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;">Room &amp; Doctor</td>
+              <td><strong>${escapeHTML(todayVisit ? todayVisit.room : p.room)}</strong> • ${escapeHTML(todayVisit ? todayVisit.doctorName : p.doctorName)}</td>
+            </tr>
+            <tr>
+              <td style="font-weight:700;">Attendance</td>
+              <td>Day ${p.visits.length} • ${formatDateWithDay(today)} (${escapeHTML(todayVisit ? todayVisit.time : getCurrentTime12H())})</td>
+            </tr>
+          </table>
         </div>
       `;
       triggerPrintHTML(html);
