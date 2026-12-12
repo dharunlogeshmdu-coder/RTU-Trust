@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Midnight Black & Deep Royal Blue Glass Background -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#093E78" />
+      <stop offset="55%" stop-color="#0B0B0C" />
+      <stop offset="100%" stop-color="#093E78" />
+    </linearGradient>
+
+    <!-- Warm Terracotta Red -> Saffron Orange -> Golden Yellow RTU Logo Gradient -->
+    <linearGradient id="rtuLogoGrad" x1="0%" y1="0%" x2="100%" y2="15%">
+      <stop offset="0%" stop-color="#D92B1C" />
+      <stop offset="48%" stop-color="#EA580C" />
+      <stop offset="100%" stop-color="#FACC15" />
+    </linearGradient>
+
+    <!-- Subtle Organic Sunburst & Leaf Motif Clip -->
+    <clipPath id="roundedTile">
+      <rect x="16" y="16" width="480" height="480" rx="108" ry="108" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#roundedTile)">
+    <!-- Base Tile -->
+    <rect x="16" y="16" width="480" height="480" fill="url(#bgGrad)" />
+
+    <!-- Ambient Lime & Royal Blue Glows -->
+    <circle cx="110" cy="110" r="170" fill="#155BA8" opacity="0.35" />
+    <circle cx="410" cy="410" r="160" fill="#A3E635" opacity="0.16" />
+
+    <!-- Inner Glass Border -->
+    <rect x="28" y="28" width="456" height="456" rx="96" ry="96" fill="none" stroke="#A3E635" stroke-opacity="0.45" stroke-width="5" />
+
+    <!-- Bold RTU Monogram Inspired by the Uploaded RTU Emblem -->
+    <text
+      x="256"
+      y="272"
+      text-anchor="middle"
+      font-family="'Arial Black', 'Inter', Impact, sans-serif"
+      font-weight="900"
+      font-size="168"
+      letter-spacing="-4"
+      fill="url(#rtuLogoGrad)"
+    >RTU</text>
+
+    <!-- Organic Sunrise Arc Accent Across Top of Letters -->
+    <path
+      d="M 105 162 Q 256 112 407 162"
+      fill="none"
+      stroke="#FACC15"
+      stroke-width="6"
+      stroke-linecap="round"
+      opacity="0.55"
+    />
+
+    <!-- Subtitle: REACHING THE UNREACHED -->
+    <text
+      x="256"
+      y="336"
+      text-anchor="middle"
+      font-family="'Inter', Arial, sans-serif"
+      font-weight="800"
+      font-size="33"
+      letter-spacing="2.2"
+      fill="#F87171"
+    >REACHING</text>
+
+    <text
+      x="256"
+      y="374"
+      text-anchor="middle"
+      font-family="'Inter', Arial, sans-serif"
+      font-weight="800"
+      font-size="27"
+      letter-spacing="1.6"
+      fill="#FCA5A5"
+    >THE UNREACHED</text>
+
+    <!-- Bottom Health & Physio Pill Badge -->
+    <rect x="116" y="402" width="280" height="36" rx="18" fill="#093E78" stroke="#A3E635" stroke-width="2" />
+    <text
+      x="256"
+      y="425"
+      text-anchor="middle"
+      font-family="'JetBrains Mono', monospace"
+      font-weight="700"
+      font-size="15"
+      letter-spacing="1"
+      fill="#A3E635"
+    >HEALTH &amp; PHYSIO OP</text>
+  </g>
+</svg>
