@@ -1206,10 +1206,10 @@
                   <tr class="border-b border-slate-200/70 dark:border-[#093E78]/50 text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-sky-300 bg-slate-50/70 dark:bg-[#093E78]/25">
                     <th class="py-2.5 px-3 w-32">Order &amp; Token</th>
                     <th class="py-2.5 px-3">Patient &amp; Individual In / Out Time</th>
-                    <th class="py-2.5 px-3 w-64">Quick Row Actions</th>
-                    <th class="py-2.5 px-3 w-40">Doctor &amp; Room</th>
-                    <th class="py-2.5 px-3 w-32">Individual OP Visit</th>
-                    <th class="py-2.5 px-3 w-28 text-right">Status</th>
+                    <th class="py-2.5 px-3 w-72">Quick Row Actions</th>
+                    <th class="py-2.5 px-3 w-36">Doctor &amp; Room</th>
+                    <th class="py-2.5 px-3 w-28">Individual OP Visit</th>
+                    <th class="py-2.5 px-3 w-24 text-right">Status</th>
                   </tr>
                 </thead>
                 <tbody id="today-attendance-tbody" class="divide-y divide-slate-200/60 dark:divide-[#093E78]/30 text-xs">
@@ -2772,6 +2772,40 @@
       return seeded;
     }
 
+    function saveState() {
+      try {
+        if (!isApplyingRemoteCloudSnapshot) {
+          appState.clientUpdatedAt = Date.now();
+          localStorage.setItem(HAS_LOCAL_USER_EDITS_KEY, 'true');
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        if (!isApplyingRemoteCloudSnapshot && typeof window.pushStateToCloudStorage === 'function') {
+          window.pushStateToCloudStorage(appState, false);
+        }
+      } catch (e) {
+        console.error('Failed to save localStorage:', e);
+      }
+    }
+
+    function forcePushCloudSync() {
+      if (typeof window.pushStateToCloudStorage === 'function') {
+        appState.clientUpdatedAt = Date.now();
+        localStorage.setItem(HAS_LOCAL_USER_EDITS_KEY, 'true');
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        window.pushStateToCloudStorage(appState, true);
+      } else {
+        showToast('Cloud storage is initializing. Saved locally.', 'warning');
+      }
+    }
+
+    function forcePullCloudSync() {
+      if (typeof window.pullLatestCloudStateNow === 'function') {
+        window.pullLatestCloudStateNow(true);
+      } else {
+        showToast('Cloud storage is initializing...', 'warning');
+      }
+    }
+
     // Core Application State Variables
     let appState = loadState();
     let activeTab = 'dashboard';
@@ -3524,24 +3558,24 @@
               </div>
             </td>
             <td class="py-2.5 px-3 align-middle">
-              <div class="mobile-row-grid grid grid-cols-3 gap-1 w-full md:w-64">
-                <button onclick="completeVisitAndMoveToRehab('${p.id}', '${today}')" class="h-8 md:h-6 px-1.5 rounded-md bg-[#A3E635] text-[#0B0B0C] hover:bg-[#BEF264] text-[11px] md:text-[10px] font-extrabold inline-flex items-center justify-center shadow-sm transition-all" title="Record Individual Out-Time & Daily Treatment Note">
+              <div class="mobile-row-grid grid grid-cols-3 gap-1.5 w-full md:w-72">
+                <button onclick="completeVisitAndMoveToRehab('${p.id}', '${today}')" class="h-8 md:h-7 px-2 rounded-md bg-[#A3E635] text-[#0B0B0C] hover:bg-[#BEF264] text-[11px] md:text-[10px] font-extrabold inline-flex items-center justify-center whitespace-nowrap shadow-sm transition-all" title="Record Individual Out-Time & Daily Treatment Note">
                   ✓ Out / Visited
                 </button>
-                <button onclick="callPatientToLobby('${p.id}', '${today}')" class="h-8 md:h-6 px-1.5 rounded-md bg-[#093E78] hover:bg-[#155BA8] border border-sky-400/35 text-white text-[11px] md:text-[10px] font-bold inline-flex items-center justify-center shadow-sm transition-all">
+                <button onclick="callPatientToLobby('${p.id}', '${today}')" class="h-8 md:h-7 px-2 rounded-md bg-[#093E78] hover:bg-[#155BA8] border border-sky-400/35 text-white text-[11px] md:text-[10px] font-bold inline-flex items-center justify-center whitespace-nowrap shadow-sm transition-all">
                   Call Room
                 </button>
-                <button onclick="openWhatsAppTokenModal('${p.id}', '${today}')" class="h-8 md:h-6 px-1.5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] md:text-[10px] font-extrabold inline-flex items-center justify-center shadow-sm transition-all">
+                <button onclick="openWhatsAppTokenModal('${p.id}', '${today}')" class="h-8 md:h-7 px-2 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] md:text-[10px] font-extrabold inline-flex items-center justify-center whitespace-nowrap shadow-sm transition-all">
                   WA Token
                 </button>
-                <button onclick="printIndividualPatientFullReport('${p.id}')" class="h-8 md:h-6 px-1.5 rounded-md bg-[#A3E635]/15 text-slate-900 dark:text-[#A3E635] hover:bg-[#A3E635] hover:text-[#0B0B0C] text-[11px] md:text-[10px] font-bold inline-flex items-center justify-center transition-colors">
+                <button onclick="printIndividualPatientFullReport('${p.id}')" class="h-8 md:h-7 px-2 rounded-md bg-[#A3E635]/15 text-slate-900 dark:text-[#A3E635] hover:bg-[#A3E635] hover:text-[#0B0B0C] text-[11px] md:text-[10px] font-bold inline-flex items-center justify-center whitespace-nowrap transition-colors">
                   Daily Report
                 </button>
-                <button onclick="openPatientDrawer('${p.id}')" class="h-8 md:h-6 px-1.5 rounded-md bg-slate-100 dark:bg-white/10 hover:bg-[#093E78] hover:text-white text-[11px] md:text-[10px] font-semibold inline-flex items-center justify-center transition-colors">
+                <button onclick="openPatientDrawer('${p.id}')" class="h-8 md:h-7 px-2 rounded-md bg-slate-100 dark:bg-white/10 hover:bg-[#093E78] hover:text-white text-[11px] md:text-[10px] font-semibold inline-flex items-center justify-center whitespace-nowrap transition-colors">
                   Visits (${p.visits.length})
                 </button>
-                <button onclick="removePatientVisit('${p.id}', '${today}')" class="h-8 md:h-6 px-1.5 rounded-md bg-rose-500/15 text-rose-400 hover:bg-rose-500 hover:text-white text-[11px] md:text-[10px] font-bold inline-flex items-center justify-center transition-colors">
-                  Remove Today
+                <button onclick="removePatientVisit('${p.id}', '${today}')" class="h-8 md:h-7 px-2 rounded-md bg-rose-500/15 text-rose-400 hover:bg-rose-500 hover:text-white text-[11px] md:text-[10px] font-bold inline-flex items-center justify-center whitespace-nowrap transition-colors" title="Remove Today's OP Visit">
+                  Remove
                 </button>
               </div>
             </td>
