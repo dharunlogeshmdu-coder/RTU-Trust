@@ -142,6 +142,30 @@
       scrollbar-width: none;
     }
 
+    /* ==================== DEDICATED LOBBY TV-ONLY KIOSK MODE ==================== */
+    body.lobby-kiosk-only {
+      padding-bottom: 0 !important;
+    }
+    body.lobby-kiosk-only #sidebar,
+    body.lobby-kiosk-only #mobile-sidebar-backdrop,
+    body.lobby-kiosk-only #mobile-bottom-nav,
+    body.lobby-kiosk-only header.glass-nav,
+    body.lobby-kiosk-only main > section:not(#tab-lobby),
+    body.lobby-kiosk-only .lobby-staff-only-ctrl {
+      display: none !important;
+    }
+    body.lobby-kiosk-only #app-shell {
+      display: block !important;
+    }
+    body.lobby-kiosk-only main {
+      max-width: 100% !important;
+      padding: 1rem !important;
+      margin: 0 !important;
+    }
+    body.lobby-kiosk-only #tab-lobby {
+      display: block !important;
+    }
+
     /* ==================== SOFT NUDE (#F2E4DA) • MOCHA TAUPE (#5E4B42) • ROSE GOLD (#B87856) GLASS THEME ==================== */
     html.theme-mocha,
     html.theme-mocha body {
@@ -651,11 +675,11 @@
           <span>Continue with Google</span>
         </button>
 
-        <!-- Direct Lobby TV Screen Mode (For Waiting Hall TV) -->
+        <!-- Direct Lobby TV Screen Mode (Shows ONLY Waiting Hall Lobby TV Screen) -->
         <button
           type="button"
           onclick="openLobbyTVDirectMode()"
-          class="w-full py-2 px-4 rounded-xl bg-[#093E78]/65 hover:bg-[#093E78] border border-sky-400/35 text-sky-200 font-bold text-xs flex items-center justify-center gap-2 transition-all"
+          class="w-full py-2.5 px-4 rounded-xl bg-[#093E78]/75 hover:bg-[#093E78] border border-sky-400/45 text-sky-200 font-bold text-xs flex items-center justify-center gap-2 transition-all shadow"
         >
           <svg class="w-4 h-4 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
           <span>Open Waiting Hall Lobby TV Screen (Voice Display)</span>
@@ -768,7 +792,7 @@
         </div>
 
         <!-- Grouped Glass Navigation Links -->
-        <nav id="sidebar-nav-list" class="px-3 py-1.5 space-y-1 overflow-y-auto flex-1">
+        <nav id="sidebar-nav-list" class="px-3.5 py-1.5 space-y-1 overflow-y-auto no-scrollbar flex-1">
           <div class="sidebar-group-title px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-widest text-slate-400/80">MAIN</div>
 
           <button onclick="switchTab('dashboard')" id="nav-dashboard" data-label="OP Check-In & Queue" class="nav-btn relative w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-sm font-semibold transition-all">
@@ -788,17 +812,17 @@
               <svg class="w-5 h-5 shrink-0 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               <span class="sidebar-label truncate">OP &amp; Visited History</span>
             </div>
-            <span id="nav-visited-history-badge" class="sidebar-label text-[11px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-[#A3E635] text-[#0B0B0C]">0</span>
+            <span id="nav-visited-history-badge" class="sidebar-label text-[11px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-[#A3E635] text-[#0B0B0C] shrink-0">0</span>
             <span class="nav-tooltip hidden items-center px-3 py-1.5 rounded-xl bg-[#093E78] text-[#A3E635] border border-[#A3E635]/40 text-xs font-bold shadow-xl whitespace-nowrap absolute left-16 z-50 pointer-events-none">OP &amp; Visited History</span>
           </button>
 
-          <button onclick="switchTab('lobby')" id="nav-lobby" data-label="OP Lobby TV Display" class="nav-btn relative w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl text-sm font-medium transition-all">
+          <button onclick="switchTab('directory')" id="nav-directory" data-label="Patient Directory & Ledger" class="nav-btn relative w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl text-sm font-medium transition-all">
             <div class="flex items-center gap-3 min-w-0">
-              <svg class="w-5 h-5 shrink-0 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-              <span class="sidebar-label truncate">Lobby TV Display</span>
+              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span class="sidebar-label truncate">Patient Directory</span>
             </div>
-            <span class="sidebar-label text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-[#A3E635] text-[#0B0B0C]">LIVE</span>
-            <span class="nav-tooltip hidden items-center px-3 py-1.5 rounded-xl bg-[#093E78] text-[#A3E635] border border-[#A3E635]/40 text-xs font-bold shadow-xl whitespace-nowrap absolute left-16 z-50 pointer-events-none">Lobby TV Display</span>
+            <span id="nav-active-badge" class="sidebar-label text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#093E78] text-white shrink-0">0</span>
+            <span class="nav-tooltip hidden items-center px-3 py-1.5 rounded-xl bg-[#093E78] text-[#A3E635] border border-[#A3E635]/40 text-xs font-bold shadow-xl whitespace-nowrap absolute left-16 z-50 pointer-events-none">Patient Directory</span>
           </button>
 
           <button onclick="switchTab('calendar')" id="nav-calendar" data-label="Attendance Calendar" class="nav-btn relative w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-sm font-medium transition-all">
@@ -815,23 +839,23 @@
             <span class="nav-tooltip hidden items-center px-3 py-1.5 rounded-xl bg-[#093E78] text-[#A3E635] border border-[#A3E635]/40 text-xs font-bold shadow-xl whitespace-nowrap absolute left-16 z-50 pointer-events-none">Print Reports &amp; Holidays</span>
           </button>
 
-          <div class="sidebar-group-title px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-widest text-slate-400/80">WORKSPACE</div>
-
-          <button onclick="switchTab('directory')" id="nav-directory" data-label="Patient Directory & Ledger" class="nav-btn relative w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl text-sm font-medium transition-all">
+          <button onclick="switchTab('lobby')" id="nav-lobby" data-label="OP Lobby TV Display" class="nav-btn relative w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl text-sm font-medium transition-all">
             <div class="flex items-center gap-3 min-w-0">
-              <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-              <span class="sidebar-label truncate">Patient Directory</span>
+              <svg class="w-5 h-5 shrink-0 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <span class="sidebar-label truncate">Lobby TV Display</span>
             </div>
-            <span id="nav-active-badge" class="sidebar-label text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#093E78] text-white">0</span>
-            <span class="nav-tooltip hidden items-center px-3 py-1.5 rounded-xl bg-[#093E78] text-[#A3E635] border border-[#A3E635]/40 text-xs font-bold shadow-xl whitespace-nowrap absolute left-16 z-50 pointer-events-none">Patient Directory</span>
+            <span class="sidebar-label text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-[#A3E635] text-[#0B0B0C] shrink-0">LIVE</span>
+            <span class="nav-tooltip hidden items-center px-3 py-1.5 rounded-xl bg-[#093E78] text-[#A3E635] border border-[#A3E635]/40 text-xs font-bold shadow-xl whitespace-nowrap absolute left-16 z-50 pointer-events-none">Lobby TV Display</span>
           </button>
+
+          <div class="sidebar-group-title px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-widest text-slate-400/80">WORKSPACE</div>
 
           <button onclick="switchTab('finished')" id="nav-finished" data-label="Finished / Discharged" class="nav-btn relative w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl text-sm font-medium transition-all">
             <div class="flex items-center gap-3 min-w-0">
               <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
               <span class="sidebar-label truncate">Finished Archive</span>
             </div>
-            <span id="nav-finished-badge" class="sidebar-label text-[11px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-[#A3E635] text-[#0B0B0C]">0</span>
+            <span id="nav-finished-badge" class="sidebar-label text-[11px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-[#A3E635] text-[#0B0B0C] shrink-0">0</span>
             <span class="nav-tooltip hidden items-center px-3 py-1.5 rounded-xl bg-[#093E78] text-[#A3E635] border border-[#A3E635]/40 text-xs font-bold shadow-xl whitespace-nowrap absolute left-16 z-50 pointer-events-none">Finished Archive</span>
           </button>
 
@@ -852,7 +876,7 @@
               <svg class="w-5 h-5 shrink-0 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
               <span class="sidebar-label truncate">Admin Approvals</span>
             </div>
-            <span id="nav-pending-users-badge" class="sidebar-label text-[11px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-amber-400 text-[#0B0B0C]">0</span>
+            <span id="nav-pending-users-badge" class="sidebar-label text-[11px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-amber-400 text-[#0B0B0C] shrink-0">0</span>
             <span class="nav-tooltip hidden items-center px-3 py-1.5 rounded-xl bg-[#093E78] text-[#A3E635] border border-[#A3E635]/40 text-xs font-bold shadow-xl whitespace-nowrap absolute left-16 z-50 pointer-events-none">Admin User Approvals</span>
           </button>
         </nav>
@@ -1360,18 +1384,28 @@
                   <svg class="w-4 h-4 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
                   Re-Announce Voice
                 </button>
-                <button onclick="callNextWaitingToken()" class="px-4 py-2.5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-xs font-extrabold shadow-lg flex items-center gap-2 transition-all">
+                <button onclick="callNextWaitingToken()" class="lobby-staff-only-ctrl px-4 py-2.5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-xs font-extrabold shadow-lg flex items-center gap-2 transition-all">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>
                   Call Next Waiting Token
                 </button>
-                <button onclick="printTotalDetailedReport({ mode: 'date', date: getTodayISO() })" class="px-3.5 py-2.5 rounded-xl bg-[#093E78] hover:bg-[#155BA8] border border-sky-400/35 text-white text-xs font-bold">
+                <button onclick="printTotalDetailedReport({ mode: 'date', date: getTodayISO() })" class="lobby-staff-only-ctrl px-3.5 py-2.5 rounded-xl bg-[#093E78] hover:bg-[#155BA8] border border-sky-400/35 text-white text-xs font-bold">
                   Print Lobby Queue Report
                 </button>
-                <button onclick="printActiveLobbyPatientReport()" class="px-3.5 py-2.5 rounded-xl bg-[#A3E635]/20 hover:bg-[#A3E635]/30 border border-[#A3E635]/40 text-[#A3E635] text-xs font-bold">
+                <button onclick="printActiveLobbyPatientReport()" class="lobby-staff-only-ctrl px-3.5 py-2.5 rounded-xl bg-[#A3E635]/20 hover:bg-[#A3E635]/30 border border-[#A3E635]/40 text-[#A3E635] text-xs font-bold">
                   Print Calling Patient
                 </button>
                 <button onclick="toggleLobbyFullscreen()" id="lobby-fullscreen-btn" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/15 text-xs font-bold transition-all">
                   Fullscreen TV Mode
+                </button>
+                <button
+                  type="button"
+                  id="lobby-exit-kiosk-btn"
+                  onclick="lockPortalSession()"
+                  class="hidden px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold flex items-center gap-1.5 shadow transition-all"
+                  title="Exit Waiting Hall Lobby TV & Return to Login"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                  <span>Exit TV / Login</span>
                 </button>
               </div>
             </div>
@@ -1401,7 +1435,7 @@
                       <span class="text-[11px] font-bold uppercase tracking-widest text-sky-400">Live Room Allocation</span>
                       <h3 class="text-lg font-bold text-slate-900 dark:text-white">Physiotherapy Rooms &amp; Doctors</h3>
                     </div>
-                    <button onclick="switchTab('staff')" class="text-xs font-bold text-[#A3E635] hover:underline">+ Add Dr</button>
+                    <button onclick="switchTab('staff')" class="lobby-staff-only-ctrl text-xs font-bold text-[#A3E635] hover:underline">+ Add Dr</button>
                   </div>
 
                   <div id="lobby-rooms-grid" class="space-y-3"></div>
@@ -3181,6 +3215,12 @@
     }
 
     function switchTab(tabId) {
+      const currentUser = getCurrentLoggedUser();
+      if (currentUser && currentUser.role === 'lobby_tv') {
+        tabId = 'lobby';
+        applyLobbyKioskMode(true);
+      }
+
       activeTab = tabId;
       const tabs = ['dashboard', 'register', 'history', 'directory', 'finished', 'calendar', 'reports', 'lobby', 'staff', 'settings', 'approvals'];
       const titles = {
@@ -3830,7 +3870,6 @@
       if (!patient) return;
 
       document.getElementById('finish-target-patient-id').value = patient.id;
-      const daysNotCame = getDaysNotCame(patient);
       document.getElementById('finish-modal-patient-info').innerHTML =
         `Patient: <strong class="text-slate-900 dark:text-white">${escapeHTML(patient.name)}</strong> (${patient.opNumber}) • Attended <strong>${patient.visits.length} days</strong>`;
 
@@ -3888,7 +3927,7 @@
       }
     }
 
-    // ==================== ONE-TIME PERSISTENT LOGIN, GOOGLE SIGN-IN, REGISTRATION & ADMIN APPROVAL LOGIC ====================
+    // ==================== ONE-TIME PERSISTENT LOGIN, GOOGLE SIGN-IN, REGISTRATION & LOBBY TV KIOSK MODE ====================
     function getCurrentLoggedUser() {
       try {
         const raw = localStorage.getItem(PORTAL_USER_SESSION_KEY) || sessionStorage.getItem(PORTAL_USER_SESSION_KEY);
@@ -3901,6 +3940,12 @@
     function isCurrentUserAdmin() {
       const u = getCurrentLoggedUser();
       return Boolean(u && u.role === 'admin');
+    }
+
+    function applyLobbyKioskMode(isKiosk) {
+      document.body.classList.toggle('lobby-kiosk-only', Boolean(isKiosk));
+      const exitBtn = document.getElementById('lobby-exit-kiosk-btn');
+      if (exitBtn) exitBtn.classList.toggle('hidden', !isKiosk);
     }
 
     function switchAuthScreenTab(tabName) {
@@ -3933,7 +3978,6 @@
       const errEl = document.getElementById('portal-login-error');
 
       if (isUnlocked) {
-        // Ensure persistent localStorage copy is preserved across app restarts
         localStorage.setItem(PORTAL_AUTH_SESSION_KEY, 'true');
         const existingUser = getCurrentLoggedUser();
         if (existingUser) {
@@ -3942,7 +3986,16 @@
         if (lockScreen) lockScreen.classList.add('hidden');
         if (appShell) appShell.classList.remove('hidden');
         updateLoggedUserBanner();
+
+        if (existingUser && existingUser.role === 'lobby_tv') {
+          applyLobbyKioskMode(true);
+          switchTab('lobby');
+          enableLobbyTVAudio(true);
+        } else {
+          applyLobbyKioskMode(false);
+        }
       } else {
+        applyLobbyKioskMode(false);
         if (appShell) appShell.classList.add('hidden');
         if (lockScreen) lockScreen.classList.remove('hidden');
         if (errEl) errEl.classList.add('hidden');
@@ -3967,7 +4020,6 @@
     }
 
     function completePortalUnlock(userSessionObj, toastMsg) {
-      // Save persistently in localStorage so closing & reopening the app skips the login screen
       localStorage.setItem(PORTAL_AUTH_SESSION_KEY, 'true');
       localStorage.setItem(PORTAL_USER_SESSION_KEY, JSON.stringify(userSessionObj));
       sessionStorage.setItem(PORTAL_AUTH_SESSION_KEY, 'true');
@@ -3975,6 +4027,7 @@
       document.getElementById('portal-login-error')?.classList.add('hidden');
       document.getElementById('login-lock-screen')?.classList.add('hidden');
       document.getElementById('app-shell')?.classList.remove('hidden');
+      applyLobbyKioskMode(userSessionObj && userSessionObj.role === 'lobby_tv');
       updateLoggedUserBanner();
       refreshAllViews();
       if (typeof window.pullLatestCloudStateNow === 'function') {
@@ -3982,7 +4035,9 @@
       }
       if (toastMsg) showToast(toastMsg, 'success');
     }
+
     function lockPortalSession() {
+      applyLobbyKioskMode(false);
       localStorage.removeItem(PORTAL_AUTH_SESSION_KEY);
       localStorage.removeItem(PORTAL_USER_SESSION_KEY);
       sessionStorage.removeItem(PORTAL_AUTH_SESSION_KEY);
@@ -3990,21 +4045,6 @@
       toggleMobileSidebar(false);
       closePatientDrawer();
       initPortalAuthLock();
-    }
-    function completePortalUnlock(userSessionObj, toastMsg) {
-      localStorage.setItem(PORTAL_AUTH_SESSION_KEY, 'true');
-      localStorage.setItem(PORTAL_USER_SESSION_KEY, JSON.stringify(userSessionObj));
-      sessionStorage.setItem(PORTAL_AUTH_SESSION_KEY, 'true');
-      sessionStorage.setItem(PORTAL_USER_SESSION_KEY, JSON.stringify(userSessionObj));
-      document.getElementById('portal-login-error')?.classList.add('hidden');
-      document.getElementById('login-lock-screen')?.classList.add('hidden');
-      document.getElementById('app-shell')?.classList.remove('hidden');
-      updateLoggedUserBanner();
-      refreshAllViews();
-      if (typeof window.pullLatestCloudStateNow === 'function') {
-        window.pullLatestCloudStateNow(false);
-      }
-      if (toastMsg) showToast(toastMsg, 'success');
     }
 
     function handlePortalLogin(event) {
@@ -4017,7 +4057,6 @@
       const enteredEmail = (emailInput ? emailInput.value : '').trim().toLowerCase();
       const enteredPass = (passInput ? passInput.value : '').trim();
 
-      // 1. Admin Login (dharunlogeshmdu@gmail.com / 2525, or quick PIN 2525 when email is blank)
       if ((enteredEmail === ADMIN_EMAIL && enteredPass === PORTAL_ACCESS_PASSWORD) || (!enteredEmail && enteredPass === PORTAL_ACCESS_PASSWORD)) {
         completePortalUnlock(
           {
@@ -4028,10 +4067,10 @@
           },
           'Welcome Admin (dharunlogeshmdu@gmail.com)! One-time login saved.'
         );
+        switchTab('dashboard');
         return;
       }
 
-      // 2. Approved Staff Email & Password Login
       const users = Array.isArray(appState.registeredUsers) ? appState.registeredUsers : [];
       const matchedUser = users.find(u => (u.email || '').toLowerCase() === enteredEmail && u.password === enteredPass);
 
@@ -4046,6 +4085,7 @@
             },
             `Welcome back, ${matchedUser.name}! One-time login saved.`
           );
+          switchTab('dashboard');
           return;
         } else {
           if (errEl) {
@@ -4116,6 +4156,7 @@
             },
             `Signed in with Google as Admin (${gEmail})!`
           );
+          switchTab('dashboard');
           return;
         }
 
@@ -4147,6 +4188,7 @@
             },
             `Signed in with Google as ${existing.name}!`
           );
+          switchTab('dashboard');
         } else {
           if (errEl) {
             errEl.textContent = `Google account (${gEmail}) registered! Awaiting approval from Admin (${ADMIN_EMAIL}).`;
@@ -4217,8 +4259,9 @@
           role: 'lobby_tv',
           provider: 'tv_display'
         },
-        'Lobby TV Voice Display Mode activated!'
+        'Waiting Hall Lobby TV Display Mode active!'
       );
+      applyLobbyKioskMode(true);
       switchTab('lobby');
       enableLobbyTVAudio(true);
     }
@@ -5621,7 +5664,7 @@
         nowCallingEl.innerHTML = `
           <div class="py-8 text-center">
             <div class="text-2xl font-extrabold text-slate-400">No Active Room Call</div>
-            <p class="text-xs text-slate-500 mt-1">Click "Call Next Waiting Token" above or "Call Room" from Today's Waiting Register.</p>
+            <p class="text-xs text-slate-500 mt-1">Click "Call Next Waiting Token" or click any token card below to announce.</p>
           </div>
         `;
       }
@@ -7210,7 +7253,15 @@
       lastKnownActiveDateISO = getTodayISO();
       initDaily1201ResetWatcher();
       refreshAllViews();
-      switchTab('dashboard');
+
+      const loggedUser = getCurrentLoggedUser();
+      if (loggedUser && loggedUser.role === 'lobby_tv') {
+        applyLobbyKioskMode(true);
+        switchTab('lobby');
+        enableLobbyTVAudio(true);
+      } else {
+        switchTab('dashboard');
+      }
     };
   </script>
 
@@ -7276,7 +7327,6 @@
         const remoteTs = Number(remoteState.clientUpdatedAt || remoteUpdatedAtMs || 0);
         const hasLocalEdits = localStorage.getItem(HAS_LOCAL_USER_EDITS_KEY) === 'true';
 
-        // If this device has newer unsynced local edits than the cloud snapshot, push local edits instead of overwriting
         if (hasLocalEdits && localTs > 0 && remoteTs > 0 && localTs > remoteTs) {
           writePortalStateToCloud(appState, false);
           return false;
@@ -7322,7 +7372,6 @@
 
         updateCloudSyncBadge('syncing', 'Syncing...');
 
-        // 1. Primary shared master register document (strict path: /artifacts/{appId}/public/data/...)
         const portalDocRef = doc(cloudDb, 'artifacts', cloudAppId, 'public', 'data', 'rtu_op_portal_state', 'master_register');
         await setDoc(portalDocRef, {
           payloadJson: serialized,
@@ -7332,7 +7381,6 @@
           totalPatients: Array.isArray(stateObj.patients) ? stateObj.patients.length : 0
         });
 
-        // 2. Also mirror each patient record individually under public/data/rtu_patients for granular cloud durability
         try {
           if (Array.isArray(stateObj.patients) && stateObj.patients.length > 0 && stateObj.patients.length <= 450) {
             const batch = writeBatch(cloudDb);
@@ -7352,9 +7400,7 @@
             });
             await batch.commit();
           }
-        } catch (batchErr) {
-          // Master document already succeeded; individual mirror is secondary
-        }
+        } catch (batchErr) {}
 
         lastSyncedPayloadHash = serialized;
         updateCloudSyncBadge('synced', 'Cloud Live');
@@ -7415,7 +7461,6 @@
     window.pullLatestCloudStateNow = fetchLatestCloudStateNow;
 
     async function initCloudStorageSync() {
-      // Authenticate first before attaching Firestore queries
       try {
         if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
           const cred = await signInWithCustomToken(cloudAuth, __initial_auth_token);
@@ -7437,7 +7482,6 @@
       try {
         const portalDocRef = doc(cloudDb, 'artifacts', cloudAppId, 'public', 'data', 'rtu_op_portal_state', 'master_register');
 
-        // 1. Immediately fetch cloud data first so a fresh device never overwrites laptop records with seed data
         try {
           const initialSnap = await getDoc(portalDocRef);
           if (initialSnap.exists() && initialSnap.data() && typeof initialSnap.data().payloadJson === 'string') {
@@ -7445,7 +7489,6 @@
             applyCloudPayloadToLocal(initialSnap.data().payloadJson, initialSnap.data().updatedAtMs || 0);
             updateCloudSyncBadge('synced', 'Cloud Live');
           } else {
-            // Cloud is completely empty; upload initial state
             hasReceivedInitialCloudSnapshot = true;
             await writePortalStateToCloud(appState, false);
           }
@@ -7453,7 +7496,6 @@
           console.warn('Initial cloud read notice:', firstFetchErr);
         }
 
-        // 2. Subscribe to real-time updates so any change on laptop appears instantly on mobile/TV/other laptops
         onSnapshot(
           portalDocRef,
           (snap) => {
@@ -7475,7 +7517,6 @@
           }
         );
 
-        // 3. Re-sync automatically when switching back to the browser tab or regaining internet
         document.addEventListener('visibilitychange', () => {
           if (document.visibilityState === 'visible') {
             fetchLatestCloudStateNow(false);
