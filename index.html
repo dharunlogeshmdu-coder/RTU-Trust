@@ -882,6 +882,12 @@
         </div>
 
         <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5 xl:pb-0 shrink-0">
+          <!-- Live Cloud Sync Status Badge -->
+          <div id="cloud-sync-badge" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-[11px] font-mono font-bold text-emerald-400 whitespace-nowrap shrink-0" title="Real-Time Cloud Storage Sync Status">
+            <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span id="cloud-sync-label">Connecting Cloud...</span>
+          </div>
+
           <div class="hidden xl:flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-[#093E78]/35 border border-slate-200/70 dark:border-[#093E78]/60 text-xs font-mono font-semibold text-slate-700 dark:text-sky-200 whitespace-nowrap shrink-0">
             <svg class="w-3.5 h-3.5 text-[#A3E635] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <span id="live-clock">--:--:--</span>
@@ -1982,11 +1988,15 @@
 
           <div class="portal-card rounded-2xl p-6 space-y-4">
             <div>
-              <h3 class="text-base font-bold text-slate-900 dark:text-white">Offline Data Backup &amp; Restore (JSON)</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400">All patient OP cards, doctor rosters, tokens, daily clinical notes, and attendance dates are saved automatically in this browser.</p>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">Cloud Storage Sync &amp; JSON Backup</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">All patient OP cards, doctor rosters, tokens, daily clinical notes, and attendance dates sync automatically across all connected devices in real time.</p>
             </div>
 
             <div class="flex flex-wrap gap-3">
+              <button onclick="forcePushCloudSync()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center gap-1.5 shadow">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                Sync Now to Cloud
+              </button>
               <button onclick="downloadJSONBackup()" class="px-4 py-2.5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-xs font-extrabold">
                 Download Full Backup (.JSON)
               </button>
@@ -3157,12 +3167,27 @@
       return seeded;
     }
 
+    // Cloud Sync Hook (assigned by Firebase module script below)
+    window.pushStateToCloudStorage = null;
+    let isApplyingRemoteCloudSnapshot = false;
+
     function saveState() {
       try {
         appState.lastActiveDateISO = getTodayISO();
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        if (!isApplyingRemoteCloudSnapshot && typeof window.pushStateToCloudStorage === 'function') {
+          window.pushStateToCloudStorage(appState);
+        }
       } catch (e) {
-        console.error('Failed to save localStorage:', e);
+        console.error('Failed to save state:', e);
+      }
+    }
+
+    function forcePushCloudSync() {
+      if (typeof window.pushStateToCloudStorage === 'function') {
+        window.pushStateToCloudStorage(appState, true);
+      } else {
+        showToast('Cloud connection is still initializing. Please try again in a moment.', 'warning');
       }
     }
 
@@ -7302,6 +7327,159 @@
       refreshAllViews();
       switchTab('dashboard');
     };
+  </script>
+
+  <!-- ==================== REAL-TIME CLOUD STORAGE MODULE (FIREBASE FIRESTORE & ANONYMOUS AUTH) ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDhX2Hadc1SHb-bzGrgDCiQeF6Y3Z8q24Y",
+      authDomain: "dharun-4bf56.firebaseapp.com",
+      projectId: "dharun-4bf56",
+      storageBucket: "dharun-4bf56.firebasestorage.app",
+      messagingSenderId: "178710014495",
+      appId: "1:178710014495:web:54d6d01138b76c7912c32a"
+    };
+
+    const cloudAppId = typeof __app_id !== 'undefined' ? __app_id : 'rtu-physio-op-g-kallupatti';
+    const firebaseApp = initializeApp(firebaseConfig);
+    const cloudAuth = getAuth(firebaseApp);
+    const cloudDb = getFirestore(firebaseApp);
+
+    let isCloudSyncReady = false;
+    let cloudActorId = 'rtu-local-desk';
+    let lastSyncedPayloadHash = '';
+    let hasReceivedInitialCloudSnapshot = false;
+
+    function updateCloudSyncBadge(status, labelText) {
+      const dot = document.getElementById('cloud-sync-dot');
+      const label = document.getElementById('cloud-sync-label');
+      const badge = document.getElementById('cloud-sync-badge');
+      if (!dot || !label || !badge) return;
+
+      label.textContent = labelText;
+      if (status === 'synced') {
+        dot.className = 'w-2 h-2 rounded-full bg-[#A3E635]';
+        badge.className = 'flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-[11px] font-mono font-bold text-[#A3E635] whitespace-nowrap shrink-0';
+      } else if (status === 'syncing') {
+        dot.className = 'w-2 h-2 rounded-full bg-sky-400 animate-ping';
+        badge.className = 'flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-sky-500/15 border border-sky-400/35 text-[11px] font-mono font-bold text-sky-300 whitespace-nowrap shrink-0';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        badge.className = 'flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-amber-500/15 border border-amber-400/35 text-[11px] font-mono font-bold text-amber-300 whitespace-nowrap shrink-0';
+      }
+    }
+
+    async function writePortalStateToCloud(stateObj, manualTrigger = false) {
+      if (!isCloudSyncReady) return;
+      try {
+        const serialized = JSON.stringify(stateObj);
+        if (!manualTrigger && serialized === lastSyncedPayloadHash) return;
+
+        updateCloudSyncBadge('syncing', 'Syncing...');
+        const portalDocRef = doc(cloudDb, 'artifacts', cloudAppId, 'public', 'data', 'rtu_op_portal_state', 'master_register');
+
+        await setDoc(portalDocRef, {
+          payloadJson: serialized,
+          updatedAtMs: Date.now(),
+          updatedByUid: cloudActorId,
+          activeDateISO: stateObj.lastActiveDateISO || getTodayISO()
+        });
+
+        lastSyncedPayloadHash = serialized;
+        updateCloudSyncBadge('synced', 'Cloud Live');
+        if (manualTrigger && typeof showToast === 'function') {
+          showToast('All OP records, tokens & attendance synced to Cloud Storage!', 'success');
+        }
+      } catch (err) {
+        console.warn('Cloud Storage write notice:', err && err.message ? err.message : err);
+        updateCloudSyncBadge('error', 'Local + Offline');
+        if (manualTrigger && typeof showToast === 'function') {
+          showToast('Cloud write blocked by Firestore rules — data is safely saved locally.', 'warning');
+        }
+      }
+    }
+
+    window.pushStateToCloudStorage = writePortalStateToCloud;
+
+    async function initCloudStorageSync() {
+      // Attempt Firebase Auth silently; if Authentication isn't enabled in Firebase Console (auth/configuration-not-found),
+      // proceed directly with Firestore public cloud sync without throwing console errors.
+      try {
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(cloudAuth, __initial_auth_token);
+          if (cred && cred.user) cloudActorId = cred.user.uid;
+        } else {
+          const cred = await signInAnonymously(cloudAuth);
+          if (cred && cred.user) cloudActorId = cred.user.uid;
+        }
+      } catch (authErr) {
+        // Fallback cleanly to direct Firestore sync when Firebase Auth provider is not configured
+        cloudActorId = 'rtu-desk-' + (localStorage.getItem('rtu_device_id') || (() => {
+          const id = Math.random().toString(36).slice(2, 10);
+          localStorage.setItem('rtu_device_id', id);
+          return id;
+        })());
+      }
+
+      isCloudSyncReady = true;
+
+      try {
+        const portalDocRef = doc(cloudDb, 'artifacts', cloudAppId, 'public', 'data', 'rtu_op_portal_state', 'master_register');
+
+        onSnapshot(
+          portalDocRef,
+          (snap) => {
+            if (snap.exists()) {
+              const data = snap.data();
+              if (data && typeof data.payloadJson === 'string') {
+                if (data.payloadJson !== lastSyncedPayloadHash) {
+                  try {
+                    const remoteState = JSON.parse(data.payloadJson);
+                    if (remoteState && Array.isArray(remoteState.patients)) {
+                      if (!Array.isArray(remoteState.staff)) remoteState.staff = buildDefaultStaff();
+                      if (!Array.isArray(remoteState.holidays)) remoteState.holidays = [];
+                      if (!remoteState.settings) remoteState.settings = buildOfficialRTUSettings();
+
+                      const today = getTodayISO();
+                      if (remoteState.lobbyCall && remoteState.lobbyCall.date && remoteState.lobbyCall.date !== today) {
+                        remoteState.lobbyCall = null;
+                      }
+
+                      lastSyncedPayloadHash = data.payloadJson;
+                      isApplyingRemoteCloudSnapshot = true;
+                      appState = remoteState;
+                      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                      refreshAllViews();
+                      isApplyingRemoteCloudSnapshot = false;
+                    }
+                  } catch (parseErr) {
+                    console.warn('Skipped malformed cloud snapshot:', parseErr);
+                  }
+                }
+                hasReceivedInitialCloudSnapshot = true;
+                updateCloudSyncBadge('synced', 'Cloud Live');
+              }
+            } else if (!hasReceivedInitialCloudSnapshot) {
+              hasReceivedInitialCloudSnapshot = true;
+              writePortalStateToCloud(appState, false);
+            }
+          },
+          (error) => {
+            console.warn('Cloud Firestore listener notice:', error && error.message ? error.message : error);
+            updateCloudSyncBadge('error', 'Local Mode');
+          }
+        );
+      } catch (dbErr) {
+        console.warn('Firestore initialization notice:', dbErr);
+        updateCloudSyncBadge('error', 'Local Mode');
+      }
+    }
+
+    initCloudStorageSync();
   </script>
 </body>
 </html>
