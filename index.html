@@ -521,11 +521,11 @@
 </head>
 <body class="bg-slate-100 text-slate-900 dark:bg-[#0B0B0C] dark:text-slate-100 min-h-screen pb-20 lg:pb-0 selection:bg-[#A3E635] selection:text-[#0B0B0C]">
 
-  <!-- ==================== FULL-SCREEN FROSTED-GLASS LOGIN LOCK SCREEN (PASSWORD: 2525) ==================== -->
-  <div id="login-lock-screen" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#0B0B0C]/92 backdrop-blur-2xl" style="background-image: radial-gradient(circle at 18% 20%, rgba(9, 62, 120, 0.58) 0%, transparent 48%), radial-gradient(circle at 82% 82%, rgba(163, 230, 53, 0.2) 0%, transparent 44%);">
-    <div id="login-card-box" class="w-full max-w-md rounded-3xl bg-gradient-to-br from-[#093E78]/55 via-[#0B0B0C]/90 to-[#093E78]/35 backdrop-blur-2xl border border-[#A3E635]/40 p-6 sm:p-8 shadow-2xl space-y-6">
-      <div class="text-center space-y-2.5">
-        <div class="w-24 h-24 mx-auto rounded-2xl overflow-hidden ring-2 ring-[#A3E635] shadow-lg glow-lime bg-[#0B0B0C]">
+  <!-- ==================== FULL-SCREEN FROSTED-GLASS LOGIN, GOOGLE SIGN-IN & STAFF REGISTRATION SCREEN ==================== -->
+  <div id="login-lock-screen" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#0B0B0C]/92 backdrop-blur-2xl overflow-y-auto" style="background-image: radial-gradient(circle at 18% 20%, rgba(9, 62, 120, 0.58) 0%, transparent 48%), radial-gradient(circle at 82% 82%, rgba(163, 230, 53, 0.2) 0%, transparent 44%);">
+    <div id="login-card-box" class="w-full max-w-md rounded-3xl bg-gradient-to-br from-[#093E78]/55 via-[#0B0B0C]/90 to-[#093E78]/35 backdrop-blur-2xl border border-[#A3E635]/40 p-5 sm:p-7 shadow-2xl space-y-5 my-auto">
+      <div class="text-center space-y-2">
+        <div class="w-20 h-20 mx-auto rounded-2xl overflow-hidden ring-2 ring-[#A3E635] shadow-lg glow-lime bg-[#0B0B0C]">
           <svg viewBox="0 0 512 512" class="w-full h-full" aria-label="Reaching the Unreached (RTU) Logo">
             <defs>
               <linearGradient id="rtuLoginBg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -556,59 +556,138 @@
             </g>
           </svg>
         </div>
-        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#093E78]/65 border border-sky-400/30 text-[10px] font-mono font-bold text-sky-300">
+        <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#093E78]/65 border border-sky-400/30 text-[10px] font-mono font-bold text-sky-300">
           G. Kallupatti, Genguvarpatti • Society Reg. 42/1978
         </div>
-        <h1 class="text-lg sm:text-xl font-extrabold text-white tracking-tight leading-snug">
-          Reaching the Unreached (RTU) — Health &amp; Physiotherapy Centre
+        <h1 class="text-base sm:text-lg font-extrabold text-white tracking-tight leading-snug">
+          Reaching the Unreached (RTU) — Physiotherapy OP Portal
         </h1>
-        <p class="text-xs font-semibold text-[#A3E635]">
-          Physiotherapy OP &amp; Patient Records Portal
-        </p>
       </div>
 
-      <form onsubmit="handlePortalLogin(event)" class="space-y-4">
-        <div>
-          <label for="portal-login-password" class="block text-[11px] font-bold uppercase tracking-wider text-sky-200 mb-1.5">
-            Enter OP Reception Access Password
-          </label>
-          <div class="relative">
+      <!-- Mode Switcher: Sign In vs. Register New Staff -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-[#0B0B0C]/80 border border-[#093E78]">
+        <button type="button" id="auth-tab-login-btn" onclick="switchAuthScreenTab('login')" class="py-2 px-3 rounded-xl text-xs font-extrabold bg-[#A3E635] text-[#0B0B0C] transition-all">
+          Sign In / Admin
+        </button>
+        <button type="button" id="auth-tab-register-btn" onclick="switchAuthScreenTab('register')" class="py-2 px-3 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition-all">
+          Register Staff Access
+        </button>
+      </div>
+
+      <!-- SIGN IN PANEL -->
+      <div id="auth-panel-login" class="space-y-3.5">
+        <form onsubmit="handlePortalLogin(event)" class="space-y-3">
+          <div>
+            <label for="portal-login-email" class="block text-[10px] font-bold uppercase tracking-wider text-sky-200 mb-1">
+              User ID / Email (or Quick PIN)
+            </label>
             <input
-              type="password"
-              id="portal-login-password"
-              inputmode="numeric"
-              required
-              autofocus
-              autocomplete="off"
-              placeholder="••••"
-              class="w-full px-4 py-3.5 pr-12 rounded-2xl bg-[#0B0B0C]/85 border border-[#093E78] focus:border-[#A3E635] focus:ring-2 focus:ring-[#A3E635]/30 outline-none text-white text-center text-lg font-mono tracking-[0.35em] transition-all"
+              type="text"
+              id="portal-login-email"
+              autocomplete="username"
+              placeholder="dharunlogeshmdu@gmail.com"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0B0C]/85 border border-[#093E78] focus:border-[#A3E635] outline-none text-white text-xs sm:text-sm font-medium transition-all"
             />
-            <button
-              type="button"
-              onclick="toggleLoginPasswordVisibility()"
-              id="login-eye-btn"
-              title="Show / Hide Password"
-              class="absolute inset-y-0 right-0 px-3.5 flex items-center text-slate-400 hover:text-[#A3E635] transition-colors"
-            >
-              <svg id="login-eye-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-              <svg id="login-eye-closed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>
-            </button>
           </div>
-          <p id="portal-login-error" class="hidden text-center text-xs font-bold text-rose-400 mt-2">
-            Incorrect password! Please enter valid RTU OP access password.
-          </p>
+
+          <div>
+            <label for="portal-login-password" class="block text-[10px] font-bold uppercase tracking-wider text-sky-200 mb-1">
+              Password *
+            </label>
+            <div class="relative">
+              <input
+                type="password"
+                id="portal-login-password"
+                required
+                autofocus
+                autocomplete="current-password"
+                placeholder="••••"
+                class="w-full px-4 py-2.5 pr-11 rounded-xl bg-[#0B0B0C]/85 border border-[#093E78] focus:border-[#A3E635] focus:ring-2 focus:ring-[#A3E635]/30 outline-none text-white text-sm font-mono tracking-widest transition-all"
+              />
+              <button
+                type="button"
+                onclick="toggleLoginPasswordVisibility()"
+                id="login-eye-btn"
+                title="Show / Hide Password"
+                class="absolute inset-y-0 right-0 px-3 flex items-center text-slate-400 hover:text-[#A3E635] transition-colors"
+              >
+                <svg id="login-eye-open" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                <svg id="login-eye-closed" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="portal-login-error" class="hidden p-2.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-center text-xs font-bold text-rose-300">
+            Invalid credentials or account awaiting Admin approval.
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3 px-5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] font-extrabold text-sm shadow-lg glow-lime flex items-center justify-center gap-2 transition-all"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"/></svg>
+            <span>Unlock RTU OP Portal</span>
+          </button>
+        </form>
+
+        <div class="relative flex py-1 items-center">
+          <div class="flex-grow border-t border-white/15"></div>
+          <span class="flex-shrink mx-3 text-[10px] font-bold uppercase tracking-wider text-slate-400">OR</span>
+          <div class="flex-grow border-t border-white/15"></div>
         </div>
 
+        <!-- Continue with Google Button -->
         <button
-          type="submit"
-          class="w-full py-3.5 px-5 rounded-2xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] font-extrabold text-sm shadow-lg glow-lime flex items-center justify-center gap-2 transition-all"
+          type="button"
+          onclick="handleContinueWithGoogle()"
+          class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs sm:text-sm shadow flex items-center justify-center gap-2.5 transition-all"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"/></svg>
-          <span>Unlock RTU OP Portal</span>
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          </svg>
+          <span>Continue with Google</span>
         </button>
-      </form>
 
-      <div class="pt-3 border-t border-white/10 text-center text-[11px] text-slate-400 space-y-0.5">
+        <!-- Direct Lobby TV Screen Mode (For Waiting Hall TV) -->
+        <button
+          type="button"
+          onclick="openLobbyTVDirectMode()"
+          class="w-full py-2 px-4 rounded-xl bg-[#093E78]/65 hover:bg-[#093E78] border border-sky-400/35 text-sky-200 font-bold text-xs flex items-center justify-center gap-2 transition-all"
+        >
+          <svg class="w-4 h-4 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <span>Open Waiting Hall Lobby TV Screen (Voice Display)</span>
+        </button>
+      </div>
+
+      <!-- NEW STAFF REGISTRATION PANEL (Requires Admin Approval) -->
+      <div id="auth-panel-register" class="hidden space-y-3">
+        <div class="p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/35 text-[11px] text-amber-200">
+          New registrations require approval from Admin (<strong>dharunlogeshmdu@gmail.com</strong>) before portal access is granted.
+        </div>
+        <form onsubmit="handleNewUserRegistration(event)" class="space-y-2.5">
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-sky-200 mb-1">Full Name &amp; Designation *</label>
+            <input type="text" id="auth-reg-name" required placeholder="e.g., Dr. R. Karthik (Physiotherapist)" class="w-full px-3.5 py-2 rounded-xl bg-[#0B0B0C]/85 border border-[#093E78] focus:border-[#A3E635] outline-none text-white text-xs sm:text-sm" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-sky-200 mb-1">Email ID *</label>
+            <input type="email" id="auth-reg-email" required placeholder="yourname@gmail.com" class="w-full px-3.5 py-2 rounded-xl bg-[#0B0B0C]/85 border border-[#093E78] focus:border-[#A3E635] outline-none text-white text-xs sm:text-sm" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-sky-200 mb-1">Create Password *</label>
+            <input type="password" id="auth-reg-password" required minlength="4" placeholder="Create password..." class="w-full px-3.5 py-2 rounded-xl bg-[#0B0B0C]/85 border border-[#093E78] focus:border-[#A3E635] outline-none text-white text-xs sm:text-sm font-mono" />
+          </div>
+          <div id="auth-reg-feedback" class="hidden p-2.5 rounded-xl text-xs font-bold text-center"></div>
+          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] font-extrabold text-xs sm:text-sm shadow-lg transition-all">
+            Submit Registration for Admin Approval
+          </button>
+        </form>
+      </div>
+
+      <div class="pt-2.5 border-t border-white/10 text-center text-[11px] text-slate-400 space-y-0.5">
         <div>Periyakulam Taluk, Theni District, Tamil Nadu – 625203</div>
         <div class="font-mono text-[10px] text-sky-300/80">Tel: 04546-236230, 236645 • FCRA: 075940008</div>
       </div>
@@ -767,6 +846,15 @@
             <span class="sidebar-label truncate">RTU Profile &amp; Backup</span>
             <span class="nav-tooltip hidden items-center px-3 py-1.5 rounded-xl bg-[#093E78] text-[#A3E635] border border-[#A3E635]/40 text-xs font-bold shadow-xl whitespace-nowrap absolute left-16 z-50 pointer-events-none">RTU Profile &amp; Backup</span>
           </button>
+
+          <button onclick="switchTab('approvals')" id="nav-approvals" data-label="Admin User Approvals" class="nav-btn relative w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl text-sm font-medium transition-all">
+            <div class="flex items-center gap-3 min-w-0">
+              <svg class="w-5 h-5 shrink-0 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              <span class="sidebar-label truncate">Admin Approvals</span>
+            </div>
+            <span id="nav-pending-users-badge" class="sidebar-label text-[11px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-amber-400 text-[#0B0B0C]">0</span>
+            <span class="nav-tooltip hidden items-center px-3 py-1.5 rounded-xl bg-[#093E78] text-[#A3E635] border border-[#A3E635]/40 text-xs font-bold shadow-xl whitespace-nowrap absolute left-16 z-50 pointer-events-none">Admin User Approvals</span>
+          </button>
         </nav>
       </div>
 
@@ -847,7 +935,7 @@
             <span class="w-2.5 h-2.5 rounded-full bg-[#A3E635] ring-2 ring-[#0B0B0C] absolute bottom-0 right-0"></span>
           </div>
           <div class="sidebar-label min-w-0 flex-1">
-            <div class="text-xs font-bold text-slate-900 dark:text-white truncate">RTU Health &amp; Physio</div>
+            <div id="sidebar-logged-user-name" class="text-xs font-bold text-slate-900 dark:text-white truncate">RTU Health &amp; Physio</div>
             <div id="sidebar-footer-reg" class="text-[10px] text-slate-500 dark:text-sky-300/80 truncate">@rtu_genguvarpatti • Reg 42/1978</div>
           </div>
         </div>
@@ -1264,6 +1352,10 @@
               </div>
 
               <div class="flex flex-wrap items-center gap-2">
+                <button onclick="enableLobbyTVAudio()" id="lobby-audio-enable-btn" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center gap-1.5 shadow transition-all">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                  <span id="lobby-audio-enable-label">TV Voice Auto-Call: Ready</span>
+                </button>
                 <button onclick="repeatLastLobbyAnnouncement()" class="px-3.5 py-2.5 rounded-xl bg-[#093E78]/65 hover:bg-[#093E78] border border-sky-400/35 text-sky-300 text-xs font-bold flex items-center gap-2 transition-all">
                   <svg class="w-4 h-4 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
                   Re-Announce Voice
@@ -1335,698 +1427,37 @@
           </div>
         </section>
 
-        <!-- ==================== TAB 2: FIRST-TIME PATIENT OP REGISTRATION & RE-OP RECORDING ==================== -->
-        <section id="tab-register" class="hidden max-w-4xl mx-auto">
-          <div class="portal-card rounded-2xl p-6 sm:p-8 border-[#093E78]">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 mb-6 border-b border-slate-200/70 dark:border-[#093E78]/50">
+        <!-- ==================== TAB 6: ADMIN USER APPROVALS (dharunlogeshmdu@gmail.com) ==================== -->
+        <section id="tab-approvals" class="hidden max-w-4xl mx-auto space-y-6">
+          <div class="portal-card rounded-2xl p-6 border-[#A3E635]/40 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200/70 dark:border-[#093E78]/50">
               <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-[#A3E635]">New OP &amp; Returning Re-OP Desk • G. Kallupatti</span>
-                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">RTU Physiotherapy OP Registration &amp; Re-OP Entry</h2>
-                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Choose an already-registered patient in the <strong>Re-OP Choose Option</strong> below to record today's individual OP visit &amp; In-Time, or fill the form for a brand-new OP registration.</p>
+                <span class="text-[11px] font-bold uppercase tracking-widest text-[#A3E635]">Admin Access Control • dharunlogeshmdu@gmail.com</span>
+                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">Staff Registrations &amp; Google Account Approvals</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Registered staff members and Google Sign-In users can only access the RTU Physiotherapy OP Portal after Admin approval.</p>
               </div>
-              <div class="flex flex-wrap items-center gap-2 shrink-0">
-                <button type="button" onclick="printTotalDetailedReport({ mode: 'date', date: getTodayISO() })" class="px-3.5 py-2.5 rounded-xl bg-[#093E78] hover:bg-[#155BA8] border border-sky-400/35 text-white text-xs font-bold">
-                  Print Today's OP Report
-                </button>
-                <div class="px-4 py-2 rounded-2xl bg-[#093E78]/55 border border-[#A3E635]/40 text-right">
-                  <span class="block text-[10px] font-bold uppercase tracking-wider text-[#A3E635]">Next New OP No.</span>
-                  <span id="preview-next-op" class="text-base font-mono font-extrabold text-slate-900 dark:text-white">RTU-OP-1007</span>
-                </div>
-              </div>
+              <span id="approvals-admin-status-pill" class="px-3 py-1.5 rounded-xl bg-[#093E78] text-[#A3E635] font-mono text-xs font-extrabold">
+                Admin Session
+              </span>
             </div>
 
-            <!-- Dedicated Choose Registered Patient for Re-OP Card -->
-            <div class="p-4 rounded-2xl bg-[#093E78]/35 border border-[#A3E635]/45 mb-6 space-y-3">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                  <span class="text-[10px] font-bold uppercase tracking-widest text-[#A3E635]">Already Registered Member • Re-OP Entry</span>
-                  <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Choose Registered Person to Record Re-OP Today</h3>
-                </div>
-                <span class="text-[11px] font-mono text-sky-300">Logs today's individual OP visit &amp; token</span>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
-                <div class="sm:col-span-8">
-                  <select
-                    id="register-reop-patient-select"
-                    onchange="previewSelectedReOpPatient(this.value)"
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#0B0B0C]/90 border border-slate-200 dark:border-[#A3E635]/45 focus:border-[#A3E635] outline-none text-xs sm:text-sm font-semibold"
-                  >
-                    <option value="">-- Choose Already-Registered OP Patient for Re-OP --</option>
-                  </select>
-                </div>
-                <div class="sm:col-span-4">
-                  <button
-                    type="button"
-                    onclick="recordReOpFromRegisterDropdown()"
-                    class="w-full py-2.5 px-4 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] font-extrabold text-xs sm:text-sm shadow-lg transition-all"
-                  >
-                    Record Re-OP Today
-                  </button>
-                </div>
-              </div>
-
-              <div id="register-reop-selected-preview" class="hidden"></div>
+            <div id="approvals-locked-notice" class="hidden p-4 rounded-2xl bg-rose-500/15 border border-rose-500/40 text-xs text-rose-300 font-semibold">
+              Only the Administrator (<strong>dharunlogeshmdu@gmail.com</strong>) can approve or revoke staff accounts. Please sign in with the Admin ID to manage approvals.
             </div>
 
-            <form id="new-patient-form" onsubmit="handleNewPatientSubmit(event)" class="space-y-5">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div class="sm:col-span-2">
-                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Patient Full Name * (Or type letters to search existing RTU OP members for Re-OP)</label>
-                  <input
-                    type="text"
-                    id="reg-name"
-                    required
-                    autocomplete="off"
-                    oninput="handleRegReopAutocomplete(this.value)"
-                    placeholder="Start typing patient name (e.g., Lakshmi, Rajendran, Selvam)..."
-                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-sm font-medium"
-                  />
-                  <div id="reg-reop-suggestions" class="mt-2.5 space-y-2"></div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-3">
-                  <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Age (Years) *</label>
-                    <input type="number" id="reg-age" min="1" max="120" required placeholder="e.g., 54" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-sm font-mono" />
-                  </div>
-                  <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Gender *</label>
-                    <select id="reg-gender" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-sm">
-                      <option value="Female">Female</option>
-                      <option value="Male">Male</option>
-                      <option value="Other">Other</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Mobile / Contact Number *</label>
-                  <input
-                    type="tel"
-                    id="reg-phone"
-                    required
-                    oninput="handleRegReopAutocomplete(this.value)"
-                    placeholder="e.g., 98421 44510"
-                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-sm font-mono"
-                  />
-                </div>
-
-                <div>
-                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Injury / Problem Name &amp; Physiotherapy Wing *</label>
-                  <input
-                    type="text"
-                    id="reg-condition"
-                    list="injury-problem-presets"
-                    required
-                    placeholder="Select or type Injury / Problem (e.g., Bone Breaking / Fracture, Pulse / Nerve Weakness)..."
-                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-sm font-medium"
-                  />
-                  <datalist id="injury-problem-presets">
-                    <option value="Fracture / Bone Breaking Rehab"></option>
-                    <option value="Pulse / Nerve Deficit & Electrotherapy"></option>
-                    <option value="Lumbar Spondylosis / Low Back Pain"></option>
-                    <option value="Cervical Spondylosis / Neck Pain"></option>
-                    <option value="Osteoarthritis Knee Rehab"></option>
-                    <option value="Frozen Shoulder / Periarthritis"></option>
-                    <option value="Ligament Tear / Ankle & Knee Sprain"></option>
-                    <option value="Joint Dislocation & Post-Cast Stiffness"></option>
-                    <option value="Post-Stroke Neuro Rehabilitation"></option>
-                    <option value="Post-Fracture / Ortho Mobilization"></option>
-                    <option value="Bell's Palsy / Facial Electrotherapy"></option>
-                    <option value="General Electrotherapy & IFT"></option>
-                  </datalist>
-                  <div class="flex flex-wrap gap-1 mt-1.5">
-                    <button type="button" onclick="setRegInjuryPreset('Fracture / Bone Breaking Rehab')" class="px-2 py-0.5 rounded bg-[#093E78]/45 hover:bg-[#093E78] text-sky-300 text-[10px] font-semibold">+ Fracture / Breaking</button>
-                    <button type="button" onclick="setRegInjuryPreset('Pulse / Nerve Deficit & Electrotherapy')" class="px-2 py-0.5 rounded bg-[#093E78]/45 hover:bg-[#093E78] text-sky-300 text-[10px] font-semibold">+ Pulse / Nerve Issue</button>
-                    <button type="button" onclick="setRegInjuryPreset('Ligament Tear / Ankle & Knee Sprain')" class="px-2 py-0.5 rounded bg-[#093E78]/45 hover:bg-[#093E78] text-sky-300 text-[10px] font-semibold">+ Ligament / Sprain</button>
-                    <button type="button" onclick="setRegInjuryPreset('Lumbar Spondylosis / Low Back Pain')" class="px-2 py-0.5 rounded bg-[#093E78]/45 hover:bg-[#093E78] text-sky-300 text-[10px] font-semibold">+ Back Pain</button>
-                  </div>
-                </div>
-
-                <div>
-                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Assign Consulting Doctor &amp; Room *</label>
-                  <select id="reg-doctor-select" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-sm"></select>
-                </div>
-
-                <div class="sm:col-span-2">
-                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Village / Town / Address * (150+ Villages across Theni, Madurai &amp; Dindigul)</label>
-                    <div class="flex flex-wrap gap-1">
-                      <button type="button" onclick="setRegVillagePreset('G. Kallupatti, Periyakulam Taluk, Theni Dist.')" class="px-2 py-0.5 rounded bg-[#093E78]/45 hover:bg-[#093E78] text-sky-300 text-[10px] font-semibold">G. Kallupatti</button>
-                      <button type="button" onclick="setRegVillagePreset('Genguvarpatti, Periyakulam Taluk, Theni Dist.')" class="px-2 py-0.5 rounded bg-[#093E78]/45 hover:bg-[#093E78] text-sky-300 text-[10px] font-semibold">Genguvarpatti</button>
-                      <button type="button" onclick="setRegVillagePreset('Periyakulam, Theni District')" class="px-2 py-0.5 rounded bg-[#093E78]/45 hover:bg-[#093E78] text-sky-300 text-[10px] font-semibold">Periyakulam</button>
-                      <button type="button" onclick="setRegVillagePreset('Batlagundu, Dindigul District')" class="px-2 py-0.5 rounded bg-[#093E78]/45 hover:bg-[#093E78] text-sky-300 text-[10px] font-semibold">Batlagundu</button>
-                      <button type="button" onclick="setRegVillagePreset('Usilampatti Area, Madurai District')" class="px-2 py-0.5 rounded bg-[#093E78]/45 hover:bg-[#093E78] text-sky-300 text-[10px] font-semibold">Usilampatti</button>
-                    </div>
-                  </div>
-                  <input type="text" id="reg-address" required placeholder="e.g., G. Kallupatti / Genguvarpatti, Periyakulam Taluk, Theni Dist." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-sm" />
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Clinical Notes / Prescribed Modality (IFT, Ultrasound, TENS, Traction, Exercise)</label>
-                <textarea id="reg-notes" rows="2" placeholder="e.g., IFT + Short Wave Diathermy for 10 days, Quadriceps strengthening..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-sm"></textarea>
-              </div>
-
-              <div class="p-4 rounded-2xl bg-[#093E78]/30 border border-[#A3E635]/35 flex items-center justify-between gap-4">
-                <label class="flex items-center gap-3 cursor-pointer">
-                  <input type="checkbox" id="reg-checkin-today" checked class="w-5 h-5 rounded accent-[#A3E635]" />
-                  <div>
-                    <span class="block text-sm font-bold text-slate-900 dark:text-white">Log Day 1 Attendance &amp; Issue Lobby Token Immediately</span>
-                    <span class="block text-xs text-slate-500 dark:text-slate-400">Generates a daily Token # and places the patient in today's OP Register.</span>
-                  </div>
-                </label>
-              </div>
-
-              <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
-                <button type="button" onclick="switchTab('dashboard')" class="px-5 py-3 rounded-xl border border-slate-200 dark:border-[#093E78]/70 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-[#093E78]/30 transition-colors">
-                  Cancel
-                </button>
-                <button type="submit" class="px-6 py-3 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] font-extrabold text-sm shadow-lg transition-all">
-                  Register New OP &amp; Issue Token
-                </button>
-              </div>
-            </form>
-          </div>
-        </section>
-
-        <!-- ==================== TAB 3: COMPLETE ACTIVE PATIENT DIRECTORY & INDIVIDUAL DAILY ATTENDANCE LEDGER ==================== -->
-        <section id="tab-directory" class="hidden space-y-6">
-          <div class="portal-card rounded-2xl p-5 sm:p-6">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
-              <div>
-                <h2 class="text-lg font-bold text-slate-900 dark:text-white">Active Patient Directory &amp; Individual Daily Attendance Ledger</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400">View each active patient's individual daily OP visits (Date, Token, Re-OP/New OP, In &amp; Out Time, Treatments, Progress) and print their <strong>Individual Daily Attendance Report</strong>.</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  id="dir-toggle-all-boxes-btn"
-                  onclick="toggleAllDirectoryClinicalBoxes()"
-                  class="px-3.5 py-2.5 rounded-xl bg-[#093E78]/65 hover:bg-[#093E78] border border-sky-400/35 text-sky-200 text-xs font-bold flex items-center justify-center gap-1.5 transition-all"
-                  title="Hide or Show all Latest Session & Attendance boxes in the directory"
-                >
-                  <svg class="w-4 h-4 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/></svg>
-                  <span id="dir-toggle-all-boxes-label">Hide All Session Boxes</span>
-                </button>
-                <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60">
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">History Date:</span>
-                  <input
-                    type="date"
-                    id="directory-history-date"
-                    onchange="renderDirectory()"
-                    title="Filter & view patient attendance on a specific date"
-                    class="bg-transparent text-xs font-mono font-bold text-[#A3E635] outline-none"
-                  />
-                  <button onclick="clearDirectoryHistoryDate()" id="dir-date-clear-btn" class="hidden text-[10px] font-bold text-rose-400 hover:underline ml-1">Clear</button>
-                </div>
-                <button onclick="printDirectoryFilteredView()" class="px-3.5 py-2.5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all shadow">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                  Print Filtered / Date Report
-                </button>
-                <button onclick="printTotalDetailedReport({ mode: 'all', statusFilter: 'ACTIVE' })" class="px-3.5 py-2.5 rounded-xl bg-[#093E78] hover:bg-[#155BA8] border border-sky-400/35 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-all">
-                  Print Total Active Report
-                </button>
-                <input
-                  type="text"
-                  id="directory-search"
-                  oninput="renderDirectory()"
-                  placeholder="Search Name, OP ID, Phone..."
-                  class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-xs sm:text-sm min-w-[180px]"
-                />
-                <select id="directory-condition-filter" onchange="renderDirectory()" class="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-xs sm:text-sm">
-                  <option value="ALL">All Conditions</option>
-                  <option value="Lumbar">Lumbar / Back Pain</option>
-                  <option value="Cervical">Cervical / Neck Pain</option>
-                  <option value="Knee">Knee / Ortho</option>
-                  <option value="Shoulder">Shoulder</option>
-                  <option value="Stroke">Neuro / Stroke</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse mobile-card-table">
-                <thead>
-                  <tr class="border-b border-slate-200/70 dark:border-[#093E78]/50 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-sky-300 bg-slate-50/70 dark:bg-[#093E78]/25">
-                    <th class="py-3.5 px-4 w-36">Order &amp; OP ID</th>
-                    <th class="py-3.5 px-4">Active Patient &amp; Individual Daily Visits (In / Out)</th>
-                    <th class="py-3.5 px-4 w-64">Quick Row Actions</th>
-                    <th class="py-3.5 px-4 w-44">Condition</th>
-                    <th class="py-3.5 px-4 w-28">Visited</th>
-                    <th class="py-3.5 px-4 w-36">Days Not Come</th>
-                  </tr>
-                </thead>
-                <tbody id="directory-tbody" class="divide-y divide-slate-200/60 dark:divide-[#093E78]/30 text-sm"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- ==================== TAB 3B: FINISHED / DISCHARGED PATIENTS ARCHIVE ==================== -->
-        <section id="tab-finished" class="hidden space-y-6">
-          <div class="portal-card rounded-2xl p-5 sm:p-6">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
-              <div>
-                <span class="text-[10px] font-bold uppercase tracking-widest text-[#A3E635]">Completed &amp; Inactive OP Archive</span>
-                <h2 class="text-lg font-bold text-slate-900 dark:text-white mt-0.5">Finished / Discharged Patients Archive</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Print individual discharge reports or a total archive report of all finished patients.</p>
-              </div>
-              <div class="flex flex-wrap gap-2">
-                <button onclick="printTotalDetailedReport({ mode: 'all', statusFilter: 'FINISHED' })" class="px-4 py-2.5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all shadow">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                  Print Finished Total Report
-                </button>
-                <input
-                  type="text"
-                  id="finished-search"
-                  oninput="renderFinishedDirectory()"
-                  placeholder="Search Name, OP ID, Phone..."
-                  class="px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-sm min-w-[200px]"
-                />
-                <select id="finished-reason-filter" onchange="renderFinishedDirectory()" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-sm">
-                  <option value="ALL">All Finish Reasons</option>
-                  <option value="Recovered">Recovered</option>
-                  <option value="Not Came > 2 Weeks">Not Came &gt; 2 Weeks</option>
-                  <option value="Stopped Treatment">Stopped Treatment</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse mobile-card-table">
-                <thead>
-                  <tr class="border-b border-slate-200/70 dark:border-[#093E78]/50 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-sky-300 bg-slate-50/70 dark:bg-[#093E78]/25">
-                    <th class="py-3.5 px-4">OP ID</th>
-                    <th class="py-3.5 px-4">Patient Name</th>
-                    <th class="py-3.5 px-4">Condition</th>
-                    <th class="py-3.5 px-4">Finish Reason</th>
-                    <th class="py-3.5 px-4">Attended / Days Absent</th>
-                    <th class="py-3.5 px-4">Finished On</th>
-                    <th class="py-3.5 px-4 text-right">Actions &amp; Print</th>
-                  </tr>
-                </thead>
-                <tbody id="finished-tbody" class="divide-y divide-slate-200/60 dark:divide-[#093E78]/30 text-sm"></tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <!-- ==================== TAB 3C: DOCTORS, PHYSIOTHERAPISTS & STAFF ROSTER ==================== -->
-        <section id="tab-staff" class="hidden space-y-6">
-          <div class="portal-card rounded-2xl p-6 border-[#093E78]">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-              <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-[#A3E635]">Room &amp; Duty Roster Management</span>
-                <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-0.5">Add Doctor, Physiotherapist or OP Staff</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Assign room numbers to doctors so patients can be routed and announced by voice on the OP Lobby screen.</p>
-              </div>
-              <button onclick="printStaffRosterReport()" class="px-4 py-2.5 rounded-xl bg-[#093E78] hover:bg-[#155BA8] border border-sky-400/35 text-white text-xs font-bold flex items-center gap-1.5 shrink-0">
-                <svg class="w-4 h-4 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                Print Staff &amp; Room Roster
-              </button>
-            </div>
-
-            <form id="add-staff-form" onsubmit="handleAddStaff(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
-              <div>
-                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Doctor / Staff Name *</label>
-                <input type="text" id="staff-name" required placeholder="e.g., Dr. K. Ramanathan" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-sm" />
-              </div>
-
-              <div>
-                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Role / Designation *</label>
-                <select id="staff-role" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-sm">
-                  <option value="Chief Physiotherapist">Chief Physiotherapist</option>
-                  <option value="Senior Physiotherapist">Senior Physiotherapist</option>
-                  <option value="Neuro Physiotherapist">Neuro Physiotherapist</option>
-                  <option value="Ortho Consultant Doctor">Ortho Consultant Doctor</option>
-                  <option value="Junior Physiotherapist">Junior Physiotherapist</option>
-                  <option value="OP Reception & Token Staff">OP Reception &amp; Token Staff</option>
-                </select>
-              </div>
-
-              <div>
-                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Assigned Room No. *</label>
-                <input type="text" id="staff-room" required placeholder="e.g., Room 01" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-sm font-mono" />
-              </div>
-
-              <div>
-                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Qualification &amp; Shift</label>
-                <input type="text" id="staff-qual" placeholder="MPT (Ortho) • 9AM–5PM" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-sm" />
-              </div>
-
-              <div>
-                <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] font-extrabold text-sm shadow-lg glow-lime transition-all">
-                  + Add to Roster
-                </button>
-              </div>
-            </form>
-          </div>
-
-          <div class="portal-card rounded-2xl p-6">
-            <div class="flex items-center justify-between mb-4">
-              <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">RTU Doctors &amp; Physiotherapy Staff Directory</h3>
-              <span id="staff-count-badge" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#093E78] text-[#A3E635]">0 Members</span>
-            </div>
-            <div id="staff-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-          </div>
-        </section>
-
-        <!-- ==================== TAB 4: ATTENDANCE CALENDAR & DATE-WISE LOG ==================== -->
-        <section id="tab-calendar" class="hidden space-y-6">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div class="lg:col-span-7 portal-card rounded-2xl p-5 sm:p-6">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-                <div>
-                  <span class="text-xs font-bold uppercase tracking-wider text-[#A3E635]">Monthly OP Footfall</span>
-                  <h3 id="calendar-month-label" class="text-lg font-extrabold text-slate-900 dark:text-white">Month Year</h3>
-                </div>
-                <div class="flex items-center gap-2">
-                  <button onclick="printCurrentCalendarMonthTotal()" class="px-3 py-1.5 rounded-xl bg-[#093E78] hover:bg-[#155BA8] border border-sky-400/35 text-white text-xs font-bold">
-                    Print Month Total Report
-                  </button>
-                  <button onclick="changeCalendarMonth(-1)" class="p-2 rounded-xl bg-slate-100 dark:bg-[#093E78]/40 hover:bg-slate-200 dark:hover:bg-[#093E78]/70" aria-label="Previous Month">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-                  </button>
-                  <button onclick="resetCalendarToToday()" class="px-3 py-1.5 rounded-xl bg-[#A3E635] text-[#0B0B0C] text-xs font-extrabold">Today</button>
-                  <button onclick="changeCalendarMonth(1)" class="p-2 rounded-xl bg-slate-100 dark:bg-[#093E78]/40 hover:bg-slate-200 dark:hover:bg-[#093E78]/70" aria-label="Next Month">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                  </button>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold uppercase text-slate-400 mb-2">
-                <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
-              </div>
-              <div id="calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
-            </div>
-
-            <div class="lg:col-span-5 portal-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-200/70 dark:border-[#093E78]/50">
-                  <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Date Register</span>
-                    <h3 id="selected-date-heading" class="text-base font-bold text-slate-900 dark:text-white">Selected Date</h3>
-                  </div>
-                  <span id="selected-date-count" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#093E78] text-[#A3E635]">0 Visits</span>
-                </div>
-
-                <div id="selected-date-list" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
-              </div>
-
-              <div class="mt-5 grid grid-cols-2 gap-2.5">
-                <button onclick="printTotalDetailedReport({ mode: 'date', date: selectedCalendarISO })" class="py-2.5 px-3 rounded-xl bg-[#A3E635] text-[#0B0B0C] hover:bg-[#BEF264] text-xs font-extrabold transition-all shadow">
-                  Print Date Total Report
-                </button>
-                <button onclick="exportSelectedDateCSV()" class="py-2.5 px-3 rounded-xl bg-slate-900 dark:bg-[#093E78]/50 hover:bg-slate-800 dark:hover:bg-[#093E78]/80 border border-transparent dark:border-sky-400/30 text-white text-xs font-semibold transition-colors">
-                  Download CSV
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ==================== TAB 4B: PRINT REPORTS & HOSPITAL HOLIDAYS ==================== -->
-        <section id="tab-reports" class="hidden space-y-6">
-          <div class="portal-card rounded-2xl p-5 sm:p-6 border-[#A3E635]/40">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-5 border-b border-slate-200/70 dark:border-[#093E78]/50">
-              <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-[#A3E635]">Official RTU Health &amp; Physiotherapy Register</span>
-                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">Print Individual Daily Attendance Reports or Total Master Reports</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Print an Individual Active Patient's Daily Attendance Report (every date, In &amp; Out Time, Token, Visit Type, Treatments &amp; Progress) or a Total Register.</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2 shrink-0">
-                <button onclick="printReportTabDetailedTotal()" class="px-4 py-3 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] font-extrabold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 transition-all">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-                  Print Total Detailed Report
-                </button>
-                <button onclick="printFilteredAttendanceReport()" class="px-4 py-3 rounded-xl bg-[#093E78] hover:bg-[#155BA8] border border-sky-400/35 text-white font-bold text-xs sm:text-sm shadow flex items-center justify-center gap-2 transition-all">
-                  Print Attendance Matrix
-                </button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 items-end">
-              <div>
-                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Report Filter Mode</label>
-                <select id="report-filter-type" onchange="onReportFilterTypeChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-sm font-semibold">
-                  <option value="date">By Specific Date</option>
-                  <option value="month" selected>By Month</option>
-                  <option value="year">By Year</option>
-                  <option value="name">By Patient Name / OP ID</option>
-                </select>
-              </div>
-
-              <div id="report-input-date-wrap" class="hidden">
-                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Select Date</label>
-                <input type="date" id="report-date-val" onchange="renderReportsPreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 text-sm font-mono" />
-              </div>
-
-              <div id="report-input-month-wrap">
-                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Select Month</label>
-                <input type="month" id="report-month-val" onchange="renderReportsPreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 text-sm font-mono" />
-              </div>
-
-              <div id="report-input-year-wrap" class="hidden">
-                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Select Year</label>
-                <input type="number" id="report-year-val" min="2020" max="2099" onchange="renderReportsPreview()" oninput="renderReportsPreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 text-sm font-mono" />
-              </div>
-
-              <div id="report-input-name-wrap" class="lg:col-span-2">
-                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Patient Name / OP ID (Optional in Date/Month/Year)</label>
-                <input type="text" id="report-name-val" oninput="renderReportsPreview()" placeholder="Type Patient Name or RTU-OP-..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-sm" />
-              </div>
-
-              <div>
-                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Patient Group</label>
-                <select id="report-status-filter" onchange="renderReportsPreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 text-sm">
-                  <option value="ALL">All (Active + Finished)</option>
-                  <option value="ACTIVE">Active OP Only</option>
-                  <option value="FINISHED">Finished Archive Only</option>
-                </select>
-              </div>
-            </div>
-
-            <div id="report-summary-strip" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5"></div>
-
-            <div class="overflow-x-auto mt-5 rounded-2xl border border-slate-200/70 dark:border-[#093E78]/50">
+            <div class="overflow-x-auto rounded-2xl border border-slate-200/70 dark:border-[#093E78]/50">
               <table class="w-full text-left border-collapse mobile-card-table">
                 <thead>
                   <tr class="border-b border-slate-200/70 dark:border-[#093E78]/50 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-sky-300 bg-slate-50/80 dark:bg-[#093E78]/25">
-                    <th class="py-3.5 px-4">OP ID &amp; Patient</th>
-                    <th class="py-3.5 px-4">Present Days &amp; Dates (Day)</th>
-                    <th class="py-3.5 px-4">Absent Days &amp; Dates (Day)</th>
-                    <th class="py-3.5 px-4">Holidays Excluded</th>
-                    <th class="py-3.5 px-4 text-right">Individual Daily Attendance Report</th>
+                    <th class="py-3 px-4">Staff Name</th>
+                    <th class="py-3 px-4">Email / Login Method</th>
+                    <th class="py-3 px-4">Requested On</th>
+                    <th class="py-3 px-4">Approval Status</th>
+                    <th class="py-3 px-4 text-right">Admin Action</th>
                   </tr>
                 </thead>
-                <tbody id="report-preview-tbody" class="divide-y divide-slate-200/60 dark:divide-[#093E78]/30 text-xs sm:text-sm"></tbody>
+                <tbody id="registered-users-tbody" class="divide-y divide-slate-200/60 dark:divide-[#093E78]/30 text-xs"></tbody>
               </table>
-            </div>
-          </div>
-
-          <div class="portal-card rounded-2xl p-5 sm:p-6 border-[#093E78]">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
-              <div>
-                <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Hospital Holiday &amp; Closed Days Registry</span>
-                <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-0.5">Declare RTU Campus Holidays (Excluded from Absent Count)</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Add Sundays, festival holidays, or trust camp days. Declared holidays appear in reports and are never counted as patient absent days.</p>
-              </div>
-              <button onclick="autoAddSundaysForCurrentMonth()" class="px-4 py-2.5 rounded-xl bg-[#093E78]/50 hover:bg-[#093E78]/80 border border-sky-400/35 text-sky-300 text-xs font-bold shrink-0 transition-all">
-                + Auto-Mark Sundays (Selected Month)
-              </button>
-            </div>
-
-            <form onsubmit="handleAddHoliday(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 items-end mb-5">
-              <div>
-                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Holiday Date *</label>
-                <input type="date" id="holiday-date-input" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 text-sm font-mono" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Holiday Occasion / Reason *</label>
-                <input type="text" id="holiday-reason-input" required placeholder="e.g., Sunday Weekly Holiday / Pongal / RTU Foundation Day" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 text-sm" />
-              </div>
-              <div>
-                <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] font-extrabold text-xs sm:text-sm shadow transition-all">
-                  + Add Hospital Holiday
-                </button>
-              </div>
-            </form>
-
-            <div id="holidays-list-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-          </div>
-        </section>
-
-        <!-- ==================== TAB 5: BACKUP & RTU TRUST PROFILE SETTINGS ==================== -->
-        <section id="tab-settings" class="hidden max-w-4xl mx-auto space-y-6">
-          <div class="portal-card rounded-2xl p-6 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <span class="text-[11px] font-bold uppercase tracking-widest text-[#A3E635]">Frosted Glassmorphism Appearance</span>
-                <h2 class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">Choose Glass Theme Color Palette</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Switch anytime between the Soft Nude, Mocha Taupe &amp; Rose Gold glass theme and the Midnight Royal &amp; Lime glass theme.</p>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <button
-                type="button"
-                onclick="setGlassColorPalette('mocha')"
-                id="settings-palette-mocha"
-                class="p-4 rounded-2xl border-2 text-left flex items-center justify-between gap-3 transition-all bg-[#F2E4DA]/90 text-[#3D2E27] border-[#B87856]"
-              >
-                <div>
-                  <div class="text-sm font-extrabold text-[#5E4B42]">Soft Nude • Mocha Taupe • Rose Gold</div>
-                  <div class="text-[11px] font-mono text-[#5E4B42]/80 mt-0.5">#F2E4DA • #5E4B42 • #B87856 Glass</div>
-                </div>
-                <div class="flex items-center gap-1 shrink-0">
-                  <span class="w-5 h-5 rounded-full bg-[#F2E4DA] border border-[#5E4B42]/40"></span>
-                  <span class="w-5 h-5 rounded-full bg-[#5E4B42]"></span>
-                  <span class="w-5 h-5 rounded-full bg-[#B87856]"></span>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                onclick="setGlassColorPalette('midnight')"
-                id="settings-palette-midnight"
-                class="p-4 rounded-2xl border-2 text-left flex items-center justify-between gap-3 transition-all bg-[#0B0B0C] text-white border-[#093E78]"
-              >
-                <div>
-                  <div class="text-sm font-extrabold text-[#A3E635]">Midnight Black • Royal Blue • Lime</div>
-                  <div class="text-[11px] font-mono text-sky-300 mt-0.5">#0B0B0C • #093E78 • #A3E635 Glass</div>
-                </div>
-                <div class="flex items-center gap-1 shrink-0">
-                  <span class="w-5 h-5 rounded-full bg-[#0B0B0C] border border-white/30"></span>
-                  <span class="w-5 h-5 rounded-full bg-[#093E78]"></span>
-                  <span class="w-5 h-5 rounded-full bg-[#A3E635]"></span>
-                </div>
-              </button>
-            </div>
-          </div>
-
-          <div class="portal-card rounded-2xl p-6 border-[#A3E635]/35 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/70 dark:border-white/10 pb-4">
-              <div>
-                <span class="text-[11px] font-bold uppercase tracking-widest text-[#A3E635]">Official Organization &amp; Compliance Profile</span>
-                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">Reaching the Unreached (RTU)</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Founded in 1974 by Brother James E. Kimpton • Registered as a Society in 1978 • Serving ~150 Villages across Madurai, Dindigul &amp; Theni Districts</p>
-              </div>
-              <button onclick="resetToOfficialRTUDetails()" class="px-4 py-2.5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-xs font-extrabold shrink-0 shadow transition-all">
-                Load Official RTU Details
-              </button>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
-              <div class="p-3.5 rounded-2xl glass-subpanel space-y-1">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-sky-400">Registration &amp; Leadership</span>
-                <div><strong>Society Reg. No:</strong> 42/1978</div>
-                <div><strong>FCRA No:</strong> 075940008 (Valid through 31-03-2028)</div>
-                <div><strong>Founder (1974):</strong> Brother James E. Kimpton</div>
-                <div><strong>President:</strong> Rev. Fr. J. Antony Paulsamy</div>
-              </div>
-              <div class="p-3.5 rounded-2xl glass-subpanel space-y-1">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-[#A3E635]">Campus Location &amp; Contact</span>
-                <div><strong>Campus:</strong> G. Kallupatti (Post), Genguvarpatti Area, Periyakulam Taluk, Theni Dist., TN – 625203</div>
-                <div><strong>Landmark:</strong> Near RTU School Ground, Genguvarpatti</div>
-                <div><strong>Phone:</strong> 04546-236230, 236645</div>
-                <div><strong>Email / Web:</strong> rtu@rtuindia.org • rtuadmin@gmail.com • rtuindia.org</div>
-              </div>
-              <div class="p-3.5 rounded-2xl glass-subpanel space-y-1">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Core Programs &amp; Facilities</span>
-                <div><strong>Health &amp; Nutrition:</strong> Health Centre, Physiotherapy Unit &amp; Village Screening Camps</div>
-                <div><strong>Child Care &amp; Education:</strong> Foster Care, Hostels, Preschools, Primary/Hr. Sec. Schools &amp; Vocational Training</div>
-                <div><strong>Community Dev.:</strong> Housing, Borewells, Water/Sanitation, Elderly Care &amp; Women's Empowerment</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="portal-card rounded-2xl p-6 space-y-5">
-            <div>
-              <h2 class="text-lg font-bold text-slate-900 dark:text-white">RTU Health &amp; Physiotherapy Centre Letterhead &amp; OP Slip Settings</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Customize the official RTU details printed on A4 Landscape Attendance Reports, OP Token Slips, and displayed on the Lobby TV.</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Organization / Centre Name</label>
-                <input type="text" id="set-hospital-name" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Department / Sub-Title</label>
-                <input type="text" id="set-hospital-sub" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 text-sm" />
-              </div>
-              <div class="sm:col-span-2">
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Campus Postal Address &amp; Landmark</label>
-                <input type="text" id="set-hospital-address" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Telephone Numbers</label>
-                <input type="text" id="set-hospital-phone" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 text-sm font-mono" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Official Emails &amp; Website</label>
-                <input type="text" id="set-hospital-email" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 text-sm font-mono" />
-              </div>
-              <div class="sm:col-span-2">
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Society Reg. No &amp; FCRA Compliance Line</label>
-                <input type="text" id="set-hospital-reg" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 text-sm font-mono" />
-              </div>
-              <div class="sm:col-span-2">
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Founder &amp; Leadership Line</label>
-                <input type="text" id="set-hospital-leadership" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 text-sm" />
-              </div>
-            </div>
-
-            <div class="flex justify-end gap-2">
-              <button onclick="saveHospitalSettings()" class="px-5 py-2.5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-xs font-extrabold shadow-lg glow-lime">
-                Save RTU Hospital Header
-              </button>
-            </div>
-          </div>
-
-          <div class="portal-card rounded-2xl p-6 space-y-4">
-            <div>
-              <h3 class="text-base font-bold text-slate-900 dark:text-white">Cloud Storage Sync &amp; JSON Backup</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400">All patient OP cards, doctor rosters, tokens, daily clinical notes, and attendance dates sync automatically across all connected devices in real time.</p>
-            </div>
-
-            <div class="flex flex-wrap gap-3">
-              <button onclick="forcePushCloudSync()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center gap-1.5 shadow">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
-                Sync Now to Cloud
-              </button>
-              <button onclick="downloadJSONBackup()" class="px-4 py-2.5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-xs font-extrabold">
-                Download Full Backup (.JSON)
-              </button>
-              <label class="px-4 py-2.5 rounded-xl bg-[#093E78] hover:bg-[#155BA8] border border-sky-400/35 text-white text-xs font-bold cursor-pointer">
-                Restore Backup (.JSON)
-                <input type="file" accept=".json" onchange="restoreJSONBackup(event)" class="hidden" />
-              </label>
-              <button onclick="confirmResetDemoData()" class="px-4 py-2.5 rounded-xl bg-sky-500/15 text-sky-300 border border-sky-400/30 hover:bg-sky-500/25 text-xs font-bold">
-                Reset to Sample RTU Campus Data
-              </button>
-            </div>
-          </div>
-
-          <!-- Password-Protected Factory Wipe -->
-          <div class="portal-card rounded-2xl p-6 border-2 border-rose-500/45 bg-rose-950/15 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-rose-400">
-                  <span class="w-2 h-2 rounded-full bg-rose-500"></span>
-                  Protected System Reset • Password Required
-                </span>
-                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">Delete All Details &amp; Start Fresh (Clean Slate)</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-300 mt-1">
-                  Permanently deletes <strong>all patient records, visit history, daily tokens, lobby calls, and declared holidays</strong>, resets the OP sequence back to <strong class="font-mono text-[#A3E635]">RTU-OP-1001</strong>, and starts completely empty for fresh data entry.
-                </p>
-              </div>
-              <button onclick="openDeleteAllPasswordModal()" class="px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-extrabold shadow-lg flex items-center justify-center gap-2 shrink-0 transition-all">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                Delete All Details &amp; Start Fresh
-              </button>
             </div>
           </div>
         </section>
@@ -2631,12 +2062,49 @@
   <script>
     const STORAGE_KEY = 'rtu_physio_op_portal_v3';
     const PORTAL_AUTH_SESSION_KEY = 'rtu_physio_op_unlocked_session';
+    const PORTAL_USER_SESSION_KEY = 'rtu_physio_op_user_session_v1';
+    const ADMIN_EMAIL = 'dharunlogeshmdu@gmail.com';
     const PORTAL_ACCESS_PASSWORD = '2525';
 
     // Track active calendar date so at 12:01 AM daily the Today's OP Register resets cleanly to blank for the new date
     let lastKnownActiveDateISO = getTodayISO();
+    let lastSpokenRemoteCallId = null;
 
-    // ==================== PORTAL LOGIN LOCK & UNLOCK LOGIC ====================
+    // ==================== PORTAL LOGIN, GOOGLE SIGN-IN, REGISTRATION & ADMIN APPROVAL LOGIC ====================
+    function getCurrentLoggedUser() {
+      try {
+        const raw = sessionStorage.getItem(PORTAL_USER_SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function isCurrentUserAdmin() {
+      const u = getCurrentLoggedUser();
+      return Boolean(u && u.role === 'admin');
+    }
+
+    function switchAuthScreenTab(tabName) {
+      const loginPanel = document.getElementById('auth-panel-login');
+      const regPanel = document.getElementById('auth-panel-register');
+      const loginBtn = document.getElementById('auth-tab-login-btn');
+      const regBtn = document.getElementById('auth-tab-register-btn');
+      if (!loginPanel || !regPanel) return;
+
+      if (tabName === 'register') {
+        loginPanel.classList.add('hidden');
+        regPanel.classList.remove('hidden');
+        regBtn.className = 'py-2 px-3 rounded-xl text-xs font-extrabold bg-[#A3E635] text-[#0B0B0C] transition-all';
+        loginBtn.className = 'py-2 px-3 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition-all';
+      } else {
+        regPanel.classList.add('hidden');
+        loginPanel.classList.remove('hidden');
+        loginBtn.className = 'py-2 px-3 rounded-xl text-xs font-extrabold bg-[#A3E635] text-[#0B0B0C] transition-all';
+        regBtn.className = 'py-2 px-3 rounded-xl text-xs font-bold text-slate-300 hover:text-white transition-all';
+      }
+    }
+
     function initPortalAuthLock() {
       const isUnlocked = sessionStorage.getItem(PORTAL_AUTH_SESSION_KEY) === 'true';
       const lockScreen = document.getElementById('login-lock-screen');
@@ -2647,10 +2115,12 @@
       if (isUnlocked) {
         if (lockScreen) lockScreen.classList.add('hidden');
         if (appShell) appShell.classList.remove('hidden');
+        updateLoggedUserBanner();
       } else {
         if (appShell) appShell.classList.add('hidden');
         if (lockScreen) lockScreen.classList.remove('hidden');
         if (errEl) errEl.classList.add('hidden');
+        switchAuthScreenTab('login');
         if (passInput) {
           passInput.value = '';
           setTimeout(() => passInput.focus(), 60);
@@ -2658,32 +2128,279 @@
       }
     }
 
-    function handlePortalLogin(event) {
-      event.preventDefault();
-      const passInput = document.getElementById('portal-login-password');
+    function updateLoggedUserBanner() {
+      const u = getCurrentLoggedUser();
+      const nameEl = document.getElementById('sidebar-logged-user-name');
+      const regEl = document.getElementById('sidebar-footer-reg');
+      if (nameEl && u) {
+        nameEl.textContent = u.name || 'RTU Health & Physio';
+      }
+      if (regEl && u) {
+        regEl.textContent = `${u.email} • ${u.role === 'admin' ? 'ADMIN' : u.role === 'lobby_tv' ? 'LOBBY TV' : 'APPROVED STAFF'}`;
+      }
+    }
+
+    function completePortalUnlock(userSessionObj, toastMsg) {
+      sessionStorage.setItem(PORTAL_AUTH_SESSION_KEY, 'true');
+      sessionStorage.setItem(PORTAL_USER_SESSION_KEY, JSON.stringify(userSessionObj));
+      document.getElementById('portal-login-error')?.classList.add('hidden');
+      document.getElementById('login-lock-screen')?.classList.add('hidden');
+      document.getElementById('app-shell')?.classList.remove('hidden');
+      updateLoggedUserBanner();
+      refreshAllViews();
+      if (toastMsg) showToast(toastMsg, 'success');
+    }
+
+    function shakeLoginCard(errorText) {
       const errEl = document.getElementById('portal-login-error');
       const cardBox = document.getElementById('login-card-box');
-      const entered = (passInput ? passInput.value : '').trim();
-
-      if (entered === PORTAL_ACCESS_PASSWORD) {
-        sessionStorage.setItem(PORTAL_AUTH_SESSION_KEY, 'true');
-        if (errEl) errEl.classList.add('hidden');
-        document.getElementById('login-lock-screen')?.classList.add('hidden');
-        document.getElementById('app-shell')?.classList.remove('hidden');
-        refreshAllViews();
-        showToast('Welcome to Reaching the Unreached (RTU) Physiotherapy OP Portal.', 'success');
-      } else {
-        if (errEl) errEl.classList.remove('hidden');
-        if (cardBox) {
-          cardBox.classList.remove('login-shake');
-          void cardBox.offsetWidth;
-          cardBox.classList.add('login-shake');
-        }
-        if (passInput) {
-          passInput.value = '';
-          passInput.focus();
-        }
+      if (errEl) {
+        errEl.textContent = errorText;
+        errEl.classList.remove('hidden');
       }
+      if (cardBox) {
+        cardBox.classList.remove('login-shake');
+        void cardBox.offsetWidth;
+        cardBox.classList.add('login-shake');
+      }
+    }
+
+    function handlePortalLogin(event) {
+      event.preventDefault();
+      const emailInput = document.getElementById('portal-login-email');
+      const passInput = document.getElementById('portal-login-password');
+      const enteredEmail = (emailInput ? emailInput.value : '').trim().toLowerCase();
+      const enteredPass = (passInput ? passInput.value : '').trim();
+
+      // 1. Admin Login (dharunlogeshmdu@gmail.com / 2525) or Quick Admin PIN (2525 when email is blank)
+      if ((enteredEmail === ADMIN_EMAIL || enteredEmail === '') && enteredPass === PORTAL_ACCESS_PASSWORD) {
+        completePortalUnlock(
+          { email: ADMIN_EMAIL, name: 'RTU Administrator', role: 'admin' },
+          `Signed in as Admin (${ADMIN_EMAIL}).`
+        );
+        return;
+      }
+
+      // 2. Registered Staff Email & Password Login (Must be approved by Admin)
+      const users = Array.isArray(appState.registeredUsers) ? appState.registeredUsers : [];
+      const matchedUser = users.find(u => u.email.toLowerCase() === enteredEmail && u.password === enteredPass);
+      if (matchedUser) {
+        if (matchedUser.status !== 'approved') {
+          shakeLoginCard(`Access Pending: Your registration (${matchedUser.email}) is waiting for Admin (${ADMIN_EMAIL}) approval.`);
+          return;
+        }
+        completePortalUnlock(
+          { email: matchedUser.email, name: matchedUser.name, role: 'staff' },
+          `Welcome, ${matchedUser.name}!`
+        );
+        return;
+      }
+
+      shakeLoginCard('Invalid User ID / Password, or account not yet approved by Admin.');
+      if (passInput) {
+        passInput.value = '';
+        passInput.focus();
+      }
+    }
+
+    function handleNewUserRegistration(event) {
+      event.preventDefault();
+      const name = document.getElementById('auth-reg-name').value.trim();
+      const email = document.getElementById('auth-reg-email').value.trim().toLowerCase();
+      const password = document.getElementById('auth-reg-password').value.trim();
+      const fb = document.getElementById('auth-reg-feedback');
+
+      if (!name || !email || !password) return;
+
+      if (email === ADMIN_EMAIL) {
+        if (fb) {
+          fb.className = 'p-2.5 rounded-xl text-xs font-bold text-center bg-sky-500/20 text-sky-300';
+          fb.textContent = 'This is the Admin email. Please sign in directly on the Sign In tab.';
+          fb.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (!Array.isArray(appState.registeredUsers)) appState.registeredUsers = [];
+      const existing = appState.registeredUsers.find(u => u.email.toLowerCase() === email);
+
+      if (existing) {
+        if (fb) {
+          fb.className = 'p-2.5 rounded-xl text-xs font-bold text-center bg-amber-500/20 text-amber-300';
+          fb.textContent = existing.status === 'approved'
+            ? 'This email is already approved! Please sign in on the Sign In tab.'
+            : `Registration already submitted for ${email}. Waiting for Admin (${ADMIN_EMAIL}) approval.`;
+          fb.classList.remove('hidden');
+        }
+        return;
+      }
+
+      appState.registeredUsers.push({
+        id: `usr-${Date.now()}`,
+        name,
+        email,
+        password,
+        provider: 'Email / Password',
+        status: 'pending',
+        requestedAt: `${formatDisplayDate(getTodayISO())} ${getCurrentTime12H()}`
+      });
+
+      saveState();
+      event.target.reset();
+      if (fb) {
+        fb.className = 'p-2.5 rounded-xl text-xs font-bold text-center bg-[#A3E635]/20 text-[#A3E635]';
+        fb.textContent = `Registration submitted! You can access the portal once approved by Admin (${ADMIN_EMAIL}).`;
+        fb.classList.remove('hidden');
+      }
+    }
+
+    async function handleContinueWithGoogle() {
+      if (typeof window.triggerFirebaseGoogleSignIn !== 'function') {
+        shakeLoginCard('Google Sign-In is initializing. Please try again in a moment.');
+        return;
+      }
+      try {
+        const googleProfile = await window.triggerFirebaseGoogleSignIn();
+        if (!googleProfile || !googleProfile.email) return;
+
+        const email = googleProfile.email.trim().toLowerCase();
+        const displayName = googleProfile.displayName || email.split('@')[0];
+
+        // If Google account is Admin email, unlock immediately as Admin
+        if (email === ADMIN_EMAIL) {
+          completePortalUnlock(
+            { email, name: displayName, role: 'admin' },
+            `Signed in with Google as Admin (${email}).`
+          );
+          return;
+        }
+
+        if (!Array.isArray(appState.registeredUsers)) appState.registeredUsers = [];
+        let userRec = appState.registeredUsers.find(u => u.email.toLowerCase() === email);
+
+        if (!userRec) {
+          userRec = {
+            id: `usr-${Date.now()}`,
+            name: displayName,
+            email,
+            password: '',
+            provider: 'Google Account',
+            status: 'pending',
+            requestedAt: `${formatDisplayDate(getTodayISO())} ${getCurrentTime12H()}`
+          };
+          appState.registeredUsers.push(userRec);
+          saveState();
+          shakeLoginCard(`Google Sign-In (${email}) registered! Please ask Admin (${ADMIN_EMAIL}) to approve your access.`);
+          return;
+        }
+
+        if (userRec.status !== 'approved') {
+          shakeLoginCard(`Approval Pending: Your Google account (${email}) is waiting for Admin (${ADMIN_EMAIL}) approval.`);
+          return;
+        }
+
+        completePortalUnlock(
+          { email: userRec.email, name: userRec.name || displayName, role: 'staff' },
+          `Signed in with Google (${userRec.email}).`
+        );
+      } catch (err) {
+        const msg = (err && err.code === 'auth/configuration-not-found')
+          ? 'Google Sign-In provider is not enabled yet in Firebase Console. Use Admin ID/Password or Staff Registration.'
+          : (err && err.message) || 'Google Sign-In cancelled or unavailable.';
+        shakeLoginCard(msg);
+      }
+    }
+
+    function openLobbyTVDirectMode() {
+      completePortalUnlock(
+        { email: 'lobby-tv@rtuindia.org', name: 'Lobby TV Display', role: 'lobby_tv' },
+        'Lobby TV Display Mode active — Voice announcements will play automatically when Call Room is pressed on mobile!'
+      );
+      switchTab('lobby');
+      enableLobbyTVAudio(true);
+    }
+
+    function renderAdminApprovalsTab() {
+      const tbody = document.getElementById('registered-users-tbody');
+      const notice = document.getElementById('approvals-locked-notice');
+      const pill = document.getElementById('approvals-admin-status-pill');
+      if (!tbody) return;
+
+      const isAdmin = isCurrentUserAdmin();
+      if (notice) notice.classList.toggle('hidden', isAdmin);
+      if (pill) {
+        pill.textContent = isAdmin ? `Admin Active: ${ADMIN_EMAIL}` : 'View Only (Admin Required)';
+      }
+
+      const users = Array.isArray(appState.registeredUsers) ? appState.registeredUsers : [];
+      if (users.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400 text-xs">No staff registrations or Google Sign-In requests pending yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = users.map(u => {
+        const isApproved = u.status === 'approved';
+        return `
+          <tr class="align-middle hover:bg-slate-50/70 dark:hover:bg-[#093E78]/20">
+            <td class="py-3 px-4 font-bold text-slate-900 dark:text-white">${escapeHTML(u.name)}</td>
+            <td class="py-3 px-4">
+              <div class="font-mono text-xs text-sky-300">${escapeHTML(u.email)}</div>
+              <span class="text-[10px] text-slate-400">${escapeHTML(u.provider || 'Email / Password')}</span>
+            </td>
+            <td class="py-3 px-4 font-mono text-[11px] text-slate-400">${escapeHTML(u.requestedAt || '-')}</td>
+            <td class="py-3 px-4">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${isApproved ? 'bg-[#A3E635]/20 text-[#A3E635]' : 'bg-amber-500/20 text-amber-300'}">
+                ${isApproved ? '✓ Approved' : '⏳ Pending Approval'}
+              </span>
+            </td>
+            <td class="py-3 px-4 text-right">
+              ${
+                isAdmin
+                  ? `<div class="inline-flex items-center gap-1.5">
+                      ${
+                        !isApproved
+                          ? `<button onclick="approveRegisteredUser('${u.id}')" class="px-3 py-1.5 rounded-lg bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-xs font-extrabold">Approve</button>`
+                          : `<button onclick="revokeRegisteredUser('${u.id}')" class="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 hover:bg-amber-500 hover:text-[#0B0B0C] text-xs font-bold">Revoke</button>`
+                      }
+                      <button onclick="deleteRegisteredUser('${u.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 hover:bg-rose-500 hover:text-white text-xs font-bold">Delete</button>
+                    </div>`
+                  : `<span class="text-[11px] text-slate-400">Admin only</span>`
+              }
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function approveRegisteredUser(userId) {
+      if (!isCurrentUserAdmin()) {
+        showToast(`Only Admin (${ADMIN_EMAIL}) can approve registrations.`, 'warning');
+        return;
+      }
+      const u = (appState.registeredUsers || []).find(item => item.id === userId);
+      if (!u) return;
+      u.status = 'approved';
+      saveState();
+      refreshAllViews();
+      showToast(`Approved access for ${u.name} (${u.email})!`, 'success');
+    }
+
+    function revokeRegisteredUser(userId) {
+      if (!isCurrentUserAdmin()) return;
+      const u = (appState.registeredUsers || []).find(item => item.id === userId);
+      if (!u) return;
+      u.status = 'pending';
+      saveState();
+      refreshAllViews();
+      showToast(`Revoked access for ${u.email}.`, 'warning');
+    }
+
+    function deleteRegisteredUser(userId) {
+      if (!isCurrentUserAdmin()) return;
+      appState.registeredUsers = (appState.registeredUsers || []).filter(item => item.id !== userId);
+      saveState();
+      refreshAllViews();
+      showToast('Removed user registration entry.', 'warning');
     }
 
     function toggleLoginPasswordVisibility() {
@@ -2706,6 +2423,7 @@
 
     function lockPortalSession() {
       sessionStorage.removeItem(PORTAL_AUTH_SESSION_KEY);
+      sessionStorage.removeItem(PORTAL_USER_SESSION_KEY);
       toggleMobileSidebar(false);
       closePatientDrawer();
       initPortalAuthLock();
@@ -2783,6 +2501,7 @@
         settings: buildOfficialRTUSettings(),
         nextOpSequence: 1007,
         lastActiveDateISO: today,
+        registeredUsers: [],
         holidays: [
           { date: offsetDateISO(today, -3), reason: 'Weekly Sunday Holiday • RTU Campus' }
         ],
@@ -3148,6 +2867,7 @@
           if (parsed && Array.isArray(parsed.patients)) {
             if (!Array.isArray(parsed.staff)) parsed.staff = buildDefaultStaff();
             if (!Array.isArray(parsed.holidays)) parsed.holidays = [];
+            if (!Array.isArray(parsed.registeredUsers)) parsed.registeredUsers = [];
             if (!parsed.lobbyCall) parsed.lobbyCall = null;
             if (!parsed.settings) parsed.settings = buildOfficialRTUSettings();
             // Clear stale lobby call if it belongs to a previous date
@@ -3974,7 +3694,7 @@
 
     function switchTab(tabId) {
       activeTab = tabId;
-      const tabs = ['dashboard', 'register', 'history', 'directory', 'finished', 'calendar', 'reports', 'lobby', 'staff', 'settings'];
+      const tabs = ['dashboard', 'register', 'history', 'directory', 'finished', 'calendar', 'reports', 'lobby', 'staff', 'settings', 'approvals'];
       const titles = {
         dashboard: 'Reaching the Unreached (RTU) • Waiting OP Check-In Desk',
         register: 'RTU Physiotherapy OP Registration & Re-OP Entry',
@@ -3985,19 +3705,25 @@
         reports: 'Attendance Print Reports & RTU Campus Holidays',
         lobby: 'RTU OP Lobby Token & Room Calling Display',
         staff: 'Doctors, Physiotherapists & Staff Roster',
-        settings: 'RTU Organization Profile & Backup Settings'
+        settings: 'RTU Organization Profile & Backup Settings',
+        approvals: 'Admin User Approvals & Access Management'
       };
 
       tabs.forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabId);
+        const secEl = document.getElementById(`tab-${t}`);
+        if (secEl) secEl.classList.toggle('hidden', t !== tabId);
+
         const navBtn = document.getElementById(`nav-${t}`);
-        if (t === tabId) {
-          navBtn.classList.add('bg-[#093E78]/85', 'text-white', 'font-bold', 'border', 'border-[#A3E635]/45', 'shadow-sm');
-          navBtn.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-black/5', 'dark:hover:bg-[#093E78]/30');
-        } else {
-          navBtn.classList.remove('bg-[#093E78]/85', 'text-white', 'font-bold', 'border', 'border-[#A3E635]/45', 'shadow-sm');
-          navBtn.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-black/5', 'dark:hover:bg-[#093E78]/30');
+        if (navBtn) {
+          if (t === tabId) {
+            navBtn.classList.add('bg-[#093E78]/85', 'text-white', 'font-bold', 'border', 'border-[#A3E635]/45', 'shadow-sm');
+            navBtn.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-black/5', 'dark:hover:bg-[#093E78]/30');
+          } else {
+            navBtn.classList.remove('bg-[#093E78]/85', 'text-white', 'font-bold', 'border', 'border-[#A3E635]/45', 'shadow-sm');
+            navBtn.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-black/5', 'dark:hover:bg-[#093E78]/30');
+          }
         }
+
         const mNavBtn = document.getElementById(`mnav-${t}`);
         if (mNavBtn) {
           if (t === tabId) {
@@ -4027,6 +3753,97 @@
         <span>${escapeHTML(doc.room)}</span>
         <span class="text-[10px] uppercase tracking-wider text-sky-300">${escapeHTML(doc.name.split(' ').slice(0, 2).join(' '))}</span>
       `;
+    }
+
+    // ==================== LOBBY DISPLAY & CROSS-DEVICE TV VOICE ANNOUNCEMENTS ====================
+    function completeVisitAndMoveToRehab(patientId, dateISO = getTodayISO()) {
+      openSessionClinicalModal(patientId, dateISO);
+    }
+
+    function enableLobbyTVAudio(silent = false) {
+      const lbl = document.getElementById('lobby-audio-enable-label');
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const warmup = new SpeechSynthesisUtterance('TV audio enabled.');
+          warmup.volume = 0.2;
+          window.speechSynthesis.speak(warmup);
+        } catch (e) {}
+      }
+      if (lbl) lbl.textContent = 'TV Voice Audio: ON';
+      if (!silent) showToast('TV Voice Speaker unlocked! Mobile "Call Room" clicks will speak aloud here.', 'success');
+    }
+
+    function speakLobbyCall(token, patientName, room, doctorName) {
+      const announcement = `Token number ${token}, Patient ${patientName}, please proceed to ${room}, to see ${doctorName}.`;
+      const voiceBannerText = document.getElementById('lobby-voice-text');
+      if (voiceBannerText) voiceBannerText.textContent = announcement;
+
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(announcement);
+          utter.rate = 0.92;
+          utter.pitch = 1.0;
+          utter.volume = 1.0;
+          window.speechSynthesis.speak(utter);
+        } catch (err) {
+          console.warn('Speech synthesis unavailable:', err);
+        }
+      }
+    }
+
+    function handleIncomingRemoteLobbyCall(remoteCall) {
+      if (!remoteCall || !remoteCall.callSequenceId) return;
+      if (remoteCall.callSequenceId === lastSpokenRemoteCallId) return;
+
+      lastSpokenRemoteCallId = remoteCall.callSequenceId;
+      speakLobbyCall(remoteCall.token, remoteCall.patientName, remoteCall.room, remoteCall.doctorName);
+      if (typeof showToast === 'function') {
+        showToast(`Lobby Call: Token ${remoteCall.token} — ${remoteCall.patientName} → ${remoteCall.room}`, 'success');
+      }
+    }
+
+    function callPatientToLobby(patientId, dateISO = getTodayISO()) {
+      const patient = appState.patients.find(p => p.id === patientId);
+      if (!patient) return;
+
+      const visit = patient.visits.find(v => v.date === dateISO);
+      if (!visit) {
+        showToast(`Please check in ${patient.name} first before calling to room.`, 'warning');
+        return;
+      }
+
+      appState.patients.forEach(p => {
+        p.visits.forEach(v => {
+          if (v.date === dateISO && v.status === 'In Room') {
+            v.status = 'Waiting';
+          }
+        });
+      });
+
+      visit.status = 'In Room';
+      const token = visit.token || 'T-01';
+      const room = visit.room || patient.room || 'Room 01';
+      const doctorName = visit.doctorName || patient.doctorName || 'Duty Physiotherapist';
+      const callSequenceId = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+
+      appState.lobbyCall = {
+        callSequenceId,
+        date: dateISO,
+        token,
+        opNumber: patient.opNumber,
+        patientName: patient.name,
+        room,
+        doctorName,
+        calledAt: getCurrentTime12H()
+      };
+      lastSpokenRemoteCallId = callSequenceId;
+
+      saveState();
+      refreshAllViews();
+      speakLobbyCall(token, patient.name, room, doctorName);
+      showToast(`Calling ${token}: ${patient.name} → ${room} (${doctorName}) [Synced to TV]`, 'success');
     }
 
     // ==================== FINISH & RESTORE PATIENT WORKFLOW ====================
@@ -4919,11 +4736,13 @@
 
       const preservedSettings = appState.settings || buildOfficialRTUSettings();
       const preservedStaff = Array.isArray(appState.staff) && appState.staff.length > 0 ? appState.staff : buildDefaultStaff();
+      const preservedUsers = Array.isArray(appState.registeredUsers) ? appState.registeredUsers : [];
 
       appState = {
         settings: preservedSettings,
         nextOpSequence: 1001,
         lastActiveDateISO: getTodayISO(),
+        registeredUsers: preservedUsers,
         holidays: [],
         staff: preservedStaff,
         lobbyCall: null,
@@ -7249,8 +7068,13 @@
       const activeBadge = document.getElementById('nav-active-badge');
       const finishedBadge = document.getElementById('nav-finished-badge');
       const visitedHistoryBadge = document.getElementById('nav-visited-history-badge');
+      const pendingUsersBadge = document.getElementById('nav-pending-users-badge');
       if (activeBadge) activeBadge.textContent = getActivePatients().length;
       if (finishedBadge) finishedBadge.textContent = getFinishedPatients().length;
+      if (pendingUsersBadge) {
+        const pendingCount = (appState.registeredUsers || []).filter(u => u.status !== 'approved').length;
+        pendingUsersBadge.textContent = pendingCount;
+      }
       if (visitedHistoryBadge) {
         let completedTotal = 0;
         appState.patients.forEach(p => {
@@ -7267,6 +7091,7 @@
       renderDirectory();
       renderFinishedDirectory();
       renderStaffSection();
+      renderAdminApprovalsTab();
       if (activeTab === 'calendar') renderCalendar();
       if (activeTab === 'reports') initAndRenderReportsTab();
     }
@@ -7329,10 +7154,10 @@
     };
   </script>
 
-  <!-- ==================== REAL-TIME CLOUD STORAGE MODULE (FIREBASE FIRESTORE & ANONYMOUS AUTH) ==================== -->
+  <!-- ==================== REAL-TIME CLOUD STORAGE MODULE (FIREBASE FIRESTORE & GOOGLE AUTH) ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -7348,6 +7173,12 @@
     const firebaseApp = initializeApp(firebaseConfig);
     const cloudAuth = getAuth(firebaseApp);
     const cloudDb = getFirestore(firebaseApp);
+    const googleProvider = new GoogleAuthProvider();
+
+    window.triggerFirebaseGoogleSignIn = async function () {
+      const result = await signInWithPopup(cloudAuth, googleProvider);
+      return result && result.user ? result.user : null;
+    };
 
     let isCloudSyncReady = false;
     let cloudActorId = 'rtu-local-desk';
@@ -7442,6 +7273,7 @@
                     if (remoteState && Array.isArray(remoteState.patients)) {
                       if (!Array.isArray(remoteState.staff)) remoteState.staff = buildDefaultStaff();
                       if (!Array.isArray(remoteState.holidays)) remoteState.holidays = [];
+                      if (!Array.isArray(remoteState.registeredUsers)) remoteState.registeredUsers = [];
                       if (!remoteState.settings) remoteState.settings = buildOfficialRTUSettings();
 
                       const today = getTodayISO();
@@ -7449,12 +7281,19 @@
                         remoteState.lobbyCall = null;
                       }
 
+                      const incomingLobbyCall = remoteState.lobbyCall;
+
                       lastSyncedPayloadHash = data.payloadJson;
                       isApplyingRemoteCloudSnapshot = true;
                       appState = remoteState;
                       localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
                       refreshAllViews();
                       isApplyingRemoteCloudSnapshot = false;
+
+                      // Automatically speak the voice call on TV / Lobby when mobile triggers Call Room
+                      if (incomingLobbyCall && typeof handleIncomingRemoteLobbyCall === 'function') {
+                        handleIncomingRemoteLobbyCall(incomingLobbyCall);
+                      }
                     }
                   } catch (parseErr) {
                     console.warn('Skipped malformed cloud snapshot:', parseErr);
