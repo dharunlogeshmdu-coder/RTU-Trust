@@ -142,16 +142,20 @@
       scrollbar-width: none;
     }
 
-    /* ==================== DEDICATED LOBBY TV-ONLY KIOSK MODE ==================== */
+    /* ==================== DEDICATED WAITING HALL LOBBY TV KIOSK MODE ==================== */
     body.lobby-kiosk-only {
       padding-bottom: 0 !important;
+      background-color: #0B0B0C !important;
+      background-image:
+        radial-gradient(circle at 18% 18%, rgba(9, 62, 120, 0.52) 0%, transparent 48%),
+        radial-gradient(circle at 82% 80%, rgba(163, 230, 53, 0.18) 0%, transparent 45%) !important;
     }
     body.lobby-kiosk-only #sidebar,
     body.lobby-kiosk-only #mobile-sidebar-backdrop,
     body.lobby-kiosk-only #mobile-bottom-nav,
     body.lobby-kiosk-only header.glass-nav,
     body.lobby-kiosk-only main > section:not(#tab-lobby),
-    body.lobby-kiosk-only .lobby-staff-only-ctrl {
+    body.lobby-kiosk-only .lobby-admin-only-control {
       display: none !important;
     }
     body.lobby-kiosk-only #app-shell {
@@ -159,7 +163,7 @@
     }
     body.lobby-kiosk-only main {
       max-width: 100% !important;
-      padding: 1rem !important;
+      padding: 0.85rem !important;
       margin: 0 !important;
     }
     body.lobby-kiosk-only #tab-lobby {
@@ -167,8 +171,8 @@
     }
 
     /* ==================== SOFT NUDE (#F2E4DA) • MOCHA TAUPE (#5E4B42) • ROSE GOLD (#B87856) GLASS THEME ==================== */
-    html.theme-mocha,
-    html.theme-mocha body {
+    html.theme-mocha:not(.lobby-kiosk-only),
+    html.theme-mocha body:not(.lobby-kiosk-only) {
       background-color: #F2E4DA !important;
       background-image:
         radial-gradient(circle at 12% 14%, rgba(184, 120, 86, 0.28) 0%, transparent 45%),
@@ -178,8 +182,8 @@
       color: #3D2E27 !important;
     }
 
-    html.theme-mocha.dark,
-    html.theme-mocha.dark body {
+    html.theme-mocha.dark:not(.lobby-kiosk-only),
+    html.theme-mocha.dark body:not(.lobby-kiosk-only) {
       background-color: #2B211C !important;
       background-image:
         radial-gradient(circle at 12% 14%, rgba(184, 120, 86, 0.34) 0%, transparent 46%),
@@ -199,12 +203,12 @@
       box-shadow: 0 24px 60px -12px rgba(24, 17, 14, 0.75), inset 0 1px 0 rgba(242, 228, 218, 0.14) !important;
     }
 
-    html.theme-mocha .portal-card {
+    html.theme-mocha body:not(.lobby-kiosk-only) .portal-card {
       background: linear-gradient(155deg, rgba(255, 250, 246, 0.82) 0%, rgba(242, 228, 218, 0.88) 100%) !important;
       border: 1px solid rgba(184, 120, 86, 0.32) !important;
       box-shadow: 0 12px 32px -12px rgba(94, 75, 66, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
     }
-    html.theme-mocha.dark .portal-card {
+    html.theme-mocha.dark body:not(.lobby-kiosk-only) .portal-card {
       background: linear-gradient(155deg, rgba(72, 57, 50, 0.78) 0%, rgba(43, 33, 28, 0.88) 100%) !important;
       border: 1px solid rgba(184, 120, 86, 0.38) !important;
       box-shadow: 0 12px 32px -12px rgba(20, 14, 11, 0.65), inset 0 1px 0 rgba(242, 228, 218, 0.08) !important;
@@ -213,11 +217,11 @@
       border-color: rgba(184, 120, 86, 0.75) !important;
     }
 
-    html.theme-mocha .glass-subpanel {
+    html.theme-mocha body:not(.lobby-kiosk-only) .glass-subpanel {
       background: rgba(184, 120, 86, 0.11) !important;
       border: 1px solid rgba(184, 120, 86, 0.28) !important;
     }
-    html.theme-mocha.dark .glass-subpanel {
+    html.theme-mocha.dark body:not(.lobby-kiosk-only) .glass-subpanel {
       background: rgba(94, 75, 66, 0.36) !important;
       border: 1px solid rgba(184, 120, 86, 0.32) !important;
     }
@@ -233,64 +237,64 @@
       border-color: rgba(184, 120, 86, 0.35) !important;
     }
 
-    html.theme-mocha .bg-\[\#A3E635\],
-    html.theme-mocha .hover\:bg-\[\#BEF264\]:hover {
+    html.theme-mocha body:not(.lobby-kiosk-only) .bg-\[\#A3E635\],
+    html.theme-mocha body:not(.lobby-kiosk-only) .hover\:bg-\[\#BEF264\]:hover {
       background-color: #B87856 !important;
       color: #FFF9F5 !important;
     }
-    html.theme-mocha .text-\[\#A3E635\] {
+    html.theme-mocha body:not(.lobby-kiosk-only) .text-\[\#A3E635\] {
       color: #B87856 !important;
     }
-    html.theme-mocha.dark .text-\[\#A3E635\] {
+    html.theme-mocha.dark body:not(.lobby-kiosk-only) .text-\[\#A3E635\] {
       color: #E2A886 !important;
     }
-    html.theme-mocha .bg-\[\#093E78\],
-    html.theme-mocha .hover\:bg-\[\#155BA8\]:hover {
+    html.theme-mocha body:not(.lobby-kiosk-only) .bg-\[\#093E78\],
+    html.theme-mocha body:not(.lobby-kiosk-only) .hover\:bg-\[\#155BA8\]:hover {
       background-color: #5E4B42 !important;
       color: #F2E4DA !important;
     }
-    html.theme-mocha .bg-\[\#093E78\]\/85,
-    html.theme-mocha .bg-\[\#093E78\]\/65,
-    html.theme-mocha .bg-\[\#093E78\]\/60,
-    html.theme-mocha .bg-\[\#093E78\]\/55,
-    html.theme-mocha .bg-\[\#093E78\]\/50,
-    html.theme-mocha .bg-\[\#093E78\]\/45,
-    html.theme-mocha .bg-\[\#093E78\]\/40,
-    html.theme-mocha .bg-\[\#093E78\]\/35,
-    html.theme-mocha .bg-\[\#093E78\]\/30,
-    html.theme-mocha .bg-\[\#093E78\]\/25 {
+    html.theme-mocha body:not(.lobby-kiosk-only) .bg-\[\#093E78\]\/85,
+    html.theme-mocha body:not(.lobby-kiosk-only) .bg-\[\#093E78\]\/65,
+    html.theme-mocha body:not(.lobby-kiosk-only) .bg-\[\#093E78\]\/60,
+    html.theme-mocha body:not(.lobby-kiosk-only) .bg-\[\#093E78\]\/55,
+    html.theme-mocha body:not(.lobby-kiosk-only) .bg-\[\#093E78\]\/50,
+    html.theme-mocha body:not(.lobby-kiosk-only) .bg-\[\#093E78\]\/45,
+    html.theme-mocha body:not(.lobby-kiosk-only) .bg-\[\#093E78\]\/40,
+    html.theme-mocha body:not(.lobby-kiosk-only) .bg-\[\#093E78\]\/35,
+    html.theme-mocha body:not(.lobby-kiosk-only) .bg-\[\#093E78\]\/30,
+    html.theme-mocha body:not(.lobby-kiosk-only) .bg-\[\#093E78\]\/25 {
       background-color: rgba(94, 75, 66, 0.16) !important;
     }
-    html.theme-mocha.dark .bg-\[\#093E78\]\/85,
-    html.theme-mocha.dark .bg-\[\#093E78\]\/65,
-    html.theme-mocha.dark .bg-\[\#093E78\]\/60,
-    html.theme-mocha.dark .bg-\[\#093E78\]\/55,
-    html.theme-mocha.dark .bg-\[\#093E78\]\/50,
-    html.theme-mocha.dark .bg-\[\#093E78\]\/45,
-    html.theme-mocha.dark .bg-\[\#093E78\]\/40,
-    html.theme-mocha.dark .bg-\[\#093E78\]\/35,
-    html.theme-mocha.dark .bg-\[\#093E78\]\/30,
-    html.theme-mocha.dark .bg-\[\#093E78\]\/25 {
+    html.theme-mocha.dark body:not(.lobby-kiosk-only) .bg-\[\#093E78\]\/85,
+    html.theme-mocha.dark body:not(.lobby-kiosk-only) .bg-\[\#093E78\]\/65,
+    html.theme-mocha.dark body:not(.lobby-kiosk-only) .bg-\[\#093E78\]\/60,
+    html.theme-mocha.dark body:not(.lobby-kiosk-only) .bg-\[\#093E78\]\/55,
+    html.theme-mocha.dark body:not(.lobby-kiosk-only) .bg-\[\#093E78\]\/50,
+    html.theme-mocha.dark body:not(.lobby-kiosk-only) .bg-\[\#093E78\]\/45,
+    html.theme-mocha.dark body:not(.lobby-kiosk-only) .bg-\[\#093E78\]\/40,
+    html.theme-mocha.dark body:not(.lobby-kiosk-only) .bg-\[\#093E78\]\/35,
+    html.theme-mocha.dark body:not(.lobby-kiosk-only) .bg-\[\#093E78\]\/30,
+    html.theme-mocha.dark body:not(.lobby-kiosk-only) .bg-\[\#093E78\]\/25 {
       background-color: rgba(94, 75, 66, 0.55) !important;
     }
-    html.theme-mocha .border-\[\#093E78\],
-    html.theme-mocha .border-\[\#093E78\]\/70,
-    html.theme-mocha .border-\[\#093E78\]\/60,
-    html.theme-mocha .border-\[\#093E78\]\/50,
-    html.theme-mocha .border-\[\#093E78\]\/45,
-    html.theme-mocha .border-sky-400\/35,
-    html.theme-mocha .border-sky-400\/30,
-    html.theme-mocha .border-sky-400\/25 {
+    html.theme-mocha body:not(.lobby-kiosk-only) .border-\[\#093E78\],
+    html.theme-mocha body:not(.lobby-kiosk-only) .border-\[\#093E78\]\/70,
+    html.theme-mocha body:not(.lobby-kiosk-only) .border-\[\#093E78\]\/60,
+    html.theme-mocha body:not(.lobby-kiosk-only) .border-\[\#093E78\]\/50,
+    html.theme-mocha body:not(.lobby-kiosk-only) .border-\[\#093E78\]\/45,
+    html.theme-mocha body:not(.lobby-kiosk-only) .border-sky-400\/35,
+    html.theme-mocha body:not(.lobby-kiosk-only) .border-sky-400\/30,
+    html.theme-mocha body:not(.lobby-kiosk-only) .border-sky-400\/25 {
       border-color: rgba(184, 120, 86, 0.42) !important;
     }
-    html.theme-mocha .text-sky-300,
-    html.theme-mocha .text-sky-400,
-    html.theme-mocha .text-sky-200 {
+    html.theme-mocha body:not(.lobby-kiosk-only) .text-sky-300,
+    html.theme-mocha body:not(.lobby-kiosk-only) .text-sky-400,
+    html.theme-mocha body:not(.lobby-kiosk-only) .text-sky-200 {
       color: #5E4B42 !important;
     }
-    html.theme-mocha.dark .text-sky-300,
-    html.theme-mocha.dark .text-sky-400,
-    html.theme-mocha.dark .text-sky-200 {
+    html.theme-mocha.dark body:not(.lobby-kiosk-only) .text-sky-300,
+    html.theme-mocha.dark body:not(.lobby-kiosk-only) .text-sky-400,
+    html.theme-mocha.dark body:not(.lobby-kiosk-only) .text-sky-200 {
       color: #F2E4DA !important;
     }
     html.theme-mocha .glow-blue,
@@ -323,10 +327,10 @@
       background: rgba(184, 120, 86, 0.55) !important;
     }
 
-    html.theme-mocha:not(.dark) h1,
-    html.theme-mocha:not(.dark) h2,
-    html.theme-mocha:not(.dark) h3,
-    html.theme-mocha:not(.dark) h4 {
+    html.theme-mocha:not(.dark) body:not(.lobby-kiosk-only) h1,
+    html.theme-mocha:not(.dark) body:not(.lobby-kiosk-only) h2,
+    html.theme-mocha:not(.dark) body:not(.lobby-kiosk-only) h3,
+    html.theme-mocha:not(.dark) body:not(.lobby-kiosk-only) h4 {
       color: #2B211C !important;
       font-weight: 800 !important;
       letter-spacing: -0.015em !important;
@@ -338,8 +342,8 @@
       border-left: 3.5px solid #B87856 !important;
       border-radius: 6px !important;
     }
-    html.theme-mocha:not(.dark) .portal-card h2,
-    html.theme-mocha:not(.dark) .portal-card h3 {
+    html.theme-mocha:not(.dark) body:not(.lobby-kiosk-only) .portal-card h2,
+    html.theme-mocha:not(.dark) body:not(.lobby-kiosk-only) .portal-card h3 {
       color: #2B211C !important;
       display: inline-flex;
       align-items: center;
@@ -357,12 +361,12 @@
       color: #2B211C !important;
       font-weight: 800 !important;
     }
-    html.theme-mocha:not(.dark) .text-slate-400,
-    html.theme-mocha:not(.dark) .text-slate-500,
-    html.theme-mocha:not(.dark) .text-slate-600,
-    html.theme-mocha:not(.dark) .text-slate-300,
-    html.theme-mocha:not(.dark) .text-slate-700,
-    html.theme-mocha:not(.dark) .text-slate-800 {
+    html.theme-mocha:not(.dark) body:not(.lobby-kiosk-only) .text-slate-400,
+    html.theme-mocha:not(.dark) body:not(.lobby-kiosk-only) .text-slate-500,
+    html.theme-mocha:not(.dark) body:not(.lobby-kiosk-only) .text-slate-600,
+    html.theme-mocha:not(.dark) body:not(.lobby-kiosk-only) .text-slate-300,
+    html.theme-mocha:not(.dark) body:not(.lobby-kiosk-only) .text-slate-700,
+    html.theme-mocha:not(.dark) body:not(.lobby-kiosk-only) .text-slate-800 {
       color: #3D2E27 !important;
     }
     html.theme-mocha:not(.dark) label,
@@ -370,7 +374,7 @@
       color: #4A3830 !important;
       font-weight: 700 !important;
     }
-    html.theme-mocha:not(.dark) .text-\[\#A3E635\] {
+    html.theme-mocha:not(.dark) body:not(.lobby-kiosk-only) .text-\[\#A3E635\] {
       color: #7C4427 !important;
       font-weight: 800 !important;
     }
@@ -675,11 +679,11 @@
           <span>Continue with Google</span>
         </button>
 
-        <!-- Direct Lobby TV Screen Mode (Shows ONLY Waiting Hall Lobby TV Screen) -->
+        <!-- Direct Lobby TV Screen Mode (Shows ONLY Lobby TV Screen) -->
         <button
           type="button"
           onclick="openLobbyTVDirectMode()"
-          class="w-full py-2.5 px-4 rounded-xl bg-[#093E78]/75 hover:bg-[#093E78] border border-sky-400/45 text-sky-200 font-bold text-xs flex items-center justify-center gap-2 transition-all shadow"
+          class="w-full py-2.5 px-4 rounded-xl bg-[#093E78]/75 hover:bg-[#093E78] border border-sky-400/40 text-sky-100 font-bold text-xs flex items-center justify-center gap-2 transition-all shadow"
         >
           <svg class="w-4 h-4 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
           <span>Open Waiting Hall Lobby TV Screen (Voice Display)</span>
@@ -785,52 +789,58 @@
               type="text"
               oninput="filterSidebarMenu(this.value)"
               placeholder="Search tools..."
-              class="w-full pl-9 pr-10 py-2 rounded-2xl bg-black/5 dark:bg-[#0B0B0C]/60 border border-slate-300/60 dark:border-[#093E78]/60 text-xs text-slate-800 dark:text-slate-200 placeholder-slate-400 outline-none focus:border-[#A3E635]"
+              class="w-full pl-9 pr-11 py-2 rounded-2xl bg-black/5 dark:bg-[#0B0B0C]/60 border border-slate-300/60 dark:border-[#093E78]/60 text-xs text-slate-800 dark:text-slate-200 placeholder-slate-400 outline-none focus:border-[#A3E635]"
             />
             <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#093E78]/40 text-[#A3E635]">RTU</span>
           </div>
         </div>
 
-        <!-- Grouped Glass Navigation Links -->
+        <!-- Grouped Glass Navigation Links (Aligned & Ordered as Requested) -->
         <nav id="sidebar-nav-list" class="px-3.5 py-1.5 space-y-1 overflow-y-auto no-scrollbar flex-1">
-          <div class="sidebar-group-title px-3 pt-2 pb-1 text-[10px] font-bold uppercase tracking-widest text-slate-400/80">MAIN</div>
+          <div class="sidebar-group-title px-3 pt-1.5 pb-1 text-[10px] font-bold uppercase tracking-widest text-slate-400/80">MAIN</div>
 
+          <!-- 1. OP Check-In -->
           <button onclick="switchTab('dashboard')" id="nav-dashboard" data-label="OP Check-In & Queue" class="nav-btn relative w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-sm font-semibold transition-all">
             <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
             <span class="sidebar-label truncate">OP Check-In</span>
             <span class="nav-tooltip hidden items-center px-3 py-1.5 rounded-xl bg-[#093E78] text-[#A3E635] border border-[#A3E635]/40 text-xs font-bold shadow-xl whitespace-nowrap absolute left-16 z-50 pointer-events-none">OP Check-In</span>
           </button>
 
+          <!-- 2. OP Reg & Re-OP -->
           <button onclick="switchTab('register')" id="nav-register" data-label="OP Registration & Re-OP" class="nav-btn relative w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-sm font-medium transition-all">
             <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
             <span class="sidebar-label truncate">OP Reg &amp; Re-OP</span>
             <span class="nav-tooltip hidden items-center px-3 py-1.5 rounded-xl bg-[#093E78] text-[#A3E635] border border-[#A3E635]/40 text-xs font-bold shadow-xl whitespace-nowrap absolute left-16 z-50 pointer-events-none">OP Reg &amp; Re-OP</span>
           </button>
 
+          <!-- 3. OP & Visited History -->
           <button onclick="switchTab('history')" id="nav-history" data-label="OP & Visited History" class="nav-btn relative w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl text-sm font-medium transition-all">
             <div class="flex items-center gap-3 min-w-0">
               <svg class="w-5 h-5 shrink-0 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               <span class="sidebar-label truncate">OP &amp; Visited History</span>
             </div>
-            <span id="nav-visited-history-badge" class="sidebar-label text-[11px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-[#A3E635] text-[#0B0B0C] shrink-0">0</span>
+            <span id="nav-visited-history-badge" class="sidebar-label shrink-0 text-[11px] font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-[#A3E635] text-[#0B0B0C]">0</span>
             <span class="nav-tooltip hidden items-center px-3 py-1.5 rounded-xl bg-[#093E78] text-[#A3E635] border border-[#A3E635]/40 text-xs font-bold shadow-xl whitespace-nowrap absolute left-16 z-50 pointer-events-none">OP &amp; Visited History</span>
           </button>
 
+          <!-- 4. Patient Directory (Placed directly below OP & Visited History) -->
           <button onclick="switchTab('directory')" id="nav-directory" data-label="Patient Directory & Ledger" class="nav-btn relative w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl text-sm font-medium transition-all">
             <div class="flex items-center gap-3 min-w-0">
               <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
               <span class="sidebar-label truncate">Patient Directory</span>
             </div>
-            <span id="nav-active-badge" class="sidebar-label text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#093E78] text-white shrink-0">0</span>
+            <span id="nav-active-badge" class="sidebar-label shrink-0 text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#093E78] text-white">0</span>
             <span class="nav-tooltip hidden items-center px-3 py-1.5 rounded-xl bg-[#093E78] text-[#A3E635] border border-[#A3E635]/40 text-xs font-bold shadow-xl whitespace-nowrap absolute left-16 z-50 pointer-events-none">Patient Directory</span>
           </button>
 
+          <!-- 5. Schedule & Calendar -->
           <button onclick="switchTab('calendar')" id="nav-calendar" data-label="Attendance Calendar" class="nav-btn relative w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-sm font-medium transition-all">
             <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
             <span class="sidebar-label truncate">Schedule &amp; Calendar</span>
             <span class="nav-tooltip hidden items-center px-3 py-1.5 rounded-xl bg-[#093E78] text-[#A3E635] border border-[#A3E635]/40 text-xs font-bold shadow-xl whitespace-nowrap absolute left-16 z-50 pointer-events-none">Schedule &amp; Calendar</span>
           </button>
 
+          <!-- 6. Print Reports & Holidays -->
           <button onclick="switchTab('reports')" id="nav-reports" data-label="Print Reports & Holidays" class="nav-btn relative w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl text-sm font-medium transition-all">
             <div class="flex items-center gap-3 min-w-0">
               <svg class="w-5 h-5 shrink-0 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
@@ -839,12 +849,23 @@
             <span class="nav-tooltip hidden items-center px-3 py-1.5 rounded-xl bg-[#093E78] text-[#A3E635] border border-[#A3E635]/40 text-xs font-bold shadow-xl whitespace-nowrap absolute left-16 z-50 pointer-events-none">Print Reports &amp; Holidays</span>
           </button>
 
+          <!-- 6B. Medication Given Report (Item-Wise & Individual Patient Ledger) -->
+          <button onclick="switchTab('medications')" id="nav-medications" data-label="Medication Given Report" class="nav-btn relative w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl text-sm font-medium transition-all">
+            <div class="flex items-center gap-3 min-w-0">
+              <svg class="w-5 h-5 shrink-0 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+              <span class="sidebar-label truncate">Medication Report</span>
+            </div>
+            <span id="nav-med-dispensed-badge" class="sidebar-label shrink-0 text-[11px] font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-[#093E78] text-[#A3E635]">0</span>
+            <span class="nav-tooltip hidden items-center px-3 py-1.5 rounded-xl bg-[#093E78] text-[#A3E635] border border-[#A3E635]/40 text-xs font-bold shadow-xl whitespace-nowrap absolute left-16 z-50 pointer-events-none">Medication Given Report</span>
+          </button>
+
+          <!-- 7. Lobby TV Display -->
           <button onclick="switchTab('lobby')" id="nav-lobby" data-label="OP Lobby TV Display" class="nav-btn relative w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl text-sm font-medium transition-all">
             <div class="flex items-center gap-3 min-w-0">
               <svg class="w-5 h-5 shrink-0 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
               <span class="sidebar-label truncate">Lobby TV Display</span>
             </div>
-            <span class="sidebar-label text-[10px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-[#A3E635] text-[#0B0B0C] shrink-0">LIVE</span>
+            <span class="sidebar-label shrink-0 text-[10px] font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-[#A3E635] text-[#0B0B0C]">LIVE</span>
             <span class="nav-tooltip hidden items-center px-3 py-1.5 rounded-xl bg-[#093E78] text-[#A3E635] border border-[#A3E635]/40 text-xs font-bold shadow-xl whitespace-nowrap absolute left-16 z-50 pointer-events-none">Lobby TV Display</span>
           </button>
 
@@ -855,7 +876,7 @@
               <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
               <span class="sidebar-label truncate">Finished Archive</span>
             </div>
-            <span id="nav-finished-badge" class="sidebar-label text-[11px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-[#A3E635] text-[#0B0B0C] shrink-0">0</span>
+            <span id="nav-finished-badge" class="sidebar-label shrink-0 text-[11px] font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-[#A3E635] text-[#0B0B0C]">0</span>
             <span class="nav-tooltip hidden items-center px-3 py-1.5 rounded-xl bg-[#093E78] text-[#A3E635] border border-[#A3E635]/40 text-xs font-bold shadow-xl whitespace-nowrap absolute left-16 z-50 pointer-events-none">Finished Archive</span>
           </button>
 
@@ -876,7 +897,7 @@
               <svg class="w-5 h-5 shrink-0 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
               <span class="sidebar-label truncate">Admin Approvals</span>
             </div>
-            <span id="nav-pending-users-badge" class="sidebar-label text-[11px] font-mono font-extrabold px-2 py-0.5 rounded-full bg-amber-400 text-[#0B0B0C] shrink-0">0</span>
+            <span id="nav-pending-users-badge" class="sidebar-label shrink-0 text-[11px] font-mono font-extrabold px-2.5 py-0.5 rounded-full bg-amber-400 text-[#0B0B0C]">0</span>
             <span class="nav-tooltip hidden items-center px-3 py-1.5 rounded-xl bg-[#093E78] text-[#A3E635] border border-[#A3E635]/40 text-xs font-bold shadow-xl whitespace-nowrap absolute left-16 z-50 pointer-events-none">Admin User Approvals</span>
           </button>
         </nav>
@@ -993,57 +1014,104 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5 xl:pb-0 shrink-0">
-          <!-- Live Cloud Sync Status Badge (Click to Force Sync Now) -->
-          <button type="button" onclick="forcePullCloudSync()" id="cloud-sync-badge" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-[11px] font-mono font-bold text-emerald-400 whitespace-nowrap shrink-0 cursor-pointer transition-all" title="Click to Sync Latest Cloud Data Now">
-            <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-            <span id="cloud-sync-label">Connecting Cloud...</span>
-          </button>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5 xl:pb-0 min-w-0">
+            <!-- Live Cloud Sync Status Badge (Click to Force Sync Now) -->
+            <button type="button" onclick="forcePullCloudSync()" id="cloud-sync-badge" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-[11px] font-mono font-bold text-emerald-400 whitespace-nowrap shrink-0 cursor-pointer transition-all" title="Click to Sync Latest Cloud Data Now">
+              <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              <span id="cloud-sync-label">Connecting Cloud...</span>
+            </button>
 
-          <div class="hidden xl:flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-[#093E78]/35 border border-slate-200/70 dark:border-[#093E78]/60 text-xs font-mono font-semibold text-slate-700 dark:text-sky-200 whitespace-nowrap shrink-0">
-            <svg class="w-3.5 h-3.5 text-[#A3E635] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            <span id="live-clock">--:--:--</span>
+            <div class="hidden xl:flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-[#093E78]/35 border border-slate-200/70 dark:border-[#093E78]/60 text-xs font-mono font-semibold text-slate-700 dark:text-sky-200 whitespace-nowrap shrink-0">
+              <svg class="w-3.5 h-3.5 text-[#A3E635] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span id="live-clock">--:--:--</span>
+            </div>
+
+            <button onclick="callNextWaitingToken()" class="px-3.5 py-2 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-xs font-extrabold shadow flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all" title="Call Next Waiting Person to Room (Shortcut: Alt + N)">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>
+              <span>Call Next</span>
+            </button>
+
+            <button onclick="switchTab('medications')" class="px-3 py-2 rounded-xl bg-[#093E78]/55 hover:bg-[#093E78]/80 border border-sky-400/35 text-sky-200 text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all" title="Open Itemized Medication Given Report">
+              <svg class="w-4 h-4 text-[#A3E635] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+              <span>Med Report</span>
+            </button>
+
+            <button onclick="toggleGlassColorPalette()" id="header-palette-toggle-btn" class="px-3 py-2 rounded-xl bg-[#093E78]/55 hover:bg-[#093E78]/80 border border-sky-400/35 text-sky-300 text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all" title="Switch Glass Theme Palette">
+              <span id="header-palette-swatch" class="w-3 h-3 rounded-full bg-[#B87856] ring-1 ring-[#F2E4DA] shrink-0"></span>
+              <span id="header-palette-label">Nude Rose Glass</span>
+            </button>
+
+            <button onclick="switchTab('lobby')" class="px-3 py-2 rounded-xl bg-[#093E78]/55 hover:bg-[#093E78]/80 border border-sky-400/35 text-sky-300 text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all">
+              <svg class="w-4 h-4 text-[#A3E635] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              <span>Lobby TV</span>
+            </button>
+
+            <button onclick="printTotalDetailedReport({ mode: 'date', date: getTodayISO() })" class="px-3 py-2 rounded-xl bg-[#A3E635]/20 hover:bg-[#A3E635]/30 border border-[#A3E635]/45 text-slate-900 dark:text-[#A3E635] text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all" title="Print Today's Total OP Entries Report">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+              <span>Print Today</span>
+            </button>
           </div>
 
-          <button onclick="callNextWaitingToken()" class="px-3.5 py-2 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-xs font-extrabold shadow flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all" title="Call Next Waiting Person to Room">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>
-            <span>Call Next</span>
-          </button>
+          <!-- Clean Frosted-Glass "More" Utilities Dropdown (Placed OUTSIDE overflow-x-auto so it never clips!) -->
+          <div class="relative shrink-0" id="header-more-wrapper">
+            <button
+              type="button"
+              id="header-more-trigger-btn"
+              onclick="toggleHeaderMoreMenu(event)"
+              aria-expanded="false"
+              aria-haspopup="true"
+              class="px-3 py-2 rounded-xl bg-slate-900 dark:bg-[#093E78]/65 hover:bg-slate-800 dark:hover:bg-[#093E78] border border-slate-700/60 dark:border-sky-400/35 text-white text-xs font-bold flex items-center gap-1.5 whitespace-nowrap transition-all"
+              title="More Tools, Reports & Shortcuts"
+            >
+              <span>More</span>
+              <svg id="header-more-chevron" class="w-3.5 h-3.5 text-[#A3E635] transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M19 9l-7 7-7-7"/></svg>
+            </button>
 
-          <button onclick="toggleGlassColorPalette()" id="header-palette-toggle-btn" class="px-3 py-2 rounded-xl bg-[#093E78]/55 hover:bg-[#093E78]/80 border border-sky-400/35 text-sky-300 text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all" title="Switch Glass Theme Palette">
-            <span id="header-palette-swatch" class="w-3 h-3 rounded-full bg-[#B87856] ring-1 ring-[#F2E4DA] shrink-0"></span>
-            <span id="header-palette-label">Nude Rose Glass</span>
-          </button>
+            <div
+              id="header-more-menu"
+              class="hidden absolute right-0 top-full mt-2 w-64 rounded-2xl bg-white/95 dark:bg-[#0B0B0C]/95 backdrop-blur-2xl border border-slate-200 dark:border-[#A3E635]/40 shadow-2xl p-2 z-[90] space-y-1"
+            >
+              <button type="button" onclick="closeHeaderMoreMenu(); switchTab('medications')" class="w-full px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-[#093E78]/55 text-left text-xs font-bold flex items-center gap-2.5 text-slate-800 dark:text-white transition-colors">
+                <svg class="w-4 h-4 text-[#A3E635] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                <span>Medication Given Report</span>
+              </button>
 
-          <button onclick="switchTab('lobby')" class="px-3 py-2 rounded-xl bg-[#093E78]/55 hover:bg-[#093E78]/80 border border-sky-400/35 text-sky-300 text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all">
-            <svg class="w-4 h-4 text-[#A3E635] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-            <span>Lobby TV</span>
-          </button>
+              <button type="button" onclick="closeHeaderMoreMenu(); printTotalDetailedReport({ mode: 'all' })" class="w-full px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-[#093E78]/55 text-left text-xs font-bold flex items-center gap-2.5 text-slate-800 dark:text-white transition-colors">
+                <svg class="w-4 h-4 text-[#A3E635] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                <span>Print All-Time Master Report</span>
+              </button>
 
-          <button onclick="printTotalDetailedReport({ mode: 'date', date: getTodayISO() })" class="px-3 py-2 rounded-xl bg-[#A3E635]/20 hover:bg-[#A3E635]/30 border border-[#A3E635]/45 text-slate-900 dark:text-[#A3E635] text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all" title="Print Today's Total OP Entries Report">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-            <span>Print Today</span>
-          </button>
+              <button type="button" onclick="closeHeaderMoreMenu(); exportTodayAttendanceCSV()" class="w-full px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-[#093E78]/55 text-left text-xs font-bold flex items-center gap-2.5 text-slate-800 dark:text-white transition-colors">
+                <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <span>Export Today's CSV</span>
+              </button>
 
-          <button onclick="printTotalDetailedReport({ mode: 'all' })" class="px-3 py-2 rounded-xl bg-[#093E78] hover:bg-[#155BA8] border border-sky-400/35 text-white text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all" title="Print Complete Master Report (All Patients, Dates & Treatments)">
-            <svg class="w-4 h-4 text-[#A3E635] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-            <span>Print All</span>
-          </button>
+              <button type="button" onclick="closeHeaderMoreMenu(); downloadJSONBackup()" class="w-full px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-[#093E78]/55 text-left text-xs font-bold flex items-center gap-2.5 text-slate-800 dark:text-white transition-colors">
+                <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+                <span>Download JSON Backup</span>
+              </button>
 
-          <button onclick="exportTodayAttendanceCSV()" class="px-3 py-2 rounded-xl bg-slate-900 dark:bg-[#093E78]/40 hover:bg-slate-800 dark:hover:bg-[#093E78]/60 border border-transparent dark:border-sky-400/25 text-white text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all">
-            <svg class="w-4 h-4 text-[#A3E635] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-            <span>CSV</span>
-          </button>
+              <div class="my-1 border-t border-slate-200/70 dark:border-[#093E78]/50"></div>
 
-          <button onclick="openDeleteAllPasswordModal()" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-600 border border-rose-500/40 text-rose-400 hover:text-white text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all" title="Delete All Details & Start Fresh (Password Required)">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-            <span>Delete All</span>
-          </button>
+              <button type="button" onclick="closeHeaderMoreMenu(); openDeleteAllPasswordModal()" class="w-full px-3 py-2 rounded-xl hover:bg-rose-500/20 text-left text-xs font-bold flex items-center gap-2.5 text-rose-400 transition-colors">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                <span>Delete All Details (PIN)</span>
+              </button>
 
-          <button onclick="lockPortalSession()" class="px-3 py-2 rounded-xl bg-[#093E78]/65 hover:bg-[#093E78] border border-[#A3E635]/40 text-[#A3E635] text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all" title="Lock RTU OP Portal">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-            <span>Lock</span>
-          </button>
+              <button type="button" onclick="closeHeaderMoreMenu(); lockPortalSession()" class="w-full px-3 py-2 rounded-xl hover:bg-[#093E78]/60 text-left text-xs font-bold flex items-center gap-2.5 text-[#A3E635] transition-colors">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                <span>Lock RTU OP Portal</span>
+              </button>
+
+              <div class="mt-1 p-2.5 rounded-xl bg-slate-100/80 dark:bg-[#093E78]/35 text-[10px] text-slate-600 dark:text-sky-200 space-y-1">
+                <div class="font-extrabold uppercase tracking-wider text-[#A3E635]">Quick Keyboard Shortcuts</div>
+                <div class="flex justify-between"><span>Focus Patient Search</span><kbd class="font-mono font-bold px-1.5 py-0.2 rounded bg-black/20">/</kbd></div>
+                <div class="flex justify-between"><span>Call Next Token</span><kbd class="font-mono font-bold px-1.5 py-0.2 rounded bg-black/20">Alt + N</kbd></div>
+                <div class="flex justify-between"><span>Close Drawer / Modal</span><kbd class="font-mono font-bold px-1.5 py-0.2 rounded bg-black/20">Esc</kbd></div>
+              </div>
+            </div>
+          </div>
         </div>
       </header>
 
@@ -1052,6 +1120,22 @@
 
         <!-- ==================== TAB 1: OP CHECK-IN, TOKEN ISSUE & TODAY'S ATTENDANCE ==================== -->
         <section id="tab-dashboard" class="space-y-4">
+          <!-- Daily JSON Backup Safety Reminder Banner (Shown once daily until dismissed or downloaded) -->
+          <div id="daily-backup-reminder-bar" class="hidden p-3 rounded-2xl bg-amber-500/15 border border-amber-400/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+            <div class="flex items-center gap-2 text-amber-200">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping shrink-0"></span>
+              <span><strong>Daily Backup Reminder:</strong> Save a local <code class="font-mono font-bold">.JSON</code> backup of today's RTU OP &amp; attendance records for extra safety.</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="downloadJSONBackup()" class="px-3 py-1.5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] font-extrabold text-[11px] shadow">
+                Download Backup Now
+              </button>
+              <button type="button" onclick="dismissDailyBackupReminder()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 text-[11px] font-bold">
+                Later
+              </button>
+            </div>
+          </div>
+
           <!-- Compact KPI Summary Strip -->
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
             <div class="portal-card rounded-xl p-3 sm:p-3.5 relative overflow-hidden">
@@ -1127,13 +1211,22 @@
               </div>
             </div>
 
+            <!-- 1-Tap Recent Returning Patients Strip -->
+            <div id="recent-reop-chips-wrap" class="hidden mb-3 p-2.5 rounded-xl glass-subpanel">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-[#A3E635]">1-Tap Recent Returning Patients (Click to Issue Today's Re-OP Token):</span>
+                <span class="text-[10px] text-slate-400 font-mono">Press <kbd class="px-1 rounded bg-black/20">/</kbd> to Search</span>
+              </div>
+              <div id="recent-reop-chips-list" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
             <!-- Choose Already Registered OP Patient for Today's Re-OP Strip -->
             <div class="p-3 rounded-xl glass-subpanel mb-3 grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-end">
               <div class="lg:col-span-8">
                 <label class="block text-[10px] font-bold uppercase tracking-wider text-[#A3E635] mb-1">
-                  Choose Already-Registered Patient for Re-OP Today (Records Individual Today OP Visit &amp; In-Time)
+                  Choose Already-Registered Patient for Re-OP Today (Auto-fills Last Doctor &amp; Room)
                 </label>
-                <select id="dashboard-reop-patient-select" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0B0B0C]/90 border border-slate-200 dark:border-[#A3E635]/40 focus:border-[#A3E635] outline-none text-xs font-semibold">
+                <select id="dashboard-reop-patient-select" onchange="onDashboardReOpSelectChange(this.value)" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0B0B0C]/90 border border-slate-200 dark:border-[#A3E635]/40 focus:border-[#A3E635] outline-none text-xs font-semibold">
                   <option value="">-- Choose Registered Patient (RTU-OP-...) to Record Re-OP Today --</option>
                 </select>
               </div>
@@ -1164,7 +1257,7 @@
                 </div>
               </div>
               <div class="lg:col-span-6 relative">
-                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Quick Re-OP Search (By Name, OP ID, or Phone)</label>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Quick Re-OP Search (By Name, OP ID, or Phone — Press '/')</label>
                 <div class="relative">
                   <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                     <svg class="w-4 h-4 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
@@ -1328,7 +1421,7 @@
           </div>
         </section>
 
-        <!-- ==================== TAB 1B: OP LOBBY WAITING HALL DISPLAY & VOICE CALLER ==================== -->
+        <!-- ==================== TAB 1B: OP LOBBY WAITING HALL DISPLAY & VOICE CALLER (BILINGUAL EN + தமிழ்) ==================== -->
         <section id="tab-lobby" class="hidden space-y-6">
           <div id="lobby-display-wrapper" class="space-y-6 rounded-3xl">
             <div class="portal-card rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 border-[#093E78]">
@@ -1365,33 +1458,36 @@
                   </svg>
                 </div>
                 <div>
-                  <div class="flex items-center gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
                     <span class="text-[11px] font-bold uppercase tracking-widest text-[#A3E635]" id="lobby-hospital-title">Reaching the Unreached (RTU) • Health &amp; Physiotherapy Centre</span>
                     <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#A3E635]/20 text-[#A3E635]">
                       <span class="w-1.5 h-1.5 rounded-full bg-[#A3E635] animate-ping"></span> LIVE QUEUE
                     </span>
                   </div>
-                  <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Token Number, Room &amp; Doctor Calling Board</h2>
+                  <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Waiting Hall Token, Room &amp; Doctor Calling Board</h2>
                 </div>
               </div>
 
               <div class="flex flex-wrap items-center gap-2">
                 <button onclick="enableLobbyTVAudio()" id="lobby-audio-enable-btn" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center gap-1.5 shadow transition-all">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-                  <span id="lobby-audio-enable-label">TV Voice Auto-Call: Ready</span>
+                  <span id="lobby-audio-enable-label">TV Voice Auto-Call: ON</span>
+                </button>
+                <button onclick="toggleLobbyBilingualVoice()" id="lobby-lang-toggle-btn" class="px-3.5 py-2.5 rounded-xl bg-[#093E78]/75 hover:bg-[#093E78] border border-sky-400/40 text-sky-200 text-xs font-extrabold transition-all" title="Toggle English + Tamil Bilingual Announcement">
+                  <span id="lobby-lang-label">Voice: EN + தமிழ்</span>
                 </button>
                 <button onclick="repeatLastLobbyAnnouncement()" class="px-3.5 py-2.5 rounded-xl bg-[#093E78]/65 hover:bg-[#093E78] border border-sky-400/35 text-sky-300 text-xs font-bold flex items-center gap-2 transition-all">
                   <svg class="w-4 h-4 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
                   Re-Announce Voice
                 </button>
-                <button onclick="callNextWaitingToken()" class="lobby-staff-only-ctrl px-4 py-2.5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-xs font-extrabold shadow-lg flex items-center gap-2 transition-all">
+                <button onclick="callNextWaitingToken()" class="lobby-admin-only-control px-4 py-2.5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-xs font-extrabold shadow-lg flex items-center gap-2 transition-all">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>
                   Call Next Waiting Token
                 </button>
-                <button onclick="printTotalDetailedReport({ mode: 'date', date: getTodayISO() })" class="lobby-staff-only-ctrl px-3.5 py-2.5 rounded-xl bg-[#093E78] hover:bg-[#155BA8] border border-sky-400/35 text-white text-xs font-bold">
+                <button onclick="printTotalDetailedReport({ mode: 'date', date: getTodayISO() })" class="lobby-admin-only-control px-3.5 py-2.5 rounded-xl bg-[#093E78] hover:bg-[#155BA8] border border-sky-400/35 text-white text-xs font-bold">
                   Print Lobby Queue Report
                 </button>
-                <button onclick="printActiveLobbyPatientReport()" class="lobby-staff-only-ctrl px-3.5 py-2.5 rounded-xl bg-[#A3E635]/20 hover:bg-[#A3E635]/30 border border-[#A3E635]/40 text-[#A3E635] text-xs font-bold">
+                <button onclick="printActiveLobbyPatientReport()" class="lobby-admin-only-control px-3.5 py-2.5 rounded-xl bg-[#A3E635]/20 hover:bg-[#A3E635]/30 border border-[#A3E635]/40 text-[#A3E635] text-xs font-bold">
                   Print Calling Patient
                 </button>
                 <button onclick="toggleLobbyFullscreen()" id="lobby-fullscreen-btn" class="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/15 text-xs font-bold transition-all">
@@ -1401,30 +1497,31 @@
                   type="button"
                   id="lobby-exit-kiosk-btn"
                   onclick="lockPortalSession()"
-                  class="hidden px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold flex items-center gap-1.5 shadow transition-all"
-                  title="Exit Waiting Hall Lobby TV & Return to Login"
+                  class="hidden px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold shadow transition-all"
                 >
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
-                  <span>Exit TV / Login</span>
+                  Exit TV / Login
                 </button>
               </div>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
               <div class="lg:col-span-7 portal-card rounded-3xl p-6 sm:p-8 border-2 border-[#A3E635]/50 glow-blue relative overflow-hidden flex flex-col justify-between">
-                <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                   <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-widest bg-[#A3E635] text-[#0B0B0C] calling-pulse">
                     <span class="w-2 h-2 rounded-full bg-[#0B0B0C]"></span>
-                    NOW CALLING TO CONSULTATION ROOM
+                    NOW CALLING • இப்போது அழைக்கப்படுபவர்
                   </span>
                   <span id="lobby-called-time" class="text-xs font-mono text-slate-400">--:--</span>
                 </div>
 
                 <div id="lobby-now-calling-content" class="my-auto py-3"></div>
 
-                <div id="lobby-voice-banner" class="mt-4 p-3.5 rounded-2xl glass-subpanel flex items-center gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-                  <svg class="w-5 h-5 text-[#A3E635] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
-                  <span id="lobby-voice-text">Waiting to call next patient token...</span>
+                <div id="lobby-voice-banner" class="mt-4 p-3.5 rounded-2xl glass-subpanel flex items-start gap-3 text-xs sm:text-sm text-slate-200">
+                  <svg class="w-5 h-5 text-[#A3E635] shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
+                  <div class="space-y-1">
+                    <div id="lobby-voice-text" class="font-semibold text-white">Waiting to call next patient token...</div>
+                    <div id="lobby-voice-text-tamil" class="text-xs font-bold text-[#A3E635]">அடுத்த நோயாளி டோக்கன் அழைப்பிற்காக காத்திருக்கிறது...</div>
+                  </div>
                 </div>
               </div>
 
@@ -1435,14 +1532,14 @@
                       <span class="text-[11px] font-bold uppercase tracking-widest text-sky-400">Live Room Allocation</span>
                       <h3 class="text-lg font-bold text-slate-900 dark:text-white">Physiotherapy Rooms &amp; Doctors</h3>
                     </div>
-                    <button onclick="switchTab('staff')" class="lobby-staff-only-ctrl text-xs font-bold text-[#A3E635] hover:underline">+ Add Dr</button>
+                    <button onclick="switchTab('staff')" class="lobby-admin-only-control text-xs font-bold text-[#A3E635] hover:underline">+ Add Dr</button>
                   </div>
 
                   <div id="lobby-rooms-grid" class="space-y-3"></div>
                 </div>
 
                 <div class="mt-5 pt-4 border-t border-slate-200/70 dark:border-[#093E78]/50 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                  <span>Please keep your RTU OP Card &amp; Token ready</span>
+                  <span>Keep RTU OP Card ready • உங்கள் OP அட்டையை தயாராக வைக்கவும்</span>
                   <span class="font-mono font-bold text-[#A3E635]">RTU OP • G. KALLUPATTI</span>
                 </div>
               </div>
@@ -1451,7 +1548,7 @@
             <div class="portal-card rounded-3xl p-6">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                 <div>
-                  <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Upcoming OP Token Queue (Today)</h3>
+                  <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Upcoming OP Token Queue • காத்திருக்கும் நோயாளிகள் வரிசை</h3>
                   <p class="text-xs text-slate-500 dark:text-slate-400">Click any token card below to announce Patient Name, Room Number, and Consulting Doctor.</p>
                 </div>
                 <span id="lobby-waiting-count" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#093E78] text-[#A3E635]">0 Waiting</span>
@@ -1941,6 +2038,116 @@
           </div>
         </section>
 
+        <!-- ==================== TAB 4C: MEDICATION GIVEN REPORT (ITEM-WISE & INDIVIDUAL PATIENT LEDGER) ==================== -->
+        <section id="tab-medications" class="hidden space-y-6">
+          <div class="portal-card rounded-2xl p-5 sm:p-6 border-[#A3E635]/40">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-5 border-b border-slate-200/70 dark:border-[#093E78]/50">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-[#A3E635]">RTU Pharmacy &amp; Physio Support Dispensing Register</span>
+                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">Medication Given Report (Which Item &amp; How Many Given)</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Tracks itemized medication &amp; ortho support items dispensed per patient, total item-wise quantities, and individual printable medication reports.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button onclick="printMedicationGivenReport()" class="px-4 py-2.5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] font-extrabold text-xs sm:text-sm shadow-lg flex items-center gap-1.5 transition-all">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                  Print Total Medication Report
+                </button>
+                <button onclick="exportMedicationGivenCSV()" class="px-3.5 py-2.5 rounded-xl bg-[#093E78] hover:bg-[#155BA8] border border-sky-400/35 text-white text-xs font-bold">
+                  Export Med CSV
+                </button>
+              </div>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Period Scope</label>
+                <select id="med-report-scope" onchange="onMedReportScopeChange()" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-xs sm:text-sm font-semibold">
+                  <option value="ALL">All-Time Medication Register</option>
+                  <option value="TODAY">Today Only</option>
+                  <option value="DATE">Specific Date</option>
+                  <option value="MONTH">Specific Month</option>
+                </select>
+              </div>
+              <div id="med-report-date-wrap" class="hidden">
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Select Date</label>
+                <input type="date" id="med-report-date-val" onchange="renderMedicationReportTab()" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 text-xs sm:text-sm font-mono" />
+              </div>
+              <div id="med-report-month-wrap" class="hidden">
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Select Month</label>
+                <input type="month" id="med-report-month-val" onchange="renderMedicationReportTab()" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 text-xs sm:text-sm font-mono" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Filter by Medication / Item Name</label>
+                <input
+                  type="text"
+                  id="med-report-item-search"
+                  oninput="renderMedicationReportTab()"
+                  placeholder="e.g., Diclofenac, Paracetamol, Belt..."
+                  class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-xs sm:text-sm"
+                />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Filter by Individual Patient / OP ID</label>
+                <input
+                  type="text"
+                  id="med-report-patient-search"
+                  oninput="renderMedicationReportTab()"
+                  placeholder="Type Patient Name or RTU-OP-..."
+                  class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-xs sm:text-sm"
+                />
+              </div>
+            </div>
+
+            <!-- Summary Strip -->
+            <div id="med-report-summary-strip" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6"></div>
+
+            <!-- 1. Item-Wise Summary Breakdown (Which Item & How Many Given Total) -->
+            <div class="mb-6">
+              <div class="flex items-center justify-between mb-2.5">
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">1. Item-Wise Medication Summary (Which Item &amp; Total How Many Given)</h3>
+                <span class="text-[11px] font-mono text-[#A3E635]">Grouped by Medicine / Support Item</span>
+              </div>
+              <div class="overflow-x-auto rounded-2xl border border-slate-200/70 dark:border-[#093E78]/50">
+                <table class="w-full text-left border-collapse mobile-card-table">
+                  <thead>
+                    <tr class="border-b border-slate-200/70 dark:border-[#093E78]/50 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-sky-300 bg-slate-50/80 dark:bg-[#093E78]/25">
+                      <th class="py-3 px-4 w-12">#</th>
+                      <th class="py-3 px-4">Medication / Item Name</th>
+                      <th class="py-3 px-4 w-48">Total Quantity Given (How Many)</th>
+                      <th class="py-3 px-4 w-40">Patients / Visits Count</th>
+                      <th class="py-3 px-4">Dispensed To (Patients)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="med-item-summary-tbody" class="divide-y divide-slate-200/60 dark:divide-[#093E78]/30 text-xs"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 2. Individual Patient Medication Dispensed Log -->
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">2. Individual Patient Medication Dispensed Log</h3>
+                <span class="text-[11px] font-mono text-sky-400">Print Individual Patient Med Slip per Row</span>
+              </div>
+              <div class="overflow-x-auto rounded-2xl border border-slate-200/70 dark:border-[#093E78]/50">
+                <table class="w-full text-left border-collapse mobile-card-table">
+                  <thead>
+                    <tr class="border-b border-slate-200/70 dark:border-[#093E78]/50 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-sky-300 bg-slate-50/80 dark:bg-[#093E78]/25">
+                      <th class="py-3 px-4 w-32">Date &amp; Token</th>
+                      <th class="py-3 px-4">OP ID &amp; Individual Patient</th>
+                      <th class="py-3 px-4">Which Item(s) &amp; How Many Given</th>
+                      <th class="py-3 px-4 w-44">Doctor &amp; Condition</th>
+                      <th class="py-3 px-4 w-44 text-right">Individual Report</th>
+                    </tr>
+                  </thead>
+                  <tbody id="med-individual-log-tbody" class="divide-y divide-slate-200/60 dark:divide-[#093E78]/30 text-xs"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- ==================== TAB 5: BACKUP, CLOUD SYNC & RTU TRUST PROFILE SETTINGS ==================== -->
         <section id="tab-settings" class="hidden max-w-4xl mx-auto space-y-6">
           <div class="portal-card rounded-2xl p-6 border-[#A3E635]/40 space-y-4">
@@ -2184,22 +2391,28 @@
       </div>
     </div>
 
-    <div class="p-4 border-t border-slate-200/70 dark:border-[#093E78]/50 flex items-center justify-between gap-2.5 bg-slate-50/70 dark:bg-[#0B0B0C]">
-      <button onclick="printPatientOPSlip()" class="flex-1 py-2.5 px-3 rounded-xl bg-[#093E78] hover:bg-[#155BA8] text-white text-xs font-bold flex items-center justify-center gap-1.5 border border-sky-400/35">
-        <svg class="w-4 h-4 text-[#A3E635]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+    <div class="p-4 border-t border-slate-200/70 dark:border-[#093E78]/50 grid grid-cols-3 gap-2 bg-slate-50/70 dark:bg-[#0B0B0C]">
+      <button onclick="printPatientOPSlip()" class="py-2.5 px-2 rounded-xl bg-[#093E78] hover:bg-[#155BA8] text-white text-[11px] font-bold flex items-center justify-center gap-1 border border-sky-400/35">
         OP Token Slip
       </button>
-      <button onclick="printIndividualPatientFullReport(activeDrawerPatientId)" class="flex-1 py-2.5 px-3 rounded-xl bg-[#A3E635] text-[#0B0B0C] hover:bg-[#BEF264] text-xs font-extrabold flex items-center justify-center gap-1.5 shadow">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-        Daily Attendance Report
+      <button onclick="printIndividualPatientMedicationReport(activeDrawerPatientId)" class="py-2.5 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold flex items-center justify-center gap-1 shadow">
+        Med Report
+      </button>
+      <button onclick="printIndividualPatientFullReport(activeDrawerPatientId)" class="py-2.5 px-2 rounded-xl bg-[#A3E635] text-[#0B0B0C] hover:bg-[#BEF264] text-[11px] font-extrabold flex items-center justify-center gap-1 shadow">
+        Daily Report
       </button>
     </div>
   </aside>
 
-  <!-- Toast Notification Banner -->
-  <div id="toast-banner" class="fixed bottom-20 lg:bottom-5 left-4 right-4 sm:left-auto sm:right-5 z-50 translate-y-28 opacity-0 pointer-events-none transition-all duration-300 sm:max-w-sm px-4 py-3.5 rounded-2xl bg-[#0B0B0C]/95 backdrop-blur-xl border border-[#A3E635]/60 text-white shadow-2xl flex items-center gap-3">
-    <span id="toast-icon" class="w-7 h-7 rounded-xl bg-[#093E78] text-[#A3E635] flex items-center justify-center shrink-0 font-bold">✓</span>
-    <div id="toast-message" class="text-xs sm:text-sm font-medium leading-snug">Notification</div>
+  <!-- Toast Notification Banner (Supports optional Quick Print Slip button) -->
+  <div id="toast-banner" class="fixed bottom-20 lg:bottom-5 left-4 right-4 sm:left-auto sm:right-5 z-50 translate-y-28 opacity-0 pointer-events-none transition-all duration-300 sm:max-w-md px-4 py-3.5 rounded-2xl bg-[#0B0B0C]/95 backdrop-blur-xl border border-[#A3E635]/60 text-white shadow-2xl flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <span id="toast-icon" class="w-7 h-7 rounded-xl bg-[#093E78] text-[#A3E635] flex items-center justify-center shrink-0 font-bold">✓</span>
+      <div id="toast-message" class="text-xs sm:text-sm font-medium leading-snug">Notification</div>
+    </div>
+    <button type="button" id="toast-action-btn" class="hidden px-3 py-1.5 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-[11px] font-extrabold shrink-0 pointer-events-auto shadow">
+      Print Slip
+    </button>
   </div>
 
   <!-- Mobile Bottom Quick Navigation Bar (< 1024px) -->
@@ -2220,9 +2433,9 @@
       <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
       <span>Directory</span>
     </button>
-    <button onclick="toggleMobileSidebar(true)" class="flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+    <button type="button" onclick="toggleMobileSidebar(true)" class="flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-semibold text-slate-500 dark:text-slate-400">
       <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-      <span>More</span>
+      <span>Menu</span>
     </button>
   </nav>
 
@@ -2287,6 +2500,30 @@
           </div>
         </div>
 
+        <!-- 1-Tap Condition Bundles & Copy Last Session Accelerator Bar -->
+        <div class="p-3 rounded-2xl glass-subpanel space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#A3E635]">1-Tap Modality Bundles &amp; Quick Fill:</span>
+            <button type="button" id="sc-copy-last-visit-btn" onclick="copyLastSessionToCurrentModal()" class="px-2.5 py-1 rounded-lg bg-[#093E78] hover:bg-[#155BA8] border border-sky-400/35 text-sky-200 text-[10px] font-extrabold transition-all">
+              Same as Last Visit
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="applyScTreatmentBundle(['IFT', 'Short Wave Diathermy (SWD)', 'Strengthening & ROM Exercise'])" class="px-2.5 py-1 rounded-lg bg-[#093E78]/65 hover:bg-[#A3E635] hover:text-[#0B0B0C] text-sky-200 text-[10px] font-bold transition-colors">
+              + Back / Lumbar Bundle
+            </button>
+            <button type="button" onclick="applyScTreatmentBundle(['Ultrasound', 'TENS', 'Strengthening & ROM Exercise'])" class="px-2.5 py-1 rounded-lg bg-[#093E78]/65 hover:bg-[#A3E635] hover:text-[#0B0B0C] text-sky-200 text-[10px] font-bold transition-colors">
+              + Knee Rehab Bundle
+            </button>
+            <button type="button" onclick="applyScTreatmentBundle(['IFT', 'Cervical / Pelvic Traction', 'Strengthening & ROM Exercise'])" class="px-2.5 py-1 rounded-lg bg-[#093E78]/65 hover:bg-[#A3E635] hover:text-[#0B0B0C] text-sky-200 text-[10px] font-bold transition-colors">
+              + Neck / Cervical Bundle
+            </button>
+            <button type="button" onclick="applyScTreatmentBundle(['Electrical Stimulation', 'Gait Training', 'Strengthening & ROM Exercise'])" class="px-2.5 py-1 rounded-lg bg-[#093E78]/65 hover:bg-[#A3E635] hover:text-[#0B0B0C] text-sky-200 text-[10px] font-bold transition-colors">
+              + Neuro / Stroke Bundle
+            </button>
+          </div>
+        </div>
+
         <!-- Treatments Provided -->
         <div class="space-y-2">
           <div class="flex items-center justify-between">
@@ -2312,12 +2549,63 @@
                 <button type="button" id="sc-med-yes-btn" onclick="toggleScMedication(true)" class="px-3 py-1 rounded-lg text-[11px] font-bold transition-all">Yes</button>
               </div>
             </div>
-            <div id="sc-med-details-wrap" class="hidden space-y-1.5">
+            <div id="sc-med-details-wrap" class="hidden space-y-2">
+              <!-- Quick Medication / Item Presets -->
+              <div class="flex flex-wrap gap-1">
+                <button type="button" onclick="quickFillMedPreset('Diclofenac Gel', 1, 'Tube')" class="px-2 py-0.5 rounded bg-[#093E78] hover:bg-[#A3E635] hover:text-[#0B0B0C] text-sky-300 text-[10px] font-bold transition-colors">+ Diclofenac Gel</button>
+                <button type="button" onclick="quickFillMedPreset('Paracetamol 500mg', 10, 'Tablets')" class="px-2 py-0.5 rounded bg-[#093E78] hover:bg-[#A3E635] hover:text-[#0B0B0C] text-sky-300 text-[10px] font-bold transition-colors">+ Paracetamol</button>
+                <button type="button" onclick="quickFillMedPreset('Aceclofenac + Para', 10, 'Tablets')" class="px-2 py-0.5 rounded bg-[#093E78] hover:bg-[#A3E635] hover:text-[#0B0B0C] text-sky-300 text-[10px] font-bold transition-colors">+ Aceclofenac</button>
+                <button type="button" onclick="quickFillMedPreset('Calcium + Vit D3', 10, 'Tablets')" class="px-2 py-0.5 rounded bg-[#093E78] hover:bg-[#A3E635] hover:text-[#0B0B0C] text-sky-300 text-[10px] font-bold transition-colors">+ Calcium D3</button>
+                <button type="button" onclick="quickFillMedPreset('Neurobion Forte', 10, 'Tablets')" class="px-2 py-0.5 rounded bg-[#093E78] hover:bg-[#A3E635] hover:text-[#0B0B0C] text-sky-300 text-[10px] font-bold transition-colors">+ Neurobion</button>
+                <button type="button" onclick="quickFillMedPreset('Knee Support Belt', 1, 'No.')" class="px-2 py-0.5 rounded bg-[#093E78] hover:bg-[#A3E635] hover:text-[#0B0B0C] text-sky-300 text-[10px] font-bold transition-colors">+ Knee Belt</button>
+              </div>
+
+              <!-- Add Item Name + Quantity ('How Many') Row -->
+              <div class="grid grid-cols-12 gap-1.5 items-center">
+                <input
+                  type="text"
+                  id="sc-med-item-name"
+                  placeholder="Which item / medicine..."
+                  class="col-span-6 px-2.5 py-2 rounded-xl bg-white dark:bg-[#0B0B0C] border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-xs"
+                />
+                <input
+                  type="number"
+                  id="sc-med-item-qty"
+                  min="1"
+                  value="1"
+                  placeholder="Qty"
+                  title="How many given"
+                  class="col-span-2 px-2 py-2 rounded-xl bg-white dark:bg-[#0B0B0C] border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-xs font-mono font-bold text-center"
+                />
+                <select
+                  id="sc-med-item-unit"
+                  class="col-span-2 px-1.5 py-2 rounded-xl bg-white dark:bg-[#0B0B0C] border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-[11px] font-semibold"
+                >
+                  <option value="Tablets">Tabs</option>
+                  <option value="Tube">Tube</option>
+                  <option value="Strip">Strip</option>
+                  <option value="Bottle">Bottle</option>
+                  <option value="No.">No.</option>
+                  <option value="Capsules">Caps</option>
+                </select>
+                <button
+                  type="button"
+                  onclick="addScMedicationItem()"
+                  class="col-span-2 py-2 px-2 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] font-extrabold text-xs shadow-sm"
+                  title="Add Medication Item"
+                >
+                  + Add
+                </button>
+              </div>
+
+              <!-- Added Medication Items List (Shows Which Item & How Many) -->
+              <div id="sc-med-items-list" class="space-y-1"></div>
+
               <input
                 type="text"
                 id="sc-med-details"
-                placeholder="Enter medicine / ointment / analgesic given..."
-                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#0B0B0C] border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-xs"
+                placeholder="Additional dosage / remarks (optional)..."
+                class="w-full px-3 py-1.5 rounded-xl bg-white dark:bg-[#0B0B0C] border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-[11px]"
               />
             </div>
             <p id="sc-med-none-hint" class="text-[11px] text-slate-400">Marked as: <strong>No Medication Given</strong></p>
@@ -2696,6 +2984,7 @@
     const HAS_LOCAL_USER_EDITS_KEY = 'rtu_physio_op_has_local_edits_v1';
     const PORTAL_AUTH_SESSION_KEY = 'rtu_physio_op_unlocked_session';
     const PORTAL_USER_SESSION_KEY = 'rtu_physio_op_user_session_v1';
+    const DAILY_BACKUP_DISMISSED_KEY = 'rtu_daily_backup_dismissed_date_v1';
     const ADMIN_EMAIL = 'dharunlogeshmdu@gmail.com';
     const PORTAL_ACCESS_PASSWORD = '2525';
 
@@ -2848,10 +3137,12 @@
     let activeDrawerPatientId = null;
     let isLobbyFullscreen = false;
     let isLobbyTVAudioEnabled = true;
+    let isLobbyBilingualVoiceEnabled = true;
 
     // Daily Session Clinical Modal State
     let scSelectedTreatments = [];
     let scMedicationGiven = false;
+    let scMedicationItems = [];
     let scStimulationGiven = false;
     let scPulseChecked = false;
 
@@ -2957,19 +3248,6 @@
       return workingLeaveDays;
     }
 
-    function getPreviousGapBeforeVisit(patient, visitDateISO) {
-      if (!patient.visits || patient.visits.length === 0) return 0;
-      const priorDates = patient.visits
-        .map(v => v.date)
-        .filter(d => d < visitDateISO)
-        .sort((a, b) => b.localeCompare(a));
-      if (priorDates.length === 0) return 0;
-      const [y1, m1, d1] = priorDates[0].split('-').map(Number);
-      const [y2, m2, d2] = visitDateISO.split('-').map(Number);
-      const diff = Math.floor((new Date(y2, m2 - 1, d2) - new Date(y1, m1 - 1, d1)) / (1000 * 60 * 60 * 24));
-      return Math.max(0, diff - 1);
-    }
-
     function isPatientFinished(patient) {
       return Boolean(patient && patient.status === 'finished');
     }
@@ -3015,6 +3293,35 @@
       return list || custom || 'Standard Physio Session';
     }
 
+    function getNormalizedVisitMedItems(visit) {
+      if (!visit || !visit.medicationGiven) return [];
+      if (Array.isArray(visit.medicationItems) && visit.medicationItems.length > 0) {
+        return visit.medicationItems.map(m => ({
+          name: String(m.name || '').trim(),
+          qty: Math.max(1, parseInt(m.qty, 10) || 1),
+          unit: String(m.unit || 'No.').trim()
+        })).filter(m => m.name);
+      }
+      if (visit.medicationDetails && visit.medicationDetails.trim()) {
+        return [{
+          name: visit.medicationDetails.trim(),
+          qty: 1,
+          unit: 'Item'
+        }];
+      }
+      return [{ name: 'Prescribed Medication', qty: 1, unit: 'Item' }];
+    }
+
+    function formatMedicationItemsSummary(visit) {
+      if (!visit || !visit.medicationGiven) return 'No';
+      const items = getNormalizedVisitMedItems(visit);
+      const itemStr = items.map(m => `${m.name} (${m.qty} ${m.unit})`).join(', ');
+      const note = visit.medicationDetails && Array.isArray(visit.medicationItems) && visit.medicationItems.length > 0
+        ? ` — ${visit.medicationDetails}`
+        : '';
+      return `${itemStr}${note}`;
+    }
+
     // ==================== DAILY 12:01 AM RESET WATCHER & REMOTE LOBBY TV VOICE ====================
     function initDaily1201ResetWatcher() {
       setInterval(() => {
@@ -3046,6 +3353,13 @@
       if (!silent) {
         showToast('Lobby TV Auto-Voice Announcements Enabled!', 'success');
       }
+    }
+
+    function toggleLobbyBilingualVoice() {
+      isLobbyBilingualVoiceEnabled = !isLobbyBilingualVoiceEnabled;
+      const lbl = document.getElementById('lobby-lang-label');
+      if (lbl) lbl.textContent = isLobbyBilingualVoiceEnabled ? 'Voice: EN + தமிழ்' : 'Voice: English Only';
+      showToast(isLobbyBilingualVoiceEnabled ? 'Bilingual English + Tamil announcements enabled.' : 'English-only announcements enabled.', 'success');
     }
 
     function handleIncomingRemoteLobbyCall(callObj) {
@@ -3216,13 +3530,12 @@
 
     function switchTab(tabId) {
       const currentUser = getCurrentLoggedUser();
-      if (currentUser && currentUser.role === 'lobby_tv') {
+      if (currentUser && currentUser.role === 'lobby_tv' && tabId !== 'lobby') {
         tabId = 'lobby';
-        applyLobbyKioskMode(true);
       }
 
       activeTab = tabId;
-      const tabs = ['dashboard', 'register', 'history', 'directory', 'finished', 'calendar', 'reports', 'lobby', 'staff', 'settings', 'approvals'];
+      const tabs = ['dashboard', 'register', 'history', 'directory', 'finished', 'calendar', 'reports', 'medications', 'lobby', 'staff', 'settings', 'approvals'];
       const titles = {
         dashboard: 'Reaching the Unreached (RTU) • Physiotherapy OP Desk',
         register: 'RTU Physiotherapy OP Registration & Re-OP Entry',
@@ -3231,6 +3544,7 @@
         finished: 'Finished / Discharged Patients Archive',
         calendar: 'Monthly Attendance Calendar',
         reports: 'Attendance Print Reports & RTU Campus Holidays',
+        medications: 'Medication Given Report • Which Item & How Many Dispensed',
         lobby: 'RTU OP Lobby Token & Room Calling Display',
         staff: 'Doctors, Physiotherapists & Staff Roster',
         settings: 'RTU Organization Profile & Cloud Backup Settings',
@@ -3269,6 +3583,7 @@
       const titleEl = document.getElementById('page-title');
       if (titleEl && titles[tabId]) titleEl.textContent = titles[tabId];
       toggleMobileSidebar(false);
+      closeHeaderMoreMenu();
       if (tabId === 'settings') loadSettingsForm();
       refreshAllViews();
       syncCheckinRoomPreview();
@@ -3302,7 +3617,7 @@
       `;
     }
 
-    // ==================== RE-OP DROPDOWNS & CORE VISIT LOGGING ====================
+    // ==================== RE-OP DROPDOWNS, 1-TAP CHIPS & CORE VISIT LOGGING ====================
     function populateReOpPatientDropdowns() {
       const allPatients = [...(appState.patients || [])].sort((a, b) => a.opNumber.localeCompare(b.opNumber));
       const optionsHTML = `<option value="">-- Choose Registered Patient (RTU-OP-...) to Record Re-OP Today --</option>` +
@@ -3315,6 +3630,58 @@
         sel.innerHTML = optionsHTML;
         if (prev && allPatients.some(p => p.id === prev)) sel.value = prev;
       });
+    }
+
+    function renderRecentReOpChips() {
+      const wrap = document.getElementById('recent-reop-chips-wrap');
+      const listEl = document.getElementById('recent-reop-chips-list');
+      if (!wrap || !listEl) return;
+
+      const today = getTodayISO();
+      const candidates = getActivePatients()
+        .filter(p => !hasVisitedOnDate(p, today))
+        .sort((a, b) => (getLastVisitDate(b) || '').localeCompare(getLastVisitDate(a) || ''))
+        .slice(0, 5);
+
+      if (candidates.length === 0) {
+        wrap.classList.add('hidden');
+        listEl.innerHTML = '';
+        return;
+      }
+
+      wrap.classList.remove('hidden');
+      listEl.innerHTML = candidates.map(p => `
+        <button
+          type="button"
+          onclick="quickChipCheckInPatient('${p.id}')"
+          class="px-3 py-1.5 rounded-xl bg-[#093E78]/55 hover:bg-[#A3E635] text-sky-200 hover:text-[#0B0B0C] border border-sky-400/35 hover:border-[#A3E635] text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm"
+          title="1-Tap Check-In for ${escapeHTML(p.name)} (${escapeHTML(p.doctorName || 'Physio')} • ${escapeHTML(p.room || 'Room 01')})"
+        >
+          <span class="font-mono text-[10px] opacity-85">${escapeHTML(p.opNumber)}</span>
+          <span>${escapeHTML(p.name)}</span>
+          <span class="text-[10px] opacity-80">+ Token</span>
+        </button>
+      `).join('');
+    }
+
+    function quickChipCheckInPatient(patientId) {
+      const patient = appState.patients.find(p => p.id === patientId);
+      if (!patient) return;
+      logPatientVisit(patientId, getTodayISO(), patient.doctorId || null, true);
+    }
+
+    function onDashboardReOpSelectChange(patientId) {
+      if (!patientId) return;
+      const patient = appState.patients.find(p => p.id === patientId);
+      if (!patient) return;
+      const docSel = document.getElementById('checkin-doctor-select');
+      if (docSel && patient.doctorId) {
+        const exists = Array.from(docSel.options).some(o => o.value === patient.doctorId);
+        if (exists) {
+          docSel.value = patient.doctorId;
+          syncCheckinRoomPreview();
+        }
+      }
     }
 
     function recordReOpFromDashboardDropdown() {
@@ -3346,6 +3713,11 @@
       }
       const p = appState.patients.find(item => item.id === patientId);
       if (!p) return;
+      const docSel = document.getElementById('reg-doctor-select');
+      if (docSel && p.doctorId) {
+        const exists = Array.from(docSel.options).some(o => o.value === p.doctorId);
+        if (exists) docSel.value = p.doctorId;
+      }
       box.classList.remove('hidden');
       box.innerHTML = `
         <div class="p-3 rounded-xl bg-white/80 dark:bg-[#0B0B0C]/85 border border-[#A3E635]/40 flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -3402,7 +3774,14 @@
       saveState();
       refreshAllViews();
 
-      showToast(`${isReOp ? 'Re-OP Recorded! ' : ''}Token ${token} issued for ${patient.name} → ${doc.room} (${doc.name}) • Visit #${patient.visits.length}`, 'success');
+      showToast(
+        `${isReOp ? 'Re-OP Recorded! ' : ''}Token ${token} issued for ${patient.name} → ${doc.room} (${doc.name}) • Visit #${patient.visits.length}`,
+        'success',
+        {
+          label: 'Print Slip',
+          onClick: () => printQuickPatientTokenSlip(patient.id, targetDate)
+        }
+      );
       return true;
     }
 
@@ -3541,6 +3920,8 @@
 
       populateDoctorSelects();
       populateReOpPatientDropdowns();
+      renderRecentReOpChips();
+      updateDailyBackupReminderUI();
 
       const tbody = document.getElementById('today-attendance-tbody');
       if (!tbody) return;
@@ -3673,12 +4054,22 @@
       document.getElementById('sc-in-time').value = visit.time || getCurrentTime12H();
       document.getElementById('sc-out-time').value = visit.outTime || getCurrentTime12H();
 
+      const hasPriorSessions = patient.visits.some(v => v.date !== dateISO && ((Array.isArray(v.treatments) && v.treatments.length > 0) || v.treatmentNotes));
+      const copyBtn = document.getElementById('sc-copy-last-visit-btn');
+      if (copyBtn) copyBtn.classList.toggle('hidden', !hasPriorSessions);
+
       scSelectedTreatments = Array.isArray(visit.treatments) ? [...visit.treatments] : [];
       renderScTreatmentPills();
       document.getElementById('sc-treatment-custom').value = visit.treatmentNotes || '';
 
       scMedicationGiven = Boolean(visit.medicationGiven);
-      document.getElementById('sc-med-details').value = visit.medicationDetails || '';
+      scMedicationItems = scMedicationGiven ? getNormalizedVisitMedItems(visit).map(item => ({ ...item })) : [];
+      document.getElementById('sc-med-details').value = Array.isArray(visit.medicationItems) ? (visit.medicationDetails || '') : '';
+      const medNameInput = document.getElementById('sc-med-item-name');
+      const medQtyInput = document.getElementById('sc-med-item-qty');
+      if (medNameInput) medNameInput.value = '';
+      if (medQtyInput) medQtyInput.value = '1';
+      renderScMedicationItemsList();
       toggleScMedication(scMedicationGiven);
 
       scStimulationGiven = Boolean(visit.stimulationGiven);
@@ -3695,6 +4086,46 @@
       const modal = document.getElementById('session-clinical-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+    }
+
+    function applyScTreatmentBundle(treatmentsList) {
+      scSelectedTreatments = [...treatmentsList];
+      renderScTreatmentPills();
+      showToast(`Applied ${treatmentsList.length}-modality treatment bundle.`, 'success');
+    }
+
+    function copyLastSessionToCurrentModal() {
+      const patientId = document.getElementById('sc-patient-id')?.value;
+      const dateISO = document.getElementById('sc-date-iso')?.value;
+      const patient = appState.patients.find(p => p.id === patientId);
+      if (!patient) return;
+
+      const priorVisits = [...patient.visits]
+        .filter(v => v.date !== dateISO && ((Array.isArray(v.treatments) && v.treatments.length > 0) || v.treatmentNotes))
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      if (priorVisits.length === 0) {
+        showToast('No previous treatment session found to copy.', 'warning');
+        return;
+      }
+
+      const prev = priorVisits[0];
+      scSelectedTreatments = Array.isArray(prev.treatments) ? [...prev.treatments] : [];
+      renderScTreatmentPills();
+      document.getElementById('sc-treatment-custom').value = prev.treatmentNotes || '';
+
+      toggleScMedication(Boolean(prev.medicationGiven));
+      scMedicationItems = prev.medicationGiven ? getNormalizedVisitMedItems(prev).map(item => ({ ...item })) : [];
+      renderScMedicationItemsList();
+      document.getElementById('sc-med-details').value = Array.isArray(prev.medicationItems) ? (prev.medicationDetails || '') : '';
+
+      toggleScStimulation(Boolean(prev.stimulationGiven));
+      document.getElementById('sc-stim-intensity').value = prev.stimulationIntensity || '';
+
+      toggleScPulseRate(Boolean(prev.pulseChecked));
+      document.getElementById('sc-pulse-rate-val').value = prev.pulseRate || '';
+
+      showToast(`Copied treatment settings from ${formatDisplayDate(prev.date)}.`, 'success');
     }
 
     function closeSessionClinicalModal() {
@@ -3755,12 +4186,75 @@
         noBtn.className = 'px-3 py-1 rounded-lg text-[11px] font-bold text-slate-500 dark:text-slate-400';
         wrap.classList.remove('hidden');
         hint.classList.add('hidden');
+        renderScMedicationItemsList();
       } else {
         noBtn.className = 'px-3 py-1 rounded-lg text-[11px] font-extrabold bg-[#093E78] text-white shadow';
         yesBtn.className = 'px-3 py-1 rounded-lg text-[11px] font-bold text-slate-500 dark:text-slate-400';
         wrap.classList.add('hidden');
         hint.classList.remove('hidden');
       }
+    }
+
+    function quickFillMedPreset(itemName, qty, unit) {
+      const existing = scMedicationItems.find(m => m.name.toLowerCase() === itemName.toLowerCase() && m.unit === unit);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        scMedicationItems.push({ name: itemName, qty, unit });
+      }
+      renderScMedicationItemsList();
+    }
+
+    function addScMedicationItem() {
+      const nameInput = document.getElementById('sc-med-item-name');
+      const qtyInput = document.getElementById('sc-med-item-qty');
+      const unitSel = document.getElementById('sc-med-item-unit');
+      if (!nameInput || !qtyInput || !unitSel) return;
+
+      const name = nameInput.value.trim();
+      const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+      const unit = unitSel.value || 'Tablets';
+
+      if (!name) {
+        showToast('Enter which medication or item was given.', 'warning');
+        nameInput.focus();
+        return;
+      }
+
+      const existing = scMedicationItems.find(m => m.name.toLowerCase() === name.toLowerCase() && m.unit === unit);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        scMedicationItems.push({ name, qty, unit });
+      }
+
+      nameInput.value = '';
+      qtyInput.value = '1';
+      nameInput.focus();
+      renderScMedicationItemsList();
+    }
+
+    function removeScMedicationItem(idx) {
+      scMedicationItems.splice(idx, 1);
+      renderScMedicationItemsList();
+    }
+
+    function renderScMedicationItemsList() {
+      const container = document.getElementById('sc-med-items-list');
+      if (!container) return;
+      if (scMedicationItems.length === 0) {
+        container.innerHTML = `<div class="text-[11px] text-slate-400 italic px-1">No items added yet. Pick a quick medicine above or enter item name &amp; quantity.</div>`;
+        return;
+      }
+      container.innerHTML = scMedicationItems.map((m, idx) => `
+        <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-white/80 dark:bg-[#0B0B0C]/90 border border-[#A3E635]/40 text-xs">
+          <div class="min-w-0 truncate">
+            <strong class="text-slate-900 dark:text-white">${escapeHTML(m.name)}</strong>
+            <span class="ml-1.5 px-2 py-0.5 rounded-full bg-[#A3E635]/20 text-[#A3E635] font-mono text-[10px] font-extrabold">${m.qty} ${escapeHTML(m.unit)}</span>
+          </div>
+          <button type="button" onclick="removeScMedicationItem(${idx})" class="text-rose-400 hover:text-rose-300 font-bold text-xs px-1.5" title="Remove Item">✕</button>
+        </div>
+      `).join('');
     }
 
     function toggleScStimulation(isGiven) {
@@ -3827,12 +4321,23 @@
       const outTime = document.getElementById('sc-out-time').value.trim() || getCurrentTime12H();
       const customTreatment = document.getElementById('sc-treatment-custom').value.trim();
       const medDetails = document.getElementById('sc-med-details').value.trim();
+      const pendingMedName = (document.getElementById('sc-med-item-name')?.value || '').trim();
+      const pendingMedQty = Math.max(1, parseInt(document.getElementById('sc-med-item-qty')?.value, 10) || 1);
+      const pendingMedUnit = document.getElementById('sc-med-item-unit')?.value || 'Tablets';
       const stimIntensity = document.getElementById('sc-stim-intensity').value.trim();
       const pulseRateVal = document.getElementById('sc-pulse-rate-val').value.trim();
       const improvementStatus = document.getElementById('sc-improvement-status').value;
       const improvementNote = document.getElementById('sc-improvement-note').value.trim();
       const scLeaveReason = (document.getElementById('sc-leave-reason-select')?.value || '').trim();
       const scLeaveNote = (document.getElementById('sc-leave-reason-note')?.value || '').trim();
+
+      const finalMedItems = scMedicationGiven ? scMedicationItems.map(m => ({ ...m })) : [];
+      if (scMedicationGiven && pendingMedName) {
+        finalMedItems.push({ name: pendingMedName, qty: pendingMedQty, unit: pendingMedUnit });
+      }
+      if (scMedicationGiven && finalMedItems.length === 0) {
+        finalMedItems.push({ name: medDetails || 'Prescribed Medication', qty: 1, unit: 'Item' });
+      }
 
       visit.time = inTime;
       visit.outTime = outTime;
@@ -3841,7 +4346,10 @@
       visit.treatments = [...scSelectedTreatments];
       visit.treatmentNotes = customTreatment;
       visit.medicationGiven = scMedicationGiven;
-      visit.medicationDetails = scMedicationGiven ? (medDetails || 'Given as prescribed') : '';
+      visit.medicationItems = finalMedItems;
+      visit.medicationDetails = scMedicationGiven
+        ? (medDetails || finalMedItems.map(m => `${m.name} (${m.qty} ${m.unit})`).join(', '))
+        : '';
       visit.stimulationGiven = scStimulationGiven;
       visit.stimulationIntensity = scStimulationGiven ? (stimIntensity || 'Standard Intensity') : '';
       visit.pulseChecked = scPulseChecked;
@@ -3927,7 +4435,92 @@
       }
     }
 
-    // ==================== ONE-TIME PERSISTENT LOGIN, GOOGLE SIGN-IN, REGISTRATION & LOBBY TV KIOSK MODE ====================
+    // ==================== HEADER MORE MENU, KEYBOARD SHORTCUTS & DAILY BACKUP ====================
+    function toggleHeaderMoreMenu(event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      const menu = document.getElementById('header-more-menu');
+      const trigger = document.getElementById('header-more-trigger-btn');
+      const chevron = document.getElementById('header-more-chevron');
+      if (!menu) return;
+
+      const isCurrentlyHidden = menu.classList.contains('hidden');
+      if (isCurrentlyHidden) {
+        menu.classList.remove('hidden');
+        if (trigger) trigger.setAttribute('aria-expanded', 'true');
+        if (chevron) chevron.classList.add('rotate-180');
+      } else {
+        menu.classList.add('hidden');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        if (chevron) chevron.classList.remove('rotate-180');
+      }
+    }
+
+    function closeHeaderMoreMenu() {
+      const menu = document.getElementById('header-more-menu');
+      const trigger = document.getElementById('header-more-trigger-btn');
+      const chevron = document.getElementById('header-more-chevron');
+      if (menu) menu.classList.add('hidden');
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      if (chevron) chevron.classList.remove('rotate-180');
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('header-more-wrapper');
+      if (wrapper && !wrapper.contains(e.target)) {
+        closeHeaderMoreMenu();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const lockScreen = document.getElementById('login-lock-screen');
+      if (lockScreen && !lockScreen.classList.contains('hidden')) return;
+
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select';
+
+      if (e.key === 'Escape') {
+        closeHeaderMoreMenu();
+        closeSessionClinicalModal();
+        closeFinishPatientModal();
+        closeConfirmModal();
+        closeDeleteAllPasswordModal();
+        closeWhatsAppTokenModal();
+        closeLeaveReasonModal();
+        closePatientDrawer();
+        return;
+      }
+
+      if (!isTyping && e.key === '/') {
+        e.preventDefault();
+        if (activeTab !== 'dashboard') switchTab('dashboard');
+        const searchBox = document.getElementById('quick-checkin-input');
+        if (searchBox) searchBox.focus();
+      }
+
+      if (e.altKey && (e.key === 'n' || e.key === 'N')) {
+        e.preventDefault();
+        callNextWaitingToken();
+      }
+    });
+
+    function updateDailyBackupReminderUI() {
+      const bar = document.getElementById('daily-backup-reminder-bar');
+      if (!bar) return;
+      const today = getTodayISO();
+      const dismissedDate = localStorage.getItem(DAILY_BACKUP_DISMISSED_KEY);
+      const hasPatients = Array.isArray(appState.patients) && appState.patients.length > 0;
+      bar.classList.toggle('hidden', !hasPatients || dismissedDate === today);
+    }
+
+    function dismissDailyBackupReminder() {
+      localStorage.setItem(DAILY_BACKUP_DISMISSED_KEY, getTodayISO());
+      updateDailyBackupReminderUI();
+    }
+
+    // ==================== ONE-TIME PERSISTENT LOGIN, KIOSK TV MODE & ADMIN APPROVALS ====================
     function getCurrentLoggedUser() {
       try {
         const raw = localStorage.getItem(PORTAL_USER_SESSION_KEY) || sessionStorage.getItem(PORTAL_USER_SESSION_KEY);
@@ -4027,7 +4620,7 @@
       document.getElementById('portal-login-error')?.classList.add('hidden');
       document.getElementById('login-lock-screen')?.classList.add('hidden');
       document.getElementById('app-shell')?.classList.remove('hidden');
-      applyLobbyKioskMode(userSessionObj && userSessionObj.role === 'lobby_tv');
+      applyLobbyKioskMode(userSessionObj.role === 'lobby_tv');
       updateLoggedUserBanner();
       refreshAllViews();
       if (typeof window.pullLatestCloudStateNow === 'function') {
@@ -4038,6 +4631,7 @@
 
     function lockPortalSession() {
       applyLobbyKioskMode(false);
+      closeHeaderMoreMenu();
       localStorage.removeItem(PORTAL_AUTH_SESSION_KEY);
       localStorage.removeItem(PORTAL_USER_SESSION_KEY);
       sessionStorage.removeItem(PORTAL_AUTH_SESSION_KEY);
@@ -4067,7 +4661,6 @@
           },
           'Welcome Admin (dharunlogeshmdu@gmail.com)! One-time login saved.'
         );
-        switchTab('dashboard');
         return;
       }
 
@@ -4085,7 +4678,6 @@
             },
             `Welcome back, ${matchedUser.name}! One-time login saved.`
           );
-          switchTab('dashboard');
           return;
         } else {
           if (errEl) {
@@ -4156,7 +4748,6 @@
             },
             `Signed in with Google as Admin (${gEmail})!`
           );
-          switchTab('dashboard');
           return;
         }
 
@@ -4188,7 +4779,6 @@
             },
             `Signed in with Google as ${existing.name}!`
           );
-          switchTab('dashboard');
         } else {
           if (errEl) {
             errEl.textContent = `Google account (${gEmail}) registered! Awaiting approval from Admin (${ADMIN_EMAIL}).`;
@@ -4259,7 +4849,7 @@
           role: 'lobby_tv',
           provider: 'tv_display'
         },
-        'Waiting Hall Lobby TV Display Mode active!'
+        'Waiting Hall Lobby TV Display activated!'
       );
       applyLobbyKioskMode(true);
       switchTab('lobby');
@@ -4462,7 +5052,7 @@
       tbody.innerHTML = filtered.map(({ patient: p, visit: v, visitNumber, visitType }) => {
         const isCompleted = v.status === 'Completed';
         const treatSummary = formatTreatmentSummary(v);
-        const medStr = v.medicationGiven ? `Meds: ${escapeHTML(v.medicationDetails || 'Yes')}` : 'Meds: No';
+        const medStr = v.medicationGiven ? `Meds: ${escapeHTML(formatMedicationItemsSummary(v))}` : 'Meds: No';
         const stimStr = v.stimulationGiven ? `Stim: ${escapeHTML(v.stimulationIntensity || 'Given')}` : 'Stim: Not Given';
         const pulseStr = v.pulseChecked ? `Pulse: ${escapeHTML(v.pulseRate || 'Checked')}` : '';
 
@@ -4667,10 +5257,11 @@
       pendingConfirmCallback = null;
     }
 
-    function showToast(message, type = 'success') {
+    function showToast(message, type = 'success', actionOpt = null) {
       const banner = document.getElementById('toast-banner');
       const msgEl = document.getElementById('toast-message');
       const iconEl = document.getElementById('toast-icon');
+      const actionBtn = document.getElementById('toast-action-btn');
       if (!banner || !msgEl) return;
 
       msgEl.textContent = message;
@@ -4684,11 +5275,25 @@
         }
       }
 
+      if (actionBtn) {
+        if (actionOpt && typeof actionOpt.onClick === 'function') {
+          actionBtn.textContent = actionOpt.label || 'Print Slip';
+          actionBtn.classList.remove('hidden');
+          actionBtn.onclick = () => {
+            actionOpt.onClick();
+            banner.classList.add('translate-y-28', 'opacity-0');
+          };
+        } else {
+          actionBtn.classList.add('hidden');
+          actionBtn.onclick = null;
+        }
+      }
+
       banner.classList.remove('translate-y-28', 'opacity-0');
       clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => {
         banner.classList.add('translate-y-28', 'opacity-0');
-      }, 3600);
+      }, actionOpt ? 5200 : 3600);
     }
 
     // ==================== HOSPITAL HEADER & SETTINGS ====================
@@ -4757,6 +5362,7 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
+      dismissDailyBackupReminder();
       showToast('Downloaded JSON backup file.', 'success');
     }
 
@@ -5005,7 +5611,7 @@
             v.time || '',
             v.outTime || '',
             formatTreatmentSummary(v),
-            v.medicationGiven ? `Yes (${v.medicationDetails || ''})` : 'No',
+            v.medicationGiven ? formatMedicationItemsSummary(v) : 'No',
             v.stimulationGiven ? `Given (${v.stimulationIntensity || ''})` : 'Not Given',
             v.pulseChecked ? `Yes (${v.pulseRate || 'Checked'})` : 'Not Checked',
             `${v.improvementStatus || ''} ${v.improvementNote ? '- ' + v.improvementNote : ''}`.trim(),
@@ -5520,27 +6126,50 @@
         checkinToday
           ? `Registered ${name} (${opNumber}) • Token ${issuedToken} issued for ${doc.room} (${doc.name})!`
           : `Registered ${name} (${opNumber}) successfully!`,
-        'success'
+        'success',
+        checkinToday
+          ? {
+              label: 'Print Slip',
+              onClick: () => printQuickPatientTokenSlip(newId, today)
+            }
+          : null
       );
     }
 
-    // ==================== LOBBY DISPLAY & VOICE ANNOUNCEMENTS ====================
+    // ==================== LOBBY DISPLAY & BILINGUAL VOICE ANNOUNCEMENTS ====================
     function completeVisitAndMoveToRehab(patientId, dateISO = getTodayISO()) {
       openSessionClinicalModal(patientId, dateISO);
     }
 
+    function buildBilingualCallTexts(token, patientName, room, doctorName) {
+      const enText = `Token number ${token}, Patient ${patientName}, please proceed to ${room}, to see ${doctorName}.`;
+      const taText = `டோக்கன் எண் ${token}, ${patientName} அவர்கள், ${room} அறைக்குச் சென்று ${doctorName} அவர்களைப் பார்க்கவும்.`;
+      return { enText, taText };
+    }
+
     function speakLobbyCall(token, patientName, room, doctorName) {
-      const announcement = `Token number ${token}, Patient ${patientName}, please proceed to ${room}, to see ${doctorName}.`;
+      const { enText, taText } = buildBilingualCallTexts(token, patientName, room, doctorName);
       const voiceBannerText = document.getElementById('lobby-voice-text');
-      if (voiceBannerText) voiceBannerText.textContent = announcement;
+      const voiceBannerTamil = document.getElementById('lobby-voice-text-tamil');
+      if (voiceBannerText) voiceBannerText.textContent = enText;
+      if (voiceBannerTamil) voiceBannerTamil.textContent = taText;
 
       if ('speechSynthesis' in window) {
         try {
           window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(announcement);
-          utter.rate = 0.94;
-          utter.pitch = 1.0;
-          window.speechSynthesis.speak(utter);
+          const enUtter = new SpeechSynthesisUtterance(enText);
+          enUtter.lang = 'en-IN';
+          enUtter.rate = 0.94;
+          enUtter.pitch = 1.0;
+          window.speechSynthesis.speak(enUtter);
+
+          if (isLobbyBilingualVoiceEnabled) {
+            const taUtter = new SpeechSynthesisUtterance(taText);
+            taUtter.lang = 'ta-IN';
+            taUtter.rate = 0.92;
+            taUtter.pitch = 1.0;
+            window.speechSynthesis.speak(taUtter);
+          }
         } catch (err) {
           console.warn('Speech synthesis unavailable:', err);
         }
@@ -5577,7 +6206,8 @@
         patientName: patient.name,
         room,
         doctorName,
-        calledAt: getCurrentTime12H()
+        calledAt: getCurrentTime12H(),
+        callSequenceId: `${token}-${patient.opNumber}-${Date.now()}`
       };
 
       saveState();
@@ -5638,33 +6268,41 @@
       const call = appState.lobbyCall;
       const nowCallingEl = document.getElementById('lobby-now-calling-content');
       const calledTimeEl = document.getElementById('lobby-called-time');
+      const voiceBannerText = document.getElementById('lobby-voice-text');
+      const voiceBannerTamil = document.getElementById('lobby-voice-text-tamil');
 
       if (call && nowCallingEl) {
         if (calledTimeEl) calledTimeEl.textContent = `Called at ${call.calledAt || getCurrentTime12H()}`;
+        const { enText, taText } = buildBilingualCallTexts(call.token, call.patientName, call.room, call.doctorName);
+        if (voiceBannerText) voiceBannerText.textContent = enText;
+        if (voiceBannerTamil) voiceBannerTamil.textContent = taText;
+
         nowCallingEl.innerHTML = `
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Token Number</span>
+              <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Token Number • டோக்கன் எண்</span>
               <div class="text-5xl sm:text-6xl font-extrabold font-mono text-[#A3E635] tracking-tight mt-1">${escapeHTML(call.token)}</div>
               <span class="inline-block mt-2 px-2.5 py-0.5 rounded-md bg-[#093E78] font-mono text-xs text-sky-300 font-bold">${escapeHTML(call.opNumber)}</span>
             </div>
             <div class="sm:text-right">
-              <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Proceed To</span>
+              <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Proceed To • செல்ல வேண்டிய அறை</span>
               <div class="text-3xl sm:text-4xl font-extrabold font-mono text-white mt-1">${escapeHTML(call.room)}</div>
               <div class="text-sm sm:text-base font-bold text-[#A3E635] mt-1">${escapeHTML(call.doctorName)}</div>
             </div>
           </div>
           <div class="mt-5 pt-4 border-t border-slate-200/60 dark:border-[#093E78]/50">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Patient Name</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Patient Name • நோயாளி பெயர்</span>
             <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-0.5">${escapeHTML(call.patientName)}</div>
           </div>
         `;
       } else if (nowCallingEl) {
         if (calledTimeEl) calledTimeEl.textContent = '--:--';
+        if (voiceBannerText) voiceBannerText.textContent = 'Waiting to call next patient token...';
+        if (voiceBannerTamil) voiceBannerTamil.textContent = 'அடுத்த நோயாளி டோக்கன் அழைப்பிற்காக காத்திருக்கிறது...';
         nowCallingEl.innerHTML = `
           <div class="py-8 text-center">
-            <div class="text-2xl font-extrabold text-slate-400">No Active Room Call</div>
-            <p class="text-xs text-slate-500 mt-1">Click "Call Next Waiting Token" or click any token card below to announce.</p>
+            <div class="text-2xl font-extrabold text-slate-400">No Active Room Call • இப்போது அழைப்பு இல்லை</div>
+            <p class="text-xs text-slate-500 mt-1">Please wait in the RTU OP Lobby until your Token Number is called on screen.</p>
           </div>
         `;
       }
@@ -5850,7 +6488,7 @@
           } else {
             const treatSummary = formatTreatmentSummary(latestNoteVisit);
             const medLabel = latestNoteVisit.medicationGiven
-              ? `Meds: Yes (${escapeHTML(latestNoteVisit.medicationDetails || 'Given')})`
+              ? `Meds: ${escapeHTML(formatMedicationItemsSummary(latestNoteVisit))}`
               : 'Meds: No';
             const stimLabel = latestNoteVisit.stimulationGiven
               ? `Stim: ${escapeHTML(latestNoteVisit.stimulationIntensity || 'Given')}`
@@ -6163,7 +6801,7 @@
           const dayNum = sortedVisits.length - idx;
           const treatStr = formatTreatmentSummary(v);
           const medStr = v.medicationGiven
-            ? `Yes (${escapeHTML(v.medicationDetails || 'Prescribed')})`
+            ? escapeHTML(formatMedicationItemsSummary(v))
             : 'No';
           const stimStr = v.stimulationGiven
             ? `Given — ${escapeHTML(v.stimulationIntensity || 'Standard')}`
@@ -6568,7 +7206,7 @@
                   : sessionRows.map(({ patient: p, visit: v }, index) => {
                       const rowBg = index % 2 === 1 ? '#f8fafc' : '#ffffff';
                       const medsText = v.medicationGiven
-                        ? `<strong>Meds:</strong> ${escapeHTML(v.medicationDetails || 'Yes')}`
+                        ? `<strong>Meds:</strong> ${escapeHTML(formatMedicationItemsSummary(v))}`
                         : `<strong>Meds:</strong> No`;
                       const stimText = v.stimulationGiven
                         ? `<strong>Stim:</strong> ${escapeHTML(v.stimulationIntensity || 'Given')}`
@@ -6787,7 +7425,7 @@
                         <span>${escapeHTML(v.room || p.room || 'Room 01')}</span>
                       </td>
                       <td>${escapeHTML(formatTreatmentSummary(v))}</td>
-                      <td>${v.medicationGiven ? 'Yes: ' + escapeHTML(v.medicationDetails || 'Given') : 'No'}</td>
+                      <td>${v.medicationGiven ? escapeHTML(formatMedicationItemsSummary(v)) : 'No'}</td>
                       <td>${v.stimulationGiven ? escapeHTML(v.stimulationIntensity || 'Given') : 'Not Given'}</td>
                       <td>${v.pulseChecked ? 'Yes: ' + escapeHTML(v.pulseRate || 'Checked') : 'Not Checked'}</td>
                       <td>
@@ -6815,12 +7453,11 @@
       triggerPrintHTML(html);
     }
 
-    function printPatientOPSlip() {
-      const p = appState.patients.find(item => item.id === activeDrawerPatientId);
+    function printQuickPatientTokenSlip(patientId, dateISO = getTodayISO()) {
+      const p = appState.patients.find(item => item.id === patientId);
       if (!p) return;
       const s = appState.settings || buildOfficialRTUSettings();
-      const today = getTodayISO();
-      const todayVisit = p.visits.find(v => v.date === today) || p.visits[p.visits.length - 1];
+      const targetVisit = p.visits.find(v => v.date === dateISO) || p.visits[p.visits.length - 1];
       const html = `
         <div style="font-family: Arial, Helvetica, sans-serif; color: #0f172a; max-width: 440px; margin: 0 auto; border: 2px solid #093E78; padding: 14px;">
           <div style="text-align:center; border-bottom:1.5px solid #093E78; padding-bottom:8px; margin-bottom:10px;">
@@ -6830,15 +7467,20 @@
           </div>
           <table style="width:100%; table-layout:fixed; border-collapse:collapse; font-size:10pt;">
             <tr><td style="width:40%; font-weight:700;">OP Number:</td><td>${escapeHTML(p.opNumber)}</td></tr>
-            <tr><td style="font-weight:700;">Token &amp; Type:</td><td><strong>${escapeHTML(todayVisit ? todayVisit.token : 'T-01')}</strong> (${escapeHTML(todayVisit ? (todayVisit.visitType || 'OP') : 'OP')})</td></tr>
+            <tr><td style="font-weight:700;">Token &amp; Type:</td><td><strong>${escapeHTML(targetVisit ? targetVisit.token : 'T-01')}</strong> (${escapeHTML(targetVisit ? (targetVisit.visitType || 'OP') : 'OP')})</td></tr>
             <tr><td style="font-weight:700;">Patient Name:</td><td>${escapeHTML(p.name)} (${p.age}y/${p.gender[0]})</td></tr>
-            <tr><td style="font-weight:700;">Room &amp; Doctor:</td><td>${escapeHTML(todayVisit ? todayVisit.room : p.room)} • ${escapeHTML(todayVisit ? todayVisit.doctorName : p.doctorName)}</td></tr>
+            <tr><td style="font-weight:700;">Room &amp; Doctor:</td><td>${escapeHTML(targetVisit ? targetVisit.room : p.room)} • ${escapeHTML(targetVisit ? targetVisit.doctorName : p.doctorName)}</td></tr>
             <tr><td style="font-weight:700;">Total Visited:</td><td>Visit #${p.visits.length}</td></tr>
-            <tr><td style="font-weight:700;">Date &amp; In/Out:</td><td>${formatDateWithDay(today)} • In: ${escapeHTML(todayVisit ? todayVisit.time : getCurrentTime12H())} ${todayVisit && todayVisit.outTime ? '→ Out: ' + escapeHTML(todayVisit.outTime) : ''}</td></tr>
+            <tr><td style="font-weight:700;">Date &amp; In/Out:</td><td>${formatDateWithDay(dateISO)} • In: ${escapeHTML(targetVisit ? targetVisit.time : getCurrentTime12H())} ${targetVisit && targetVisit.outTime ? '→ Out: ' + escapeHTML(targetVisit.outTime) : ''}</td></tr>
           </table>
         </div>
       `;
       triggerPrintHTML(html);
+    }
+
+    function printPatientOPSlip() {
+      if (!activeDrawerPatientId) return;
+      printQuickPatientTokenSlip(activeDrawerPatientId, getTodayISO());
     }
 
     // ==================== WHATSAPP DIGITAL TOKEN IMAGE GENERATOR & SENDER ====================
@@ -7164,6 +7806,401 @@
         .replace(/'/g, '&#039;');
     }
 
+    // ==================== MEDICATION GIVEN REPORT (ITEM-WISE & INDIVIDUAL PATIENT LEDGER) ====================
+    function onMedReportScopeChange() {
+      const scope = document.getElementById('med-report-scope')?.value || 'ALL';
+      const dateInput = document.getElementById('med-report-date-val');
+      const monthInput = document.getElementById('med-report-month-val');
+      const today = getTodayISO();
+      if (dateInput && !dateInput.value) dateInput.value = today;
+      if (monthInput && !monthInput.value) monthInput.value = today.slice(0, 7);
+
+      document.getElementById('med-report-date-wrap')?.classList.toggle('hidden', scope !== 'DATE');
+      document.getElementById('med-report-month-wrap')?.classList.toggle('hidden', scope !== 'MONTH');
+      renderMedicationReportTab();
+    }
+
+    function getFilteredMedicationEntries() {
+      const scope = document.getElementById('med-report-scope')?.value || 'ALL';
+      const dateVal = document.getElementById('med-report-date-val')?.value || getTodayISO();
+      const monthVal = document.getElementById('med-report-month-val')?.value || getTodayISO().slice(0, 7);
+      const itemQuery = (document.getElementById('med-report-item-search')?.value || '').trim().toLowerCase();
+      const patientQuery = (document.getElementById('med-report-patient-search')?.value || '').trim().toLowerCase();
+      const today = getTodayISO();
+
+      let scopeLabel = 'ALL-TIME MEDICATION DISPENSING REGISTER';
+      if (scope === 'TODAY') scopeLabel = `TODAY (${formatDateWithDay(today)})`;
+      else if (scope === 'DATE') scopeLabel = `DATE: ${formatDateWithDay(dateVal)}`;
+      else if (scope === 'MONTH') scopeLabel = `MONTH: ${monthVal}`;
+
+      const entries = [];
+      (appState.patients || []).forEach(p => {
+        if (patientQuery) {
+          const matchPatient =
+            p.name.toLowerCase().includes(patientQuery) ||
+            p.opNumber.toLowerCase().includes(patientQuery) ||
+            p.phone.replace(/\s+/g, '').includes(patientQuery.replace(/\s+/g, ''));
+          if (!matchPatient) return;
+        }
+
+        (p.visits || []).forEach(v => {
+          if (!v.medicationGiven) return;
+
+          if (scope === 'TODAY' && v.date !== today) return;
+          if (scope === 'DATE' && v.date !== dateVal) return;
+          if (scope === 'MONTH' && !v.date.startsWith(monthVal)) return;
+
+          let items = getNormalizedVisitMedItems(v);
+          if (itemQuery) {
+            items = items.filter(m => m.name.toLowerCase().includes(itemQuery));
+            if (items.length === 0) return;
+          }
+
+          entries.push({
+            patient: p,
+            visit: v,
+            items
+          });
+        });
+      });
+
+      entries.sort((a, b) => {
+        const dCmp = b.visit.date.localeCompare(a.visit.date);
+        if (dCmp !== 0) return dCmp;
+        return (b.visit.token || '').localeCompare(a.visit.token || '');
+      });
+
+      // Build Item-Wise Aggregation (Which Item & How Many Total)
+      const itemSummaryMap = {};
+      entries.forEach(({ patient: p, items }) => {
+        items.forEach(m => {
+          const key = `${m.name.toLowerCase()}__${m.unit.toLowerCase()}`;
+          if (!itemSummaryMap[key]) {
+            itemSummaryMap[key] = {
+              name: m.name,
+              unit: m.unit,
+              totalQty: 0,
+              dispenseCount: 0,
+              patientNames: new Set()
+            };
+          }
+          itemSummaryMap[key].totalQty += m.qty;
+          itemSummaryMap[key].dispenseCount += 1;
+          itemSummaryMap[key].patientNames.add(`${p.name} (${p.opNumber})`);
+        });
+      });
+
+      const itemSummaryList = Object.values(itemSummaryMap).sort((a, b) => b.totalQty - a.totalQty);
+      return { entries, itemSummaryList, scopeLabel };
+    }
+
+    function renderMedicationReportTab() {
+      const summaryStrip = document.getElementById('med-report-summary-strip');
+      const itemTbody = document.getElementById('med-item-summary-tbody');
+      const indTbody = document.getElementById('med-individual-log-tbody');
+      if (!summaryStrip || !itemTbody || !indTbody) return;
+
+      const { entries, itemSummaryList } = getFilteredMedicationEntries();
+      const totalUnitsDispensed = itemSummaryList.reduce((acc, item) => acc + item.totalQty, 0);
+      const uniquePatientsCount = new Set(entries.map(e => e.patient.id)).size;
+
+      summaryStrip.innerHTML = `
+        <div class="p-3.5 rounded-2xl glass-subpanel">
+          <span class="text-[10px] font-bold uppercase text-slate-400">Distinct Items Given</span>
+          <div class="text-xl font-extrabold font-mono text-slate-900 dark:text-white mt-0.5">${itemSummaryList.length} Items</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-[#A3E635]/15 border border-[#A3E635]/35">
+          <span class="text-[10px] font-bold uppercase text-[#A3E635]">Total Quantity Given (How Many)</span>
+          <div class="text-xl font-extrabold font-mono text-[#A3E635] mt-0.5">${totalUnitsDispensed} Units</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-[#093E78]/40 border border-sky-400/35">
+          <span class="text-[10px] font-bold uppercase text-sky-300">Individual Visits With Meds</span>
+          <div class="text-xl font-extrabold font-mono text-sky-300 mt-0.5">${entries.length} Visits</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-500/15 border border-amber-400/30">
+          <span class="text-[10px] font-bold uppercase text-amber-300">Patients Covered</span>
+          <div class="text-xl font-extrabold font-mono text-amber-300 mt-0.5">${uniquePatientsCount} Patients</div>
+        </div>
+      `;
+
+      if (itemSummaryList.length === 0) {
+        itemTbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400 text-xs">No medication items recorded for this filter. Record medications inside "✓ Out / Visited" or "In/Out Note".</td></tr>`;
+      } else {
+        itemTbody.innerHTML = itemSummaryList.map((item, idx) => `
+          <tr class="align-middle hover:bg-slate-50/80 dark:hover:bg-[#093E78]/20">
+            <td class="py-3 px-4 font-mono font-bold text-slate-400">${idx + 1}</td>
+            <td class="py-3 px-4 font-extrabold text-sm text-slate-900 dark:text-white">${escapeHTML(item.name)}</td>
+            <td class="py-3 px-4">
+              <span class="px-3 py-1 rounded-full bg-[#A3E635]/20 text-[#A3E635] font-mono text-xs font-extrabold">
+                ${item.totalQty} ${escapeHTML(item.unit)}
+              </span>
+            </td>
+            <td class="py-3 px-4 font-mono text-xs text-sky-300 font-bold">
+              ${item.patientNames.size} Patient(s) / ${item.dispenseCount} Visit(s)
+            </td>
+            <td class="py-3 px-4 text-xs text-slate-600 dark:text-slate-300">
+              ${Array.from(item.patientNames).map(n => escapeHTML(n)).join(', ')}
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      if (entries.length === 0) {
+        indTbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400 text-xs">No individual patient medication entries match the current filter.</td></tr>`;
+      } else {
+        indTbody.innerHTML = entries.map(({ patient: p, visit: v, items }) => `
+          <tr class="align-top hover:bg-slate-50/80 dark:hover:bg-[#093E78]/20">
+            <td class="py-3 px-4 whitespace-nowrap">
+              <div class="font-bold text-slate-900 dark:text-white">${formatDisplayDate(v.date)}</div>
+              <div class="text-[10px] text-slate-400">${getDayNameOnly(v.date)} • ${escapeHTML(v.token || 'T-01')}</div>
+            </td>
+            <td class="py-3 px-4">
+              <span class="font-mono text-xs font-extrabold text-[#A3E635]">${escapeHTML(p.opNumber)}</span>
+              <button onclick="openPatientDrawer('${p.id}')" class="block font-bold text-sm text-slate-900 dark:text-white hover:text-[#A3E635] text-left">
+                ${escapeHTML(p.name)}
+              </button>
+              <span class="text-[11px] text-slate-400 font-mono">${p.age}y/${p.gender[0]} • ${escapeHTML(p.phone)}</span>
+            </td>
+            <td class="py-3 px-4">
+              <div class="flex flex-wrap gap-1.5">
+                ${items.map(m => `
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#093E78]/60 border border-sky-400/30 text-xs font-bold text-white">
+                    <span>${escapeHTML(m.name)}</span>
+                    <span class="px-1.5 py-0.2 rounded bg-[#A3E635] text-[#0B0B0C] font-mono text-[10px] font-extrabold">${m.qty} ${escapeHTML(m.unit)}</span>
+                  </span>
+                `).join('')}
+              </div>
+              ${v.medicationDetails && Array.isArray(v.medicationItems) && v.medicationItems.length > 0 ? `<div class="text-[11px] text-slate-400 mt-1 italic">${escapeHTML(v.medicationDetails)}</div>` : ''}
+            </td>
+            <td class="py-3 px-4 text-xs">
+              <div class="font-semibold text-slate-700 dark:text-slate-200">${escapeHTML(v.doctorName || p.doctorName || '-')}</div>
+              <div class="text-[11px] text-slate-400">${escapeHTML(p.condition)}</div>
+            </td>
+            <td class="py-3 px-4 text-right whitespace-nowrap">
+              <div class="inline-flex gap-1.5 justify-end">
+                <button onclick="openSessionClinicalModal('${p.id}', '${v.date}')" class="px-2.5 py-1.5 rounded-lg bg-slate-200/70 dark:bg-white/10 hover:bg-[#093E78] hover:text-white text-[11px] font-bold">
+                  Edit Items
+                </button>
+                <button onclick="printIndividualPatientMedicationReport('${p.id}')" class="px-3 py-1.5 rounded-lg bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-[11px] font-extrabold shadow">
+                  Print Med Report
+                </button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    function printMedicationGivenReport() {
+      const { entries, itemSummaryList, scopeLabel } = getFilteredMedicationEntries();
+      const today = getTodayISO();
+      const totalUnitsDispensed = itemSummaryList.reduce((acc, item) => acc + item.totalQty, 0);
+
+      const html = `
+        <div style="font-family: Arial, Helvetica, sans-serif; color: #0f172a; width: 100%;">
+          ${buildRTUPrintLetterheadHTML(`MEDICATION & ORTHO SUPPORT DISPENSING REPORT (WHICH ITEM & HOW MANY) — ${scopeLabel}`)}
+
+          <table style="width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 10px; font-size: 9pt;">
+            <tr>
+              <td style="width: 25%; border: 1px solid #cbd5e1; padding: 6px 8px; background: #f8fafc;">
+                <strong>Distinct Items Dispensed:</strong> ${itemSummaryList.length} Items
+              </td>
+              <td style="width: 25%; border: 1px solid #cbd5e1; padding: 6px 8px; background: #f8fafc;">
+                <strong>Total Quantity Given:</strong> ${totalUnitsDispensed} Units
+              </td>
+              <td style="width: 25%; border: 1px solid #cbd5e1; padding: 6px 8px; background: #f8fafc;">
+                <strong>OP Visits With Meds:</strong> ${entries.length} Visits
+              </td>
+              <td style="width: 25%; border: 1px solid #cbd5e1; padding: 6px 8px; background: #f8fafc;">
+                <strong>Printed On:</strong> ${formatDateWithDay(today)} • ${getCurrentTime12H()}
+              </td>
+            </tr>
+          </table>
+
+          <h3 style="margin: 8px 0 4px 0; font-size: 10pt; color: #093E78; text-transform: uppercase;">1. Item-Wise Summary (Which Item &amp; Total How Many Given)</h3>
+          <table style="width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 14px;">
+            <thead>
+              <tr style="background: #093E78; color: #ffffff; font-size: 8pt; text-transform: uppercase;">
+                <th style="width: 6%; text-align: center;">#</th>
+                <th style="width: 32%; text-align: left;">Medication / Support Item Name</th>
+                <th style="width: 20%; text-align: left;">Total How Many Given</th>
+                <th style="width: 14%; text-align: left;">Patients / Visits</th>
+                <th style="width: 28%; text-align: left;">Dispensed To</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${
+                itemSummaryList.length === 0
+                  ? `<tr><td colspan="5" style="text-align: center; padding: 12px; font-size: 9pt;">No medication items recorded in this period.</td></tr>`
+                  : itemSummaryList.map((item, idx) => `
+                    <tr style="font-size: 8.2pt; background: ${idx % 2 === 1 ? '#f8fafc' : '#ffffff'};">
+                      <td style="text-align: center; font-weight: 700;">${idx + 1}</td>
+                      <td><strong>${escapeHTML(item.name)}</strong></td>
+                      <td><strong style="color: #093E78;">${item.totalQty} ${escapeHTML(item.unit)}</strong></td>
+                      <td>${item.patientNames.size} Patient(s) / ${item.dispenseCount}x</td>
+                      <td>${Array.from(item.patientNames).map(n => escapeHTML(n)).join(', ')}</td>
+                    </tr>
+                  `).join('')
+              }
+            </tbody>
+          </table>
+
+          <h3 style="margin: 8px 0 4px 0; font-size: 10pt; color: #093E78; text-transform: uppercase;">2. Individual Patient Medication Dispensed Log</h3>
+          <table style="width: 100%; table-layout: fixed; border-collapse: collapse;">
+            <thead>
+              <tr style="background: #093E78; color: #ffffff; font-size: 8pt; text-transform: uppercase;">
+                <th style="width: 5%; text-align: center;">#</th>
+                <th style="width: 14%; text-align: left;">Date &amp; Token</th>
+                <th style="width: 23%; text-align: left;">OP ID &amp; Patient Name</th>
+                <th style="width: 36%; text-align: left;">Which Item(s) &amp; How Many Given</th>
+                <th style="width: 22%; text-align: left;">Doctor &amp; Condition</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${
+                entries.length === 0
+                  ? `<tr><td colspan="5" style="text-align: center; padding: 12px; font-size: 9pt;">No individual medication records found.</td></tr>`
+                  : entries.map(({ patient: p, visit: v, items }, idx) => `
+                    <tr style="font-size: 8.2pt; background: ${idx % 2 === 1 ? '#f8fafc' : '#ffffff'};">
+                      <td style="text-align: center; font-weight: 700;">${idx + 1}</td>
+                      <td><strong>${formatDisplayDate(v.date)}</strong><br/>Token: ${escapeHTML(v.token || 'T-01')}</td>
+                      <td><strong style="color: #093E78;">${escapeHTML(p.opNumber)}</strong><br/><strong>${escapeHTML(p.name)}</strong> (${p.age}y/${p.gender[0]})</td>
+                      <td>${items.map(m => `<strong>${escapeHTML(m.name)}</strong>: ${m.qty} ${escapeHTML(m.unit)}`).join(' &nbsp;|&nbsp; ')}</td>
+                      <td>${escapeHTML(v.doctorName || p.doctorName || '-')}<br/><span style="color: #475569;">${escapeHTML(p.condition)}</span></td>
+                    </tr>
+                  `).join('')
+              }
+            </tbody>
+          </table>
+
+          <div style="margin-top: 18px; display: flex; justify-content: space-between; font-size: 9pt;">
+            <div>Dispensed By: ___________________________ (RTU OP Pharmacy / Reception)</div>
+            <div>Verified By: ___________________________ (Chief Physiotherapist, RTU G. Kallupatti)</div>
+          </div>
+        </div>
+      `;
+      triggerPrintHTML(html);
+    }
+
+    function printIndividualPatientMedicationReport(patientId) {
+      const p = appState.patients.find(item => item.id === patientId);
+      if (!p) return;
+      const today = getTodayISO();
+      const medVisits = (p.visits || []).filter(v => v.medicationGiven).sort((a, b) => a.date.localeCompare(b.date));
+
+      const itemTotals = {};
+      medVisits.forEach(v => {
+        getNormalizedVisitMedItems(v).forEach(m => {
+          const key = `${m.name.toLowerCase()}__${m.unit.toLowerCase()}`;
+          if (!itemTotals[key]) itemTotals[key] = { name: m.name, unit: m.unit, qty: 0 };
+          itemTotals[key].qty += m.qty;
+        });
+      });
+      const totalsList = Object.values(itemTotals);
+
+      const html = `
+        <div style="font-family: Arial, Helvetica, sans-serif; color: #0f172a; width: 100%;">
+          ${buildRTUPrintLetterheadHTML(`INDIVIDUAL PATIENT MEDICATION GIVEN REPORT — ${escapeHTML(p.name)} (${escapeHTML(p.opNumber)})`)}
+
+          <table style="width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 10px; font-size: 8.5pt;">
+            <tr>
+              <td style="width: 34%; border: 1px solid #cbd5e1; padding: 6px 8px; background: #f8fafc;">
+                <strong>OP Number:</strong> <span style="color: #093E78; font-weight: 700;">${escapeHTML(p.opNumber)}</span><br/>
+                <strong>Patient Name:</strong> ${escapeHTML(p.name)} (${p.age}y / ${p.gender})
+              </td>
+              <td style="width: 36%; border: 1px solid #cbd5e1; padding: 6px 8px; background: #f8fafc;">
+                <strong>Condition:</strong> ${escapeHTML(p.condition)}<br/>
+                <strong>Consulting Doctor:</strong> ${escapeHTML(p.doctorName || '-')} (${escapeHTML(p.room || 'Room 01')})
+              </td>
+              <td style="width: 30%; border: 1px solid #cbd5e1; padding: 6px 8px; background: #f8fafc;">
+                <strong>Visits With Medication:</strong> ${medVisits.length} Visits<br/>
+                <strong>Printed On:</strong> ${formatDateWithDay(today)}
+              </td>
+            </tr>
+          </table>
+
+          <div style="margin-bottom: 10px; padding: 7px 10px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 8.5pt;">
+            <strong>Cumulative Items Given to ${escapeHTML(p.name)}:</strong>
+            ${totalsList.length ? totalsList.map(t => `${escapeHTML(t.name)} (<strong>${t.qty} ${escapeHTML(t.unit)}</strong>)`).join(' &nbsp;|&nbsp; ') : 'None'}
+          </div>
+
+          <table style="width: 100%; table-layout: fixed; border-collapse: collapse;">
+            <thead>
+              <tr style="background: #093E78; color: #ffffff; font-size: 8pt; text-transform: uppercase;">
+                <th style="width: 6%; text-align: center;">#</th>
+                <th style="width: 16%; text-align: left;">Date &amp; Day</th>
+                <th style="width: 12%; text-align: left;">Token &amp; Time</th>
+                <th style="width: 44%; text-align: left;">Which Medication / Item &amp; How Many Given</th>
+                <th style="width: 22%; text-align: left;">Doctor &amp; Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${
+                medVisits.length === 0
+                  ? `<tr><td colspan="5" style="text-align: center; padding: 14px; font-size: 9pt;">No medications recorded for this patient yet.</td></tr>`
+                  : medVisits.map((v, idx) => {
+                      const items = getNormalizedVisitMedItems(v);
+                      return `
+                        <tr style="font-size: 8.2pt; background: ${idx % 2 === 1 ? '#f8fafc' : '#ffffff'};">
+                          <td style="text-align: center; font-weight: 700;">${idx + 1}</td>
+                          <td><strong>${formatDisplayDate(v.date)}</strong> (${getDayNameOnly(v.date)})</td>
+                          <td>${escapeHTML(v.token || 'T-01')} • ${escapeHTML(v.time || '-')}</td>
+                          <td>${items.map(m => `<strong>${escapeHTML(m.name)}</strong> — ${m.qty} ${escapeHTML(m.unit)}`).join('<br/>')}</td>
+                          <td>${escapeHTML(v.doctorName || p.doctorName || '-')}${v.medicationDetails && Array.isArray(v.medicationItems) && v.medicationItems.length > 0 ? '<br/><span style="color:#475569;">' + escapeHTML(v.medicationDetails) + '</span>' : ''}</td>
+                        </tr>
+                      `;
+                    }).join('')
+              }
+            </tbody>
+          </table>
+
+          <div style="margin-top: 18px; display: flex; justify-content: space-between; font-size: 9pt;">
+            <div>Patient / Attender Signature: ______________________</div>
+            <div>Authorized Physiotherapist / Pharmacist: ______________________</div>
+          </div>
+        </div>
+      `;
+      triggerPrintHTML(html);
+    }
+
+    function exportMedicationGivenCSV() {
+      const { entries } = getFilteredMedicationEntries();
+      if (entries.length === 0) {
+        showToast('No medication records to export for the current filter.', 'warning');
+        return;
+      }
+      const rows = [['Date', 'Token', 'OP Number', 'Patient Name', 'Age', 'Gender', 'Phone', 'Condition', 'Medication / Item Name', 'Quantity Given', 'Unit', 'Doctor']];
+      entries.forEach(({ patient: p, visit: v, items }) => {
+        items.forEach(m => {
+          rows.push([
+            v.date,
+            v.token || '',
+            p.opNumber,
+            p.name,
+            p.age,
+            p.gender,
+            p.phone,
+            p.condition,
+            m.name,
+            m.qty,
+            m.unit,
+            v.doctorName || p.doctorName || ''
+          ]);
+        });
+      });
+      const csv = rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `RTU_Medication_Given_Report_${getTodayISO()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Exported Medication Given CSV!', 'success');
+    }
+
     function refreshAllViews() {
       applyHospitalHeader();
       updateNextOpPreview();
@@ -7171,6 +8208,7 @@
       const finishedBadge = document.getElementById('nav-finished-badge');
       const visitedHistoryBadge = document.getElementById('nav-visited-history-badge');
       const pendingUsersBadge = document.getElementById('nav-pending-users-badge');
+      const medDispensedBadge = document.getElementById('nav-med-dispensed-badge');
       if (activeBadge) activeBadge.textContent = getActivePatients().length;
       if (finishedBadge) finishedBadge.textContent = getFinishedPatients().length;
       if (pendingUsersBadge) {
@@ -7186,6 +8224,15 @@
         });
         visitedHistoryBadge.textContent = completedTotal;
       }
+      if (medDispensedBadge) {
+        let medVisitCount = 0;
+        appState.patients.forEach(p => {
+          p.visits.forEach(v => {
+            if (v.medicationGiven) medVisitCount++;
+          });
+        });
+        medDispensedBadge.textContent = medVisitCount;
+      }
 
       renderDashboard();
       renderVisitedHistoryTab();
@@ -7194,6 +8241,7 @@
       renderFinishedDirectory();
       renderStaffSection();
       renderAdminApprovalsTab();
+      renderMedicationReportTab();
       if (activeTab === 'calendar') renderCalendar();
       if (activeTab === 'reports') initAndRenderReportsTab();
     }
@@ -7253,12 +8301,9 @@
       lastKnownActiveDateISO = getTodayISO();
       initDaily1201ResetWatcher();
       refreshAllViews();
-
       const loggedUser = getCurrentLoggedUser();
       if (loggedUser && loggedUser.role === 'lobby_tv') {
-        applyLobbyKioskMode(true);
         switchTab('lobby');
-        enableLobbyTVAudio(true);
       } else {
         switchTab('dashboard');
       }
