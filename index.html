@@ -1716,11 +1716,11 @@
               <div>
                 <span class="text-[10px] font-bold uppercase tracking-widest text-[#A3E635]">Doctor Prescribed Plans &amp; Junior Physio Execution</span>
                 <h2 class="text-lg font-bold text-slate-900 dark:text-white">Active Patient Directory &amp; Visit Ledger</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Doctor's prescribed treatment plan and Junior Physiotherapist daily logs are hidden by default for a clean view—click each button to expand when needed.</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Under <strong>Quick Actions</strong> use <strong>Dr Plan, Dr Records, Junior Task</strong> and <strong>Junior Report</strong> to open each one in a popup. Use <strong>Compact</strong> to hide those buttons completely.</p>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <button type="button" onclick="toggleAllDirectoryClinicalBoxes()" class="px-3 py-2 rounded-xl bg-[#093E78]/60 hover:bg-[#093E78] border border-sky-400/35 text-sky-200 text-xs font-bold transition-all">
-                  <span id="dir-toggle-all-boxes-label">Show All Boxes</span>
+                <button type="button" onclick="toggleDirectoryCompactView()" title="Hide the View Details buttons (Dr Plan, Dr Records, Junior Task, Junior Report) under Quick Actions" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-300 hover:text-white border border-rose-400/40 text-xs font-bold transition-all">
+                  <span id="dir-compact-label">Compact: Off</span>
                 </button>
                 <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[#0B0B0C]/75 border border-slate-200 dark:border-[#093E78]/60">
                   <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">History Date:</span>
@@ -1763,7 +1763,7 @@
                 <thead>
                   <tr class="border-b border-slate-200/70 dark:border-[#093E78]/50 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-sky-300 bg-slate-50/70 dark:bg-[#093E78]/25">
                     <th class="py-3.5 px-4 w-36">Order &amp; OP/IP ID</th>
-                    <th class="py-3.5 px-4">Patient, Doctor Suggested Plan &amp; Junior Physio Done Log</th>
+                    <th class="py-3.5 px-4">Patient Details</th>
                     <th class="py-3.5 px-4 w-64">Quick Actions (Junior Physio / Dr)</th>
                     <th class="py-3.5 px-4 w-44">Diagnosis &amp; Consultant</th>
                     <th class="py-3.5 px-4 w-28">Sessions</th>
@@ -2299,6 +2299,24 @@
     </div>
   </div>
 
+  <!-- ==================== DIRECTORY POPUP: Dr Plan / Dr Records / Junior Task / Junior Report ==================== -->
+  <div id="dir-panel-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-4" onclick="if (event.target === this) closeDirPanelModal()">
+    <div role="dialog" aria-modal="true" aria-labelledby="dir-panel-title" class="w-full max-w-2xl max-h-[92vh] flex flex-col rounded-3xl bg-[#0B0B0C] text-white border border-[#093E78] shadow-2xl overflow-hidden">
+      <div class="flex items-start justify-between gap-3 p-4 sm:p-5 border-b border-[#093E78]/60">
+        <div class="min-w-0">
+          <span id="dir-panel-kicker" class="text-[10px] font-extrabold uppercase tracking-widest text-[#A3E635]">Doctor Suggested Plan</span>
+          <h3 id="dir-panel-title" class="text-lg sm:text-xl font-extrabold text-white mt-0.5 truncate">Patient</h3>
+          <p id="dir-panel-sub" class="text-xs text-slate-400 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeDirPanelModal()" class="p-2 rounded-xl bg-[#093E78]/40 hover:bg-[#093E78]/70 text-slate-300 shrink-0" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="dir-panel-tabs" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 px-4 sm:px-5 pt-3"></div>
+      <div id="dir-panel-body" class="p-4 sm:p-5 overflow-y-auto space-y-2.5 text-xs"></div>
+    </div>
+  </div>
+
   <!-- ==================== SLIDE-OVER PATIENT VISIT LEDGER DRAWER ==================== -->
   <div id="patient-drawer-backdrop" onclick="closePatientDrawer()" class="fixed inset-0 bg-black/75 z-40 hidden backdrop-blur-sm"></div>
   <aside id="patient-drawer" class="fixed top-0 right-0 z-50 h-screen w-full max-w-xl bg-white dark:bg-[#0B0B0C]/95 backdrop-blur-2xl border-l border-slate-200 dark:border-[#093E78] shadow-2xl translate-x-full transition-transform duration-300 flex flex-col justify-between">
@@ -2575,6 +2593,27 @@
               <button type="button" onclick="setScOutTimeNow()" class="px-2.5 py-2 rounded-xl bg-[#A3E635] text-[#0B0B0C] text-[10px] font-extrabold shrink-0">Now</button>
             </div>
           </div>
+        </div>
+
+        <!-- PATIENT HISTORY (type + Enter = new bullet point) -->
+        <div class="p-3.5 rounded-2xl glass-subpanel space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="sc-history-input" class="block text-xs font-extrabold uppercase tracking-wider text-rose-300">History of Patient (Complaints)</label>
+            <span class="text-[10px] font-mono text-slate-400">Type &amp; press Enter = new point</span>
+          </div>
+          <div class="flex gap-1.5">
+            <input
+              type="text"
+              id="sc-history-input"
+              autocomplete="off"
+              enterkeyhint="enter"
+              onkeydown="handleScHistoryKey(event)"
+              placeholder="e.g., Left hand not moving fully, wrist has little movement..."
+              class="flex-1 min-w-0 px-3.5 py-2 rounded-xl bg-white dark:bg-[#0B0B0C] border border-slate-200 dark:border-[#093E78]/60 focus:border-[#A3E635] outline-none text-xs"
+            />
+            <button type="button" onclick="addScHistoryPoint()" class="px-3 py-2 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-[11px] font-extrabold shrink-0">+ Add</button>
+          </div>
+          <ul id="sc-history-list" class="space-y-1"></ul>
         </div>
 
         <!-- 4. DIAGNOSIS -->
@@ -3384,6 +3423,7 @@
     let isLobbyTVAudioEnabled = true;
 
     let scSelectedDiagnoses = [];
+    let scHistoryPoints = [];
     let scSelectedTreatments = [];
     let scSelectedExercises = [];
     let scMedicationGiven = false;
@@ -4462,6 +4502,12 @@
       document.getElementById('sc-in-time').value = (visit && visit.time) || getCurrentTime12H();
       document.getElementById('sc-out-time').value = (visit && visit.outTime) || getCurrentTime12H();
 
+      const ownHistory = getHistoryPoints(visit);
+      scHistoryPoints = ownHistory.length ? [...ownHistory] : [...getHistoryPoints(sourceRecord)];
+      renderScHistoryList();
+      const histInput = document.getElementById('sc-history-input');
+      if (histInput) histInput.value = '';
+
       scSelectedDiagnoses = Array.isArray(sourceRecord.diagnoses) ? [...sourceRecord.diagnoses] : [];
       if (scSelectedDiagnoses.length === 0 && patient.condition) {
         const upCond = patient.condition.toUpperCase();
@@ -4567,6 +4613,10 @@
       }
 
       document.getElementById('sc-blood-pressure').value = source.bloodPressure || '';
+      getHistoryPoints(source).forEach(pt => {
+        if (!scHistoryPoints.some(x => x.toLowerCase() === pt.toLowerCase())) scHistoryPoints.push(pt);
+      });
+      renderScHistoryList();
       scSelectedDiagnoses = Array.isArray(source.diagnoses) ? [...source.diagnoses] : [];
       renderScDiagnosisPills();
       document.getElementById('sc-diagnosis-custom').value = source.diagnosisNotes || '';
@@ -4594,6 +4644,82 @@
       toggleScPulseRate(scPulseChecked);
 
       showToast('Loaded Doctor Suggested Plan & parameters.', 'success');
+    }
+
+    // ==================== PATIENT HISTORY POINTS (Enter = new bullet) ====================
+    function getHistoryPoints(rec) {
+      return Array.isArray(rec?.historyPoints)
+        ? rec.historyPoints.map(x => String(x || '').trim()).filter(Boolean)
+        : [];
+    }
+
+    function renderScHistoryList() {
+      const list = document.getElementById('sc-history-list');
+      if (!list) return;
+      if (scHistoryPoints.length === 0) {
+        list.innerHTML = `<li class="text-[11px] text-slate-400 italic">No history points yet. Type above and press Enter.</li>`;
+        return;
+      }
+      list.innerHTML = scHistoryPoints.map((pt, i) => `
+        <li class="flex items-start gap-2 px-2.5 py-1.5 rounded-lg bg-rose-500/10 border border-rose-400/25">
+          <span class="text-rose-300 font-extrabold leading-snug select-none">•</span>
+          <span class="flex-1 text-xs font-semibold leading-snug text-slate-800 dark:text-slate-100 break-words">${escapeHTML(pt)}</span>
+          <button type="button" onclick="editScHistoryPoint(${i})" class="text-[10px] font-bold text-sky-400 hover:text-[#A3E635]" title="Edit this point">Edit</button>
+          <button type="button" onclick="removeScHistoryPoint(${i})" class="text-[11px] font-extrabold text-slate-400 hover:text-rose-400" title="Remove this point" aria-label="Remove point">✕</button>
+        </li>`).join('');
+    }
+
+    function addScHistoryPoint() {
+      const input = document.getElementById('sc-history-input');
+      if (!input) return;
+      const val = input.value.replace(/\s+/g, ' ').trim();
+      if (!val) return;
+      if (!scHistoryPoints.some(p => p.toLowerCase() === val.toLowerCase())) scHistoryPoints.push(val);
+      input.value = '';
+      renderScHistoryList();
+      input.focus();
+    }
+
+    function handleScHistoryKey(e) {
+      if (e.key !== 'Enter') return;
+      if (e.isComposing || e.keyCode === 229) return;
+      e.preventDefault();
+      addScHistoryPoint();
+    }
+
+    function removeScHistoryPoint(i) {
+      scHistoryPoints.splice(i, 1);
+      renderScHistoryList();
+    }
+
+    function editScHistoryPoint(i) {
+      const input = document.getElementById('sc-history-input');
+      if (!input) return;
+      addScHistoryPoint();
+      const text = scHistoryPoints[i];
+      if (text === undefined) return;
+      scHistoryPoints.splice(i, 1);
+      renderScHistoryList();
+      input.value = text;
+      input.focus();
+    }
+
+    function buildHistoryBulletsHTML(points, onDark) {
+      if (!points || points.length === 0) return '';
+      const txt = onDark ? 'text-slate-100' : 'text-slate-800 dark:text-slate-100';
+      return `
+        <div class="sm:col-span-2 p-2 rounded-xl bg-rose-500/10 border border-rose-400/25">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-300">Patient History</span>
+          <ul class="mt-1 space-y-0.5">
+            ${points.map(pt => `<li class="flex items-start gap-1.5 text-[11px] font-medium ${txt}"><span class="text-rose-300 font-extrabold leading-snug">•</span><span class="leading-snug break-words">${escapeHTML(pt)}</span></li>`).join('')}
+          </ul>
+        </div>`;
+    }
+
+    function printHistoryHTML(rec, label = 'History') {
+      const pts = getHistoryPoints(rec);
+      if (pts.length === 0) return '';
+      return `<div style="margin-bottom: 3px;"><strong style="color: #9f1239;">${escapeHTML(label)}:</strong><ul style="margin: 1px 0 3px 12px; padding: 0;">${pts.map(pt => `<li>${escapeHTML(pt)}</li>`).join('')}</ul></div>`;
     }
 
     function renderScDiagnosisPills() {
@@ -4865,6 +4991,9 @@
       const patient = appState.patients.find(p => p.id === patientId);
       if (!patient) return;
 
+      const pendingHistory = (document.getElementById('sc-history-input')?.value || '').trim();
+      if (pendingHistory) addScHistoryPoint();
+
       const pendingMedName = (document.getElementById('sc-med-item-name')?.value || '').trim();
       if (scMedicationGiven && pendingMedName) {
         addCustomMedItemFromInputs();
@@ -4897,6 +5026,7 @@
           outTime,
           performedBy: performerName,
           bloodPressure,
+          historyPoints: [...scHistoryPoints],
           diagnoses: [...scSelectedDiagnoses],
           diagnosisNotes: customDiagnosis,
           treatments: [...scSelectedTreatments],
@@ -4934,6 +5064,7 @@
         visit.status = 'Completed';
         visit.performedBy = performerName;
         visit.bloodPressure = bloodPressure;
+        visit.historyPoints = [...scHistoryPoints];
         visit.diagnoses = [...scSelectedDiagnoses];
         visit.diagnosisNotes = customDiagnosis;
         visit.treatments = [...scSelectedTreatments];
@@ -4982,6 +5113,7 @@
       visit.outTime = outTime;
       visit.completedTime = outTime;
       visit.status = 'Completed';
+      visit.historyPoints = [...scHistoryPoints];
       visit.diagnoses = [...scSelectedDiagnoses];
       visit.diagnosisNotes = customDiagnosis;
       visit.treatments = [...scSelectedTreatments];
@@ -5004,6 +5136,7 @@
         prescribedTime: outTime,
         consultantName: performerName,
         bloodPressure,
+        historyPoints: [...scHistoryPoints],
         diagnoses: [...scSelectedDiagnoses],
         diagnosisNotes: customDiagnosis,
         treatments: [...scSelectedTreatments],
@@ -5020,6 +5153,11 @@
         improvementStatus,
         improvementNote
       };
+
+      if (!Array.isArray(patient.doctorRecords)) patient.doctorRecords = [];
+      const drRecordSnapshot = JSON.parse(JSON.stringify(patient.doctorSuggestedPlan));
+      const drRecordIdx = patient.doctorRecords.findIndex(r => r && r.prescribedDate === dateISO);
+      if (drRecordIdx >= 0) patient.doctorRecords[drRecordIdx] = drRecordSnapshot; else patient.doctorRecords.push(drRecordSnapshot);
 
       if (appState.lobbyCall && appState.lobbyCall.opNumber === patient.opNumber) {
         appState.lobbyCall = null;
@@ -5882,6 +6020,7 @@
       tbody.innerHTML = filtered.map(({ patient: p, visit: v, visitNumber, visitType, category }) => {
         const isCompleted = v.status === 'Completed';
         const diagSummary = formatDiagnosisSummary(v, p);
+        const histBlock = buildHistoryBulletsHTML(getHistoryPoints(v), false);
         const treatSummary = formatTreatmentSummary(v);
         const exSummary = formatExerciseSummary(v);
         const medStr = `Meds: ${escapeHTML(formatVisitMedicationSummary(v))}`;
@@ -5925,6 +6064,7 @@
               ${
                 isCompleted
                   ? `<div class="space-y-1">
+                      ${histBlock}
                       <div class="text-[11px] font-extrabold text-[#A3E635]">Diagnosis: ${escapeHTML(diagSummary)}</div>
                       <div class="font-semibold text-slate-800 dark:text-slate-200">Physio: ${escapeHTML(treatSummary)}</div>
                       ${exSummary ? `<div class="text-[11px] text-amber-300 font-semibold">Exercise: ${escapeHTML(exSummary)}</div>` : ''}
@@ -6417,7 +6557,7 @@
     }
 
     function exportDateCSV(targetISO) {
-      const rows = [['Token', 'Category', 'Area Type', 'OP/IP Number', 'Patient Name', 'Age', 'Gender', 'Phone', 'BP', 'Diagnosis', 'Doctor', 'Room', 'In Time', 'Out Time', 'Physio Treatment', 'Exercise Therapy', 'Medication Given', 'Stimulation', 'Status']];
+      const rows = [['Token', 'Category', 'Area Type', 'OP/IP Number', 'Patient Name', 'Age', 'Gender', 'Phone', 'BP', 'Patient History', 'Diagnosis', 'Doctor', 'Room', 'In Time', 'Out Time', 'Physio Treatment', 'Exercise Therapy', 'Medication Given', 'Stimulation', 'Status']];
       appState.patients.forEach(p => {
         const v = p.visits.find(item => item.date === targetISO);
         if (v) {
@@ -6431,6 +6571,7 @@
             p.gender,
             p.phone,
             v.bloodPressure || '',
+            getHistoryPoints(v).join(' | '),
             formatDiagnosisSummary(v, p),
             v.doctorName || p.doctorName || '',
             v.room || p.room || '',
@@ -7314,6 +7455,362 @@
     let visibleDrPlanIds = new Set();
     let visibleDailyLogIds = new Set();
 
+    // ==================== DOCTOR → JUNIOR TASK CHECKLIST, DR RECORDS, JUNIOR REPORT & FULL HIDE ====================
+    let visibleDrRecordIds = new Set();
+    let visibleJuniorTaskIds = new Set();
+    const DIR_COMPACT_KEY = 'rtu_dir_compact_v1';
+    const JUNIOR_NAME_KEY = 'rtu_junior_name_v1';
+
+    function isDirCompact() {
+      try { return localStorage.getItem(DIR_COMPACT_KEY) === '1'; } catch (e) { return false; }
+    }
+
+    function toggleDirectoryCompactView() {
+      const next = !isDirCompact();
+      try { localStorage.setItem(DIR_COMPACT_KEY, next ? '1' : '0'); } catch (e) {}
+      if (next) {
+        visibleDrPlanIds.clear(); visibleDailyLogIds.clear(); visibleDrRecordIds.clear(); visibleJuniorTaskIds.clear();
+      }
+      showToast(next ? 'Compact view ON: the View Details buttons are hidden.' : 'Compact view OFF: View Details buttons are back.', 'success');
+      renderDirectory();
+    }
+
+    function isAnyDirectoryPanelOpen(patientId) {
+      return visibleDrPlanIds.has(patientId) || visibleDailyLogIds.has(patientId) || visibleDrRecordIds.has(patientId) || visibleJuniorTaskIds.has(patientId);
+    }
+
+    function getSavedJuniorName() {
+      try { return localStorage.getItem(JUNIOR_NAME_KEY) || ''; } catch (e) { return ''; }
+    }
+
+    function saveJuniorName(val) {
+      try { localStorage.setItem(JUNIOR_NAME_KEY, String(val || '').trim()); } catch (e) {}
+    }
+
+    function getTaskTicks(p, dateISO) {
+      return (p && p.taskTicks && p.taskTicks[dateISO]) || {};
+    }
+
+    function taskKeyLabel(k) {
+      if (k === 'stim') return 'Stimulation';
+      if (k === 'trn') return 'Physio notes';
+      if (k === 'exn') return 'Exercise notes';
+      if (k === 'med') return 'Medicine';
+      return String(k).replace(/^(tr|ex|med):/, '');
+    }
+
+    // What the doctor said (prescribed plan) turned into a tick-list for the junior physio
+    function buildPlanTaskItems(plan) {
+      if (!plan) return [];
+      const items = [];
+      (plan.treatments || []).forEach(t => items.push({ key: 'tr:' + t, kind: 'Physio', label: t }));
+      if (plan.treatmentNotes) items.push({ key: 'trn', kind: 'Physio', label: plan.treatmentNotes });
+      (plan.exercises || []).forEach(t => items.push({ key: 'ex:' + t, kind: 'Exercise', label: t }));
+      if (plan.exerciseNotes) items.push({ key: 'exn', kind: 'Exercise', label: plan.exerciseNotes });
+      if (plan.stimulationGiven) items.push({ key: 'stim', kind: 'Stimulation', label: plan.stimulationIntensity || 'As prescribed' });
+      if (plan.medicationGiven) {
+        const meds = Array.isArray(plan.medicationItems) ? plan.medicationItems : [];
+        if (meds.length > 0) meds.forEach(m => items.push({ key: 'med:' + m.name, kind: 'Medicine', label: `${m.name} (${m.qty} ${m.unit || ''})`.replace(' )', ')') }));
+        else items.push({ key: 'med', kind: 'Medicine', label: plan.medicationDetails || 'As prescribed' });
+      }
+      return items;
+    }
+
+    function toggleTaskTick(patientId, itemIdx) {
+      const p = appState.patients.find(x => x.id === patientId);
+      if (!p) return;
+      const it = buildPlanTaskItems(p.doctorSuggestedPlan)[itemIdx];
+      if (!it) return;
+      const today = getTodayISO();
+      if (!p.taskTicks) p.taskTicks = {};
+      if (!p.taskTicks[today]) p.taskTicks[today] = {};
+      const day = p.taskTicks[today];
+      if (day[it.key]) {
+        delete day[it.key];
+      } else {
+        const by = (document.getElementById('task-by-' + patientId)?.value || getSavedJuniorName()).trim();
+        if (!by) {
+          showToast('Type your name in "Done by" first.', 'warning');
+          document.getElementById('task-by-' + patientId)?.focus();
+          return;
+        }
+        saveJuniorName(by);
+        day[it.key] = { by, at: getCurrentTime12H() };
+      }
+      saveState();
+      renderDirectory();
+      refreshDirPanelModal();
+    }
+
+    function markAllTasksDone(patientId) {
+      const p = appState.patients.find(x => x.id === patientId);
+      if (!p) return;
+      const by = (document.getElementById('task-by-' + patientId)?.value || getSavedJuniorName()).trim();
+      if (!by) {
+        showToast('Type your name in "Done by" first.', 'warning');
+        document.getElementById('task-by-' + patientId)?.focus();
+        return;
+      }
+      saveJuniorName(by);
+      const today = getTodayISO();
+      if (!p.taskTicks) p.taskTicks = {};
+      if (!p.taskTicks[today]) p.taskTicks[today] = {};
+      const at = getCurrentTime12H();
+      buildPlanTaskItems(p.doctorSuggestedPlan).forEach(it => {
+        if (!p.taskTicks[today][it.key]) p.taskTicks[today][it.key] = { by, at };
+      });
+      saveState();
+      renderDirectory();
+      refreshDirPanelModal();
+      showToast(`All tasks marked done by ${by} for ${p.name}.`, 'success');
+    }
+
+    // Every doctor consultation for one patient (own record, separate from junior work)
+    function getDoctorRecords(p) {
+      let recs = Array.isArray(p.doctorRecords) ? p.doctorRecords.filter(Boolean) : [];
+      if (recs.length === 0) {
+        recs = (p.visits || [])
+          .filter(v => v.status === 'Completed' && !v.performedBy && ((v.diagnoses && v.diagnoses.length) || (v.treatments && v.treatments.length) || getHistoryPoints(v).length || v.diagnosisNotes || v.treatmentNotes))
+          .map(v => ({
+            prescribedDate: v.date, prescribedTime: v.outTime || v.time, consultantName: v.doctorName,
+            bloodPressure: v.bloodPressure, historyPoints: v.historyPoints,
+            diagnoses: v.diagnoses, diagnosisNotes: v.diagnosisNotes,
+            treatments: v.treatments, treatmentNotes: v.treatmentNotes,
+            exercises: v.exercises, exerciseNotes: v.exerciseNotes,
+            medicationGiven: v.medicationGiven, medicationItems: v.medicationItems, medicationDetails: v.medicationDetails,
+            stimulationGiven: v.stimulationGiven, stimulationIntensity: v.stimulationIntensity,
+            improvementStatus: v.improvementStatus, improvementNote: v.improvementNote
+          }));
+      }
+      if (recs.length === 0 && p.doctorSuggestedPlan) recs = [p.doctorSuggestedPlan];
+      return [...recs].sort((a, b) => String(b.prescribedDate || '').localeCompare(String(a.prescribedDate || '')));
+    }
+
+    // ==================== POPUP SCREENS (buttons sit under Quick Actions) ====================
+    let activeDirPanel = { patientId: null, key: null };
+    const DIR_PANEL_META = {
+      plan:    { label: 'Dr Plan',       title: 'Doctor Suggested Plan',        idle: 'bg-[#093E78]/65 hover:bg-[#093E78] text-[#A3E635] border-[#A3E635]/40', on: 'bg-[#A3E635] text-[#0B0B0C] border-[#A3E635]' },
+      records: { label: 'Dr Records',    title: 'Doctor Records',               idle: 'bg-[#093E78]/45 hover:bg-[#093E78] text-amber-300 border-amber-400/40', on: 'bg-amber-300 text-[#0B0B0C] border-amber-300' },
+      task:    { label: 'Junior Task',   title: "Today's Junior Tasks",         idle: 'bg-[#093E78]/45 hover:bg-[#093E78] text-sky-300 border-sky-400/35', on: 'bg-sky-400 text-[#0B0B0C] border-sky-400' },
+      report:  { label: 'Junior Report', title: 'Junior Physio History Report', idle: 'bg-[#093E78]/45 hover:bg-[#093E78] text-sky-300 border-sky-400/35', on: 'bg-sky-400 text-[#0B0B0C] border-sky-400' }
+    };
+
+    function getDirPanelCounts(p) {
+      const plan = p.doctorSuggestedPlan;
+      const items = buildPlanTaskItems(plan);
+      const today = getTodayISO();
+      const ticks = getTaskTicks(p, today);
+      const done = items.filter(it => ticks[it.key]).length;
+      return {
+        hasPlan: Boolean(plan),
+        recCount: getDoctorRecords(p).length,
+        taskDone: done,
+        taskTotal: items.length,
+        taskPending: Boolean(plan) && items.length > 0 && done < items.length && hasVisitedOnDate(p, today),
+        reportCount: (p.visits || []).length
+      };
+    }
+
+    function buildDirPanelButtonHTML(p, key, active, c) {
+      const m = DIR_PANEL_META[key];
+      const badge = key === 'plan' ? (c.hasPlan ? '✓' : '–')
+        : key === 'records' ? c.recCount
+        : key === 'task' ? `${c.taskDone}/${c.taskTotal}`
+        : c.reportCount;
+      const pending = key === 'task' && c.taskPending && !active;
+      const cls = active ? m.on : pending ? 'bg-amber-500/25 hover:bg-amber-500/40 text-amber-200 border-amber-400/70' : m.idle;
+      return `
+        <button type="button" onclick="openDirPanelModal('${p.id}', '${key}')" class="px-2 py-1.5 rounded-lg border text-[10px] font-extrabold transition-all flex items-center justify-between gap-1 ${cls}">
+          <span class="truncate">${pending ? '● ' : ''}${m.label}</span>
+          <span class="px-1.5 rounded-full bg-black/25 font-mono text-[9px] shrink-0">${badge}</span>
+        </button>`;
+    }
+
+    function buildDrPlanPopupHTML(p) {
+      const plan = p.doctorSuggestedPlan;
+      if (!plan) {
+        return `<div class="p-3 rounded-xl glass-subpanel text-xs text-slate-400">No Doctor Suggested Plan yet. Use the <strong>Dr Plan</strong> quick action or OP &amp; IP Check-In &rarr; ✓ Finish to prescribe.</div>`;
+      }
+      const ex = formatExerciseSummary(plan);
+      return `
+        <div class="p-3.5 rounded-2xl bg-[#093E78]/35 border border-[#A3E635]/45 space-y-2 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-extrabold uppercase tracking-wider text-[#A3E635] text-[11px]">${escapeHTML(plan.consultantName || 'Dr. R. Shyam Sundar')} • ${formatDisplayDate(plan.prescribedDate)}${plan.prescribedTime ? ' • ' + escapeHTML(plan.prescribedTime) : ''}</span>
+            <button type="button" onclick="closeDirPanelModal(); openSessionClinicalModal('${p.id}', '${getTodayISO()}', 'DOCTOR_FINISH')" class="px-2.5 py-1 rounded-lg bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-[11px] font-extrabold">Edit / New Plan</button>
+          </div>
+          ${buildHistoryBulletsHTML(getHistoryPoints(plan), true)}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-slate-200">
+            <div><span class="text-slate-400 font-bold">Diagnosis:</span> <strong class="text-[#A3E635]">${escapeHTML(formatDiagnosisSummary(plan, p))}</strong></div>
+            <div><span class="text-slate-400 font-bold">BP:</span> <span class="font-mono text-amber-300">${escapeHTML(plan.bloodPressure || '-')}</span></div>
+            <div class="sm:col-span-2"><span class="text-slate-400 font-bold">Physio Treatment:</span> <span class="text-sky-200 font-semibold">${escapeHTML(formatTreatmentSummary(plan))}</span></div>
+            ${ex ? `<div class="sm:col-span-2"><span class="text-slate-400 font-bold">Exercise Therapy:</span> <span class="text-amber-200 font-semibold">${escapeHTML(ex)}</span></div>` : ''}
+            <div class="sm:col-span-2 font-mono text-[11px] text-slate-300">${plan.stimulationGiven ? 'Stim: ' + escapeHTML(plan.stimulationIntensity || 'Given') : 'Stim: None'} • Meds: ${escapeHTML(formatVisitMedicationSummary(plan))}</div>
+          </div>
+          ${plan.improvementNote ? `<div class="text-[11px] italic text-amber-200/90">Doctor says: ${escapeHTML(plan.improvementNote)}</div>` : ''}
+        </div>`;
+    }
+
+    function buildDrRecordsPopupHTML(p) {
+      const recs = getDoctorRecords(p);
+      if (recs.length === 0) {
+        return `<div class="p-3 rounded-xl glass-subpanel text-xs text-slate-400 italic">No doctor consultation recorded yet. Doctor can add one via OP &amp; IP Check-In &rarr; ✓ Finish.</div>`;
+      }
+      const cards = recs.slice(0, 50).map(r => {
+        const ex = formatExerciseSummary(r);
+        const canEdit = (p.visits || []).some(v => v.date === r.prescribedDate);
+        return `
+          <div class="p-3 rounded-xl bg-[#0B0B0C]/75 border border-amber-400/30 space-y-1 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-1.5 font-mono text-[11px]">
+              <strong class="text-[#A3E635]">${formatDisplayDate(r.prescribedDate)}${r.prescribedTime ? ' • ' + escapeHTML(r.prescribedTime) : ''}</strong>
+              <span class="flex items-center gap-1.5">
+                <span class="text-amber-300 font-bold">${escapeHTML(r.consultantName || 'Dr. R. Shyam Sundar')}</span>
+                ${canEdit ? `<button type="button" onclick="closeDirPanelModal(); openSessionClinicalModal('${p.id}', '${r.prescribedDate}', 'DOCTOR_FINISH')" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-[#A3E635] hover:text-[#0B0B0C] text-slate-200 font-bold">Edit</button>` : ''}
+              </span>
+            </div>
+            ${buildHistoryBulletsHTML(getHistoryPoints(r), true)}
+            <div class="text-slate-200"><span class="text-slate-400 font-bold">Diagnosis:</span> <strong class="text-[#A3E635]">${escapeHTML(formatDiagnosisSummary(r, p))}</strong>${r.bloodPressure ? ` <span class="text-slate-400 font-bold ml-2">BP:</span> <span class="font-mono text-amber-300">${escapeHTML(r.bloodPressure)}</span>` : ''}</div>
+            <div class="text-slate-200"><span class="text-slate-400 font-bold">Physio:</span> <span class="text-sky-200 font-semibold">${escapeHTML(formatTreatmentSummary(r))}</span></div>
+            ${ex ? `<div class="text-slate-200"><span class="text-slate-400 font-bold">Exercise:</span> <span class="text-amber-200 font-semibold">${escapeHTML(ex)}</span></div>` : ''}
+            <div class="font-mono text-[11px] text-slate-300">${r.stimulationGiven ? 'Stim: ' + escapeHTML(r.stimulationIntensity || 'Given') : 'Stim: None'} • Meds: ${escapeHTML(formatVisitMedicationSummary(r))}</div>
+            ${r.improvementNote ? `<div class="text-[11px] italic text-amber-200/90">Doctor says: ${escapeHTML(r.improvementNote)}</div>` : ''}
+          </div>`;
+      }).join('');
+      return `<div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">${recs.length} Consultation${recs.length === 1 ? '' : 's'} (newest first)</div><div class="space-y-2">${cards}</div>`;
+    }
+
+    function buildJuniorTaskPopupHTML(p, today) {
+      const plan = p.doctorSuggestedPlan;
+      if (!plan) {
+        return `<div class="p-3 rounded-xl glass-subpanel text-xs text-slate-400">Doctor has not prescribed yet. Tasks appear here after <strong>✓ Finish</strong>.</div>`;
+      }
+      const items = buildPlanTaskItems(plan);
+      const ticks = getTaskTicks(p, today);
+      const done = items.filter(it => ticks[it.key]).length;
+      const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+      const rows = items.map((it, i) => {
+        const t = ticks[it.key];
+        return `
+          <button type="button" onclick="toggleTaskTick('${p.id}', ${i})" class="w-full flex items-start gap-2.5 px-3 py-2 rounded-xl text-left border transition-all ${t ? 'bg-[#A3E635]/15 border-[#A3E635]/50' : 'bg-[#0B0B0C]/70 border-sky-400/30 hover:border-[#A3E635]/60'}">
+            <span class="w-5 h-5 mt-0.5 rounded border flex items-center justify-center text-xs font-extrabold shrink-0 ${t ? 'bg-[#A3E635] border-[#A3E635] text-[#0B0B0C]' : 'border-slate-400'}">${t ? '✓' : ''}</span>
+            <span class="flex-1 min-w-0">
+              <span class="block text-[10px] uppercase tracking-wider text-slate-400 font-bold">${escapeHTML(it.kind)}</span>
+              <span class="block text-xs font-semibold text-slate-100 break-words ${t ? 'line-through opacity-70' : ''}">${escapeHTML(it.label)}</span>
+              ${t ? `<span class="block text-[11px] font-mono text-[#A3E635]">Done by ${escapeHTML(t.by)} • ${escapeHTML(t.at)}</span>` : ''}
+            </span>
+          </button>`;
+      }).join('');
+
+      return `
+        <div class="space-y-2.5 text-xs">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300">From ${escapeHTML(plan.consultantName || 'Doctor')} • ${formatDisplayDate(plan.prescribedDate)} &rarr; for ${formatDisplayDate(today)}</div>
+          ${hasVisitedOnDate(p, today) ? '' : `<div class="px-2.5 py-1.5 rounded-lg bg-rose-500/10 border border-rose-400/30 text-[11px] text-rose-300">This patient has not checked in today.</div>`}
+          ${plan.improvementNote ? `<div class="px-2.5 py-2 rounded-xl bg-amber-500/10 border border-amber-400/30 text-xs italic text-amber-200"><strong class="not-italic text-amber-300">Doctor says:</strong> ${escapeHTML(plan.improvementNote)}</div>` : ''}
+          ${buildHistoryBulletsHTML(getHistoryPoints(plan), true)}
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-mono font-bold"><span class="text-slate-300">${done}/${items.length} done</span><span class="${items.length && done === items.length ? 'text-[#A3E635]' : 'text-amber-300'}">${items.length && done === items.length ? 'ALL DONE' : 'PENDING'}</span></div>
+            <div class="h-2 rounded-full bg-black/40 overflow-hidden mt-1"><div class="h-full bg-[#A3E635]" style="width:${pct}%"></div></div>
+          </div>
+          ${rows ? `<div class="space-y-1.5">${rows}</div>` : `<div class="text-[11px] text-slate-400 italic">The doctor's plan has no tick-able items.</div>`}
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <input type="text" id="task-by-${p.id}" value="${escapeHTML(getSavedJuniorName())}" oninput="saveJuniorName(this.value)" placeholder="Done by (your name)" class="flex-1 min-w-[140px] px-3 py-2 rounded-xl bg-[#0B0B0C] border border-sky-400/40 focus:border-[#A3E635] outline-none text-xs font-bold text-white" />
+            <button type="button" onclick="markAllTasksDone('${p.id}')" class="px-3 py-2 rounded-xl bg-[#A3E635] hover:bg-[#BEF264] text-[#0B0B0C] text-[11px] font-extrabold">✓ Mark All Done</button>
+          </div>
+        </div>`;
+    }
+
+    function buildJuniorReportPopupHTML(p, today) {
+      const execLogs = Array.isArray(p.juniorExecutions) ? p.juniorExecutions : [];
+      const allDailyLogs = execLogs.length > 0
+        ? execLogs
+        : [...(p.visits || [])].sort((a, b) => b.date.localeCompare(a.date)).map(v => ({
+            date: v.date, inTime: v.time, outTime: v.outTime,
+            performedBy: v.performedBy || v.doctorName || 'Physio',
+            treatments: v.treatments || [], treatmentNotes: v.treatmentNotes || '',
+            exercises: v.exercises || [], exerciseNotes: v.exerciseNotes || ''
+          }));
+      const ticksByDate = p.taskTicks || {};
+      const logDates = new Set(allDailyLogs.map(l => l.date));
+      const tickOnlyRows = Object.keys(ticksByDate)
+        .filter(d => !logDates.has(d) && Object.keys(ticksByDate[d] || {}).length > 0)
+        .map(d => ({ date: d, performedBy: '', treatments: [], exercises: [], tickOnly: true }));
+      const rows = [...allDailyLogs, ...tickOnlyRows].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 60);
+
+      const cards = rows.map(log => {
+        const dayTicks = ticksByDate[log.date] || {};
+        const tickKeys = Object.keys(dayTicks);
+        const tickNames = [...new Set(tickKeys.map(k => dayTicks[k].by).filter(Boolean))];
+        const doneBy = log.tickOnly ? (tickNames.join(', ') || 'Junior Physio') : (log.performedBy || tickNames.join(', ') || 'Junior Physio');
+        const doneEx = formatExerciseSummary(log);
+        return `
+          <div class="px-3 py-2 rounded-xl bg-[#0B0B0C]/75 border border-sky-400/30 text-xs">
+            <div class="flex items-center justify-between gap-2 font-mono text-[11px]">
+              <strong class="text-[#A3E635]">${formatDisplayDate(log.date)}</strong>
+              <span class="text-sky-300 font-bold">Done by: ${escapeHTML(doneBy)}</span>
+            </div>
+            ${log.tickOnly ? '' : `<div class="text-slate-200 mt-1">Physio Done: ${escapeHTML(formatTreatmentSummary(log))}${doneEx ? ` • Ex: ${escapeHTML(doneEx)}` : ''}</div>`}
+            ${tickKeys.length ? `<div class="mt-1.5 pt-1.5 border-t border-white/10 space-y-0.5">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Checklist done (${tickKeys.length})</div>
+              ${tickKeys.map(k => `<div class="font-mono text-[11px] text-[#A3E635]">✓ ${escapeHTML(taskKeyLabel(k))} <span class="text-slate-400">— ${escapeHTML(dayTicks[k].by || '')} • ${escapeHTML(dayTicks[k].at || '')}</span></div>`).join('')}
+            </div>` : ''}
+          </div>`;
+      }).join('');
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300">${rows.length} Day${rows.length === 1 ? '' : 's'} (newest first)</span>
+          <button type="button" onclick="closeDirPanelModal(); openSessionClinicalModal('${p.id}', '${today}', 'JUNIOR_LOG')" class="px-3 py-1.5 rounded-lg bg-sky-400 hover:bg-sky-300 text-[#0B0B0C] text-[11px] font-extrabold">+ Log Physio Done Today</button>
+        </div>
+        ${cards ? `<div class="space-y-2">${cards}</div>` : `<div class="text-xs text-slate-400 italic">No junior physio work recorded yet.</div>`}`;
+    }
+
+    function openDirPanelModal(patientId, key) {
+      activeDirPanel = { patientId, key };
+      renderDirPanelModal();
+    }
+
+    function renderDirPanelModal() {
+      const modal = document.getElementById('dir-panel-modal');
+      const p = appState.patients.find(x => x.id === activeDirPanel.patientId);
+      if (!modal || !p) { closeDirPanelModal(); return; }
+      const key = DIR_PANEL_META[activeDirPanel.key] ? activeDirPanel.key : 'plan';
+      activeDirPanel.key = key;
+      const today = getTodayISO();
+      const c = getDirPanelCounts(p);
+
+      document.getElementById('dir-panel-kicker').textContent = DIR_PANEL_META[key].title;
+      document.getElementById('dir-panel-title').textContent = p.name;
+      document.getElementById('dir-panel-sub').textContent = `${p.opNumber} • ${getPatientCategory(p)} • ${p.age}y / ${p.gender[0]} • ${p.phone}`;
+      document.getElementById('dir-panel-tabs').innerHTML = Object.keys(DIR_PANEL_META).map(k => buildDirPanelButtonHTML(p, k, k === key, c)).join('');
+
+      const body = document.getElementById('dir-panel-body');
+      const keepScroll = body.dataset.key === key ? body.scrollTop : 0;
+      body.innerHTML = key === 'plan' ? buildDrPlanPopupHTML(p)
+        : key === 'records' ? buildDrRecordsPopupHTML(p)
+        : key === 'task' ? buildJuniorTaskPopupHTML(p, today)
+        : buildJuniorReportPopupHTML(p, today);
+      body.dataset.key = key;
+      body.scrollTop = keepScroll;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function refreshDirPanelModal() {
+      if (activeDirPanel.patientId) renderDirPanelModal();
+    }
+
+    function closeDirPanelModal() {
+      activeDirPanel = { patientId: null, key: null };
+      const modal = document.getElementById('dir-panel-modal');
+      if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+      const body = document.getElementById('dir-panel-body');
+      if (body) body.dataset.key = '';
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && activeDirPanel.patientId) closeDirPanelModal();
+    });
+
     function togglePatientDrPlanBox(patientId) {
       if (!patientId) return;
       if (visibleDrPlanIds.has(patientId)) visibleDrPlanIds.delete(patientId);
@@ -7329,13 +7826,16 @@
     }
 
     function toggleAllDirectoryClinicalBoxes() {
+      if (isDirCompact()) { toggleDirectoryCompactView(); return; }
       const activeList = getActivePatients();
       if (activeList.length === 0) return;
 
-      const anyExpanded = activeList.some(p => visibleDrPlanIds.has(p.id) || visibleDailyLogIds.has(p.id));
+      const anyExpanded = activeList.some(p => isAnyDirectoryPanelOpen(p.id));
       if (anyExpanded) {
         visibleDrPlanIds.clear();
         visibleDailyLogIds.clear();
+        visibleDrRecordIds.clear();
+        visibleJuniorTaskIds.clear();
         showToast('Hidden all Doctor Plan & Daily Log boxes.', 'success');
       } else {
         activeList.forEach(p => {
@@ -7379,9 +7879,12 @@
       const today = getTodayISO();
       let list = getActivePatients();
 
+      const compactLabel = document.getElementById('dir-compact-label');
+      if (compactLabel) compactLabel.textContent = isDirCompact() ? 'Compact: ON' : 'Compact: Off';
+
       const bulkToggleLabel = document.getElementById('dir-toggle-all-boxes-label');
       if (bulkToggleLabel) {
-        const anyExpanded = list.some(p => visibleDrPlanIds.has(p.id) || visibleDailyLogIds.has(p.id));
+        const anyExpanded = list.some(p => isAnyDirectoryPanelOpen(p.id));
         bulkToggleLabel.textContent = anyExpanded ? 'Hide All Boxes' : 'Show All Boxes';
       }
 
@@ -7426,134 +7929,17 @@
           ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40'
           : 'bg-[#093E78] text-sky-300';
 
-        // Individual Toggle Buttons Bar (Compact by default)
-        const individualToggleBarHTML = `
-          <div class="mt-2 flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onclick="togglePatientDrPlanBox('${p.id}')"
-              class="px-2.5 py-1 rounded-lg border text-[10px] font-extrabold transition-all flex items-center gap-1 ${
-                isDrPlanVisible
-                  ? 'bg-[#A3E635] text-[#0B0B0C] border-[#A3E635]'
-                  : plan
-                  ? 'bg-[#093E78]/65 hover:bg-[#093E78] text-[#A3E635] border-[#A3E635]/40'
-                  : 'bg-white/5 hover:bg-white/10 text-slate-400 border-white/15'
-              }"
-            >
-              <span>${isDrPlanVisible ? '▾ Hide Dr Plan' : '▸ Show Dr Plan'}</span>
-              ${plan ? `<span class="px-1 rounded bg-black/25 text-[9px]">✓</span>` : ''}
-            </button>
-
-            <button
-              type="button"
-              onclick="togglePatientDailyLogBox('${p.id}')"
-              class="px-2.5 py-1 rounded-lg border text-[10px] font-extrabold transition-all flex items-center gap-1 ${
-                isDailyLogVisible
-                  ? 'bg-sky-400 text-[#0B0B0C] border-sky-400'
-                  : 'bg-[#093E78]/45 hover:bg-[#093E78] text-sky-300 border-sky-400/35'
-              }"
-            >
-              <span>${isDailyLogVisible ? '▾ Hide Daily Log' : '▸ Show Daily Log'}</span>
-              <span class="px-1.5 py-0.2 rounded-full bg-black/25 font-mono text-[9px]">${p.visits.length}</span>
-            </button>
+        // View-details options sit under Quick Actions and open as popups
+        const compact = isDirCompact();
+        const panelCounts = getDirPanelCounts(p);
+        const quickPanelOptionsHTML = compact ? '' : `
+          <div class="mt-2 w-full md:w-64">
+            <div class="text-[9px] font-extrabold uppercase tracking-widest text-slate-400 mb-1">View Details (opens popup)</div>
+            <div class="grid grid-cols-2 gap-1.5">
+              ${['plan', 'records', 'task', 'report'].map(k => buildDirPanelButtonHTML(p, k, false, panelCounts)).join('')}
+            </div>
           </div>
         `;
-
-        // Expanded Doctor Suggested Plan Box (Only rendered when user clicks Show Dr Plan)
-        let doctorPlanBoxHTML = '';
-        if (isDrPlanVisible) {
-          if (plan) {
-            const diagText = formatDiagnosisSummary(plan, p);
-            const physioText = formatTreatmentSummary(plan);
-            const exText = formatExerciseSummary(plan);
-            const stimText = plan.stimulationGiven ? `Stim: ${escapeHTML(plan.stimulationIntensity || 'Given')}` : 'Stim: None';
-            const medText = formatVisitMedicationSummary(plan);
-
-            doctorPlanBoxHTML = `
-              <div class="mt-2 p-3 rounded-xl bg-[#093E78]/35 border border-[#A3E635]/45 space-y-1.5 text-[11px]">
-                <div class="flex flex-wrap items-center justify-between gap-1.5">
-                  <span class="font-extrabold uppercase tracking-wider text-[#A3E635]">
-                    Doctor Suggested Plan (${escapeHTML(plan.consultantName || 'Dr. R. Shyam Sundar')} • ${formatDisplayDate(plan.prescribedDate)})
-                  </span>
-                  <button type="button" onclick="togglePatientDrPlanBox('${p.id}')" class="px-2 py-0.5 rounded-md bg-white/10 hover:bg-rose-500/20 text-slate-300 text-[10px] font-bold">
-                    Hide
-                  </button>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-slate-200">
-                  <div><span class="text-slate-400 font-bold">Diagnosis:</span> <strong class="text-[#A3E635]">${escapeHTML(diagText)}</strong></div>
-                  <div><span class="text-slate-400 font-bold">BP:</span> <span class="font-mono text-amber-300">${escapeHTML(plan.bloodPressure || '-')}</span></div>
-                  <div class="sm:col-span-2"><span class="text-slate-400 font-bold">Physio Treatment:</span> <span class="text-sky-200 font-semibold">${escapeHTML(physioText)}</span></div>
-                  ${exText ? `<div class="sm:col-span-2"><span class="text-slate-400 font-bold">Exercise Therapy:</span> <span class="text-amber-200 font-semibold">${escapeHTML(exText)}</span></div>` : ''}
-                  <div class="sm:col-span-2 font-mono text-[10px] text-slate-300">
-                    ${escapeHTML(stimText)} • Meds: ${escapeHTML(medText)}
-                  </div>
-                </div>
-                ${plan.improvementNote ? `<div class="text-[10px] italic text-amber-200/90">Doctor Instruction: ${escapeHTML(plan.improvementNote)}</div>` : ''}
-              </div>
-            `;
-          } else {
-            doctorPlanBoxHTML = `
-              <div class="mt-2 p-2.5 rounded-xl glass-subpanel flex items-center justify-between gap-2 text-[11px] text-slate-400">
-                <span>No Doctor Suggested Plan recorded yet. Doctor can prescribe via <strong>OP &amp; IP Check-In &rarr; ✓ Finish</strong>.</span>
-                <button type="button" onclick="togglePatientDrPlanBox('${p.id}')" class="px-2 py-0.5 rounded-md bg-white/10 text-slate-300 text-[10px] font-bold shrink-0">Hide</button>
-              </div>
-            `;
-          }
-        }
-
-        // Expanded Junior Physio Execution & Daily Session Log Box (Only rendered when user clicks Show Daily Log)
-        let juniorExecutionBoxHTML = '';
-        if (isDailyLogVisible) {
-          const allDailyLogs = execLogs.length > 0
-            ? execLogs
-            : [...p.visits].sort((a, b) => b.date.localeCompare(a.date)).map(v => ({
-                date: v.date,
-                inTime: v.time,
-                outTime: v.outTime,
-                performedBy: v.performedBy || v.doctorName || 'Physio',
-                treatments: v.treatments || [],
-                treatmentNotes: v.treatmentNotes || '',
-                exercises: v.exercises || [],
-                exerciseNotes: v.exerciseNotes || ''
-              }));
-
-          const logChips = allDailyLogs.slice(0, 6).map(log => {
-            const doneTr = formatTreatmentSummary(log);
-            const doneEx = formatExerciseSummary(log);
-            return `
-              <div class="px-2.5 py-1.5 rounded-lg bg-[#0B0B0C]/75 border border-sky-400/30 text-[10px]">
-                <div class="flex items-center justify-between gap-2 font-mono">
-                  <strong class="text-[#A3E635]">${formatDisplayDate(log.date)}</strong>
-                  <span class="text-sky-300 font-bold">Done by: ${escapeHTML(log.performedBy || 'Junior Physio')}</span>
-                </div>
-                <div class="text-slate-200 mt-0.5">Physio Done: ${escapeHTML(doneTr)}${doneEx ? ` • Ex: ${escapeHTML(doneEx)}` : ''}</div>
-              </div>
-            `;
-          }).join('');
-
-          juniorExecutionBoxHTML = `
-            <div class="mt-2 p-2.5 rounded-xl glass-subpanel space-y-1.5 text-[11px]">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-300">
-                  Daily Execution &amp; Treatment Log (${allDailyLogs.length} Session${allDailyLogs.length === 1 ? '' : 's'})
-                </span>
-                <div class="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onclick="openSessionClinicalModal('${p.id}', '${today}', 'JUNIOR_LOG')"
-                    class="px-2.5 py-1 rounded-lg bg-sky-400 hover:bg-sky-300 text-[#0B0B0C] text-[10px] font-extrabold shadow-sm transition-all"
-                  >
-                    + Log Physio Done Today
-                  </button>
-                  <button type="button" onclick="togglePatientDailyLogBox('${p.id}')" class="px-2 py-1 rounded-lg bg-white/10 text-slate-300 text-[10px] font-bold">
-                    Hide
-                  </button>
-                </div>
-              </div>
-              ${logChips ? `<div class="space-y-1.5">${logChips}</div>` : `<div class="text-[10px] text-slate-400 italic">No daily execution logs recorded yet.</div>`}
-            </div>
-          `;
-        }
 
         const leaveAlertBannerHTML = hasAnyLeaveDays
           ? `
@@ -7603,9 +7989,6 @@
                       </span>`
                     : ''
                 }
-                ${individualToggleBarHTML}
-                ${doctorPlanBoxHTML}
-                ${juniorExecutionBoxHTML}
                 ${leaveAlertBannerHTML}
               </div>
             </td>
@@ -7630,6 +8013,7 @@
                   Discharge
                 </button>
               </div>
+              ${quickPanelOptionsHTML}
             </td>
             <td class="py-3 px-4 align-top">
               <div class="text-xs font-bold text-slate-700 dark:text-slate-200">${escapeHTML(p.condition)}</div>
@@ -7743,6 +8127,7 @@
         if (planDateBadge) {
           planDateBadge.textContent = `${escapeHTML(plan.consultantName || 'Dr. R. Shyam Sundar')} • ${formatDisplayDate(plan.prescribedDate)}`;
         }
+        const planHistHTML = buildHistoryBulletsHTML(getHistoryPoints(plan), true);
         const diagStr = formatDiagnosisSummary(plan, patient);
         const physioStr = formatTreatmentSummary(plan);
         const exStr = formatExerciseSummary(plan);
@@ -7751,6 +8136,7 @@
 
         planContentEl.innerHTML = `
           <div class="space-y-1.5">
+            ${planHistHTML}
             <div class="flex flex-wrap gap-x-4 gap-y-1">
               <div><span class="text-slate-400 font-bold">Diagnosis:</span> <strong class="text-[#A3E635]">${escapeHTML(diagStr)}</strong></div>
               ${plan.bloodPressure ? `<div><span class="text-slate-400 font-bold">BP:</span> <strong class="font-mono text-amber-300">${escapeHTML(plan.bloodPressure)}</strong></div>` : ''}
@@ -7819,6 +8205,7 @@
         visitsList.innerHTML = sortedVisits.map((v, idx) => {
           const dayNum = sortedVisits.length - idx;
           const treatStr = formatTreatmentSummary(v);
+          const histBlock = buildHistoryBulletsHTML(getHistoryPoints(v), false);
           const exStr = formatExerciseSummary(v);
           const medStr = formatVisitMedicationSummary(v);
           const stimStr = v.stimulationGiven
@@ -7862,6 +8249,7 @@
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-200/60 dark:border-[#093E78]/50 text-[11px]">
+                ${histBlock}
                 <div class="sm:col-span-2">
                   <span class="text-sky-300 font-extrabold">Physio Treatment Given:</span>
                   <span class="text-slate-800 dark:text-slate-100 font-semibold"> ${escapeHTML(treatStr)}</span>
@@ -8241,7 +8629,7 @@
                             <span style="color: #475569;">${escapeHTML(getPatientAreaType(p))} • Ph: ${escapeHTML(p.phone)}</span>
                           </td>
                           <td>
-                            <strong>${escapeHTML(formatDiagnosisSummary(v, p))}</strong><br/>
+                            ${printHistoryHTML(v)}<strong>${escapeHTML(formatDiagnosisSummary(v, p))}</strong><br/>
                             <span style="color: #334155;">BP: ${escapeHTML(v.bloodPressure || '-')}</span>
                           </td>
                           <td>
@@ -8399,6 +8787,7 @@
             plan
               ? `<div style="margin-bottom: 10px; padding: 7px 9px; border: 1.5px solid #093E78; background: #f1f5f9; font-size: 8.3pt;">
                   <strong>DOCTOR SUGGESTED TREATMENT PLAN (${escapeHTML(plan.consultantName || 'DR. R. SHYAM SUNDAR')} • ${formatDisplayDate(plan.prescribedDate)}):</strong><br/>
+                  ${printHistoryHTML(plan, 'PATIENT HISTORY')}
                   <strong>5. PHYSIO TREATMENT:</strong> ${escapeHTML(formatTreatmentSummary(plan))} &nbsp;|&nbsp;
                   <strong>6. EXERCISE THERAPY:</strong> ${escapeHTML(formatExerciseSummary(plan) || '-')}
                 </div>`
@@ -8433,7 +8822,7 @@
                         <strong>Out:</strong> ${escapeHTML(v.outTime || '-')}
                       </td>
                       <td>
-                        <strong>${escapeHTML(formatDiagnosisSummary(v, p))}</strong><br/>
+                        ${printHistoryHTML(v)}<strong>${escapeHTML(formatDiagnosisSummary(v, p))}</strong><br/>
                         <span>BP: ${escapeHTML(v.bloodPressure || '-')}</span>
                       </td>
                       <td>${escapeHTML(formatTreatmentSummary(v))}</td>
